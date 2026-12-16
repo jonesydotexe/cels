@@ -1,5 +1,17 @@
 # CELS
 
+**DEV · Curriculum and activity tools** · [CommonWorks registry](https://github.com/jonesydotexe/commonworks/blob/dev/manifest.toml)
+
+## Getting started
+
+Run `python3 -B activities.py rose` with Python 3.11 or later to print a sample activity set. The project ID selects a CELS exercise.
+
+## Verification
+
+Run `python3 -B validate.py` and `python3 -B -m unittest -v` from the repository root. See the curriculum audit below for coverage gaps.
+
+Keep changes on `dev`. Merging into `main` requires explicit approval.
+
 CELS is the CommonWorks framework for education and competency development. Learners build something, demonstrate a skill and revisit it after a delay. Start with the [manifest](manifest.toml) for machine-readable scope and the [implementation report](implementation.md) for authority and limits.
 
 ## Try a project
@@ -8,16 +20,7 @@ Open the [portfolio](projects/projects.tsv). For the Domestic Energy Laboratory 
 
 Follow the [learning cycle](core/method.md), choose a [level](progression/readme.md) and [pathway](pathways/readme.md), then record [evidence](assessment/readme.md) privately. See the [profile example](profiles/readme.md).
 
-## Check a checkout
-
-Run from the repository root with Python 3.11 or later. No installation or network access is needed.
-
-```sh
-python3 -B validate.py
-python3 -B -m unittest -v
-```
-
-The validator prints row counts and exits nonzero on failure. Changes stay on dev pending explicit approval. See the [change history](changelog.md).
+No installation or network access is needed. The validator prints row counts and exits nonzero on failure. See the [change history](changelog.md).
 
 ## Curriculum coverage
 
@@ -39,3 +42,7 @@ python3 -B activities.py rose --answers
 The [activity registry](projects/activities.tsv) contains six proposed tasks per project, one per level L01–L06. Each row identifies one primary subskill. Follow its parent links for the assessed skill and subject. The examples use synthetic data. For the error book replay import schedule from assessment.review and use the days in temporal/review.toml.
 
 Save work privately by activity ID, date and assistance received. Check each criterion after the attempt. Revisit the same skill with changed inputs before judging mastery.
+
+## Licence
+
+[The Unlicense](LICENSE).
