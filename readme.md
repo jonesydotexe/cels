@@ -18,3 +18,7 @@ python3 -B -m unittest -v
 ```
 
 The validator prints row counts and exits nonzero on failure. Changes stay on dev pending explicit approval. See the [change history](changelog.md).
+
+## Curriculum coverage
+
+See the [audit](registry/audit.md) for proposed exercises and unresolved allocations. Run `python3 -B audit.py` to list unlinked and shared subjects by owner as JSON.

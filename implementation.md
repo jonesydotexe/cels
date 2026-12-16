@@ -14,3 +14,7 @@ The starting commit 143dec6 contained the Unlicense and a language-focused READM
 Local Python 3.12 validation and four unittest methods passed. Tests exercise malformed data, references, priority protection, review transitions and daily selection. Reproduce with the commands in the overview. Checks enforce structural integrity and selected policy invariants. They cannot detect every synonym, verify learning outcomes or establish educational equivalence. POSIX execution has not been independently tested.
 
 Before adoption, reconcile the subject catalogue with an approved source, review stage and pathway terminology, and trial the assessment criteria with synthetic cases. Explicit approval is required for any merge.
+
+## DEV revision 2
+
+The [curriculum audit](registry/audit.md) adds a coverage report and a fifth test method. The initial four-test result above applies to revision 1. The updated suite passed locally with five methods. Subject ownership and portfolio data are unchanged.

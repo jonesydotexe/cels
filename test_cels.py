@@ -8,11 +8,25 @@ from validate import ROOT, validate
 
 
 class Framework(unittest.TestCase):
+    def test_coverage(self):
+        from audit import coverage
+        data = coverage(validate())
+        self.assertEqual(sum(r["linked"] for r in data.values()), 14)
+        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 23)
+        self.assertEqual(data["general"]["shared"], ["s-arithmetic"])
+        self.assertEqual(data["infrastructure"]["shared"], ["s-programming"])
+        self.assertTrue(all(r["linked"] for r in data.values()))
+
     def test_snapshot(self):
         validate()
 
     def test_rejected_edits(self):
         edits = [
+            ("registry/subjects.tsv", "s-spanish", "d-spanish"),
+            ("registry/subjects.tsv", "d-languages", "d-languages,d-music"),
+            ("registry/subjects.tsv", "Spanish", "ENGLISH"),
+            ("projects/projects.tsv", "s-energy", "s-arithmetic"),
+            ("projects/projects.tsv", "s-energy", "d-physics"),
             ("registry/subjects.tsv", "s-spanish", "s-english"),
             ("registry/subjects.tsv", "Spanish", "English"),
             ("registry/subjects.tsv", "d-languages", "d-invalid"),

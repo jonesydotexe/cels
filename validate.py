@@ -76,6 +76,9 @@ def validate(root=ROOT):
     for child, field, parent in (("subjects", "discipline", "disciplines"),
                                  ("disciplines", "domain", "domains")):
         require({r[field] for r in tables[child].values()} == set(tables[parent]), child)
+    for table, prefix in (("subjects", "s-"), ("disciplines", "d-"), ("pathways", "p-")):
+        for key in tables[table]:
+            require(re.fullmatch(prefix + r"[a-z0-9]+(?:-[a-z0-9]+)*", key), key)
     projects = tables["projects"]
     require(set(projects) == set(PROJECTS), "portfolio")
     for key, domain, priority in zip(PROJECTS, DOMAINS, PRIORITIES):
