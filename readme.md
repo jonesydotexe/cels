@@ -1,0 +1,20 @@
+# CELS
+
+CELS is the CommonWorks framework for education and competency development. Learners build something, demonstrate a skill and revisit it after a delay. Start with the [manifest](manifest.toml) for machine-readable scope and the [implementation report](implementation.md) for authority and limits.
+
+## Try a project
+
+Open the [portfolio](projects/projects.tsv). For the Domestic Energy Laboratory use synthetic readings of 104 and 119 kWh one day apart. Ask the learner to calculate usage, explain the unit and identify what needs checking if the next reading falls to 5. Expect 15 kWh for the first interval. Flag the drop for investigation before calculating further usage.
+
+Follow the [learning cycle](core/method.md), choose a [level](progression/readme.md) and [pathway](pathways/readme.md), then record [evidence](assessment/readme.md) privately. See the [profile example](profiles/readme.md).
+
+## Check a checkout
+
+Run from the repository root with Python 3.11 or later. No installation or network access is needed.
+
+```sh
+python3 -B validate.py
+python3 -B -m unittest -v
+```
+
+The validator prints row counts and exits nonzero on failure. Changes stay on dev pending explicit approval. See the [change history](changelog.md).

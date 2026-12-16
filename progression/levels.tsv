@@ -1,0 +1,13 @@
+id	name	objective	evidence
+L01	Early secondary	Recognise	Identify a meter unit
+L02	National 4	Describe	Describe the reading sequence
+L03	National 5 / GCSE	Understand	Explain a difference between readings
+L04	Higher	Apply	Compute usage for a new interval
+L05	Advanced Higher / Foundation	Analyse	Separate missing data from zero usage
+L06	Undergraduate Year 1	Integrate	Combine readings with a tariff
+L07	Undergraduate Year 2	Evaluate	Compare two estimates against held-out readings
+L08	Undergraduate Year 3	Synthesise	Design a method for irregular intervals
+L09	Honours degree	Investigate	Test a question with reproducible data
+L10	Master's degree	Specialise	Justify a model under measurement uncertainty
+L11	Doctoral preparation	Formulate	Define a research gap and falsifiable hypothesis
+L12	PhD	Contribute original knowledge	Defend a novel contribution against prior work

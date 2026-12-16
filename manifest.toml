@@ -1,0 +1,21 @@
+id = "cels"
+version = "0.1.0-dev.1"
+branch = "dev"
+digital_first = true
+analogue_optional = true
+project_based = true
+research = "research/hfil.toml"
+review = "temporal/review.toml"
+
+[tables]
+domains = "domains/domains.tsv"
+disciplines = "registry/disciplines.tsv"
+subjects = "registry/subjects.tsv"
+levels = "progression/levels.tsv"
+mastery = "assessment/mastery.tsv"
+pathways = "pathways/pathways.tsv"
+projects = "projects/projects.tsv"
+
+[authority]
+adopted = ["domains", "level_count", "mastery_states", "pathway_count", "project_priorities", "single_subject_owner", "adaptive_review", "hfil_status"]
+proposed = ["disciplines", "subjects", "level_mappings", "pathway_labels", "evidence_examples", "mastery_criteria", "review_parameters", "project_subject_links"]

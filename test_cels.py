@@ -1,0 +1,59 @@
+import tempfile
+import tomllib
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from assessment.review import schedule, select
+from validate import ROOT, validate
+
+
+class Framework(unittest.TestCase):
+    def test_snapshot(self):
+        validate()
+
+    def test_rejected_edits(self):
+        edits = [
+            ("registry/subjects.tsv", "s-spanish", "s-english"),
+            ("registry/subjects.tsv", "Spanish", "English"),
+            ("registry/subjects.tsv", "d-languages", "d-invalid"),
+            ("projects/projects.tsv", "s-energy", "s-unknown"),
+            ("projects/projects.tsv", "high", "low"),
+            ("research/hfil.toml", "false", "true"),
+            ("temporal/review.toml", "1, 3", "1, 1"),
+            ("manifest.toml", "branch =", "branch [",),
+            ("progression/levels.tsv", "L12", "L13"),
+            ("assessment/mastery.tsv", "Beginner", "Expert"),
+            ("domains/domains.tsv", "General", "Other"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for pattern in ("*.toml", "*.tsv"):
+                for src in ROOT.rglob(pattern):
+                    dst = root / src.relative_to(ROOT)
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(src.read_bytes())
+            validate(root)
+            for path, old, new in edits:
+                with self.subTest(path=path, old=old):
+                    target = root / path
+                    original = target.read_text(encoding="utf8")
+                    target.write_text(original.replace(old, new, 1), encoding="utf8")
+                    with self.assertRaises((ValueError, KeyError)):
+                        validate(root)
+                    target.write_text(original, encoding="utf8")
+
+    def test_intervals(self):
+        day = date(2026, 1, 1)
+        days = tomllib.loads((ROOT / "temporal/review.toml").read_text())["days"]
+        for stage, result, expected, wait in [(3, "failed", 0, 1), (2, "assisted", 1, 3),
+                                               (0, "independent", 1, 3), (6, "independent", 6, 120)]:
+            self.assertEqual(schedule(day, stage, result, days), (expected, day + timedelta(days=wait)))
+        with self.assertRaises(ValueError):
+            schedule(day, 0, "absent", days)
+
+    def test_daily_queue(self):
+        day = date.today()
+        items = [("new", None, False), ("due", day, False), ("weak", None, True),
+                 ("due", day, True), ("later", day + timedelta(days=1), False)]
+        self.assertEqual(select(day, items, 5), ["due", "weak", "new"])
+        self.assertEqual(select(day, items, 2, ["due"]), ["weak"])
