@@ -5,8 +5,8 @@ Keep profiles outside the checkout. Use a local reference for an artefact and ex
 | Field | Example |
 | --- | --- |
 | Project and context | domestic-energy-laboratory / home |
-| Subject and skill | s-arithmetic / subtraction |
-| Subskill | Differences between readings |
+| Subject and skill | s-arithmetic / k-subtraction |
+| Subskill | u-subtraction-01 |
 | Level and route | L04 / p-technical |
 | Prompt and criterion | Find usage from 104 to 119 kWh with correct units |
 | Response and support | 15 kWh, independent |

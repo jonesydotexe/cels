@@ -6,6 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = {
+    "registry/skills.tsv": "id name subject",
+    "registry/subskills.tsv": "id name skill",
     "domains/domains.tsv": "id name",
     "registry/disciplines.tsv": "id name domain",
     "registry/subjects.tsv": "id name discipline",
@@ -73,10 +75,12 @@ def validate(root=ROOT):
     require([(k, r["name"]) for k, r in tables["mastery"].items()] ==
             [(f"M{i}", n) for i, n in enumerate(states)], "mastery")
     require(len(tables["pathways"]) == 5, "pathways")
-    for child, field, parent in (("subjects", "discipline", "disciplines"),
+    for child, field, parent in (("subskills", "skill", "skills"),
+                                 ("skills", "subject", "subjects"),
+                                 ("subjects", "discipline", "disciplines"),
                                  ("disciplines", "domain", "domains")):
         require({r[field] for r in tables[child].values()} == set(tables[parent]), child)
-    for table, prefix in (("subjects", "s-"), ("disciplines", "d-"), ("pathways", "p-")):
+    for table, prefix in (("skills", "k-"), ("subskills", "u-"), ("subjects", "s-"), ("disciplines", "d-"), ("pathways", "p-")):
         for key in tables[table]:
             require(re.fullmatch(prefix + r"[a-z0-9]+(?:-[a-z0-9]+)*", key), key)
     projects = tables["projects"]

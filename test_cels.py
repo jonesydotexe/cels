@@ -17,11 +17,26 @@ class Framework(unittest.TestCase):
         self.assertEqual(data["infrastructure"]["shared"], ["s-programming"])
         self.assertTrue(all(r["linked"] for r in data.values()))
 
+    def test_hierarchy(self):
+        from hierarchy import lineage
+        tables = validate()
+        paths = [lineage(tables, key) for key in tables["subskills"]]
+        for index, name in enumerate(("domains", "disciplines", "subjects", "skills", "subskills")):
+            self.assertEqual({path[index] for path in paths}, set(tables[name]))
+        self.assertEqual(lineage(tables, "u-linear-equations-01")[:-1],
+                         ("general", "d-mathematics", "s-algebra", "k-linear-equations"))
+        self.assertEqual(lineage(tables, "u-tariff-comparison-01")[2], "s-tariff-comparison")
+
     def test_snapshot(self):
         validate()
 
     def test_rejected_edits(self):
         edits = [
+            ("registry/skills.tsv", "s-algebra", "s-arithmetic"),
+            ("registry/skills.tsv", "s-algebra", "s-algebra,s-english"),
+            ("registry/subskills.tsv", "\tk-addition", "\tk-absent"),
+            ("registry/subskills.tsv", "u-addition-01", "k-addition"),
+            ("registry/subskills.tsv", "\tk-addition", "\tk-subtraction"),
             ("registry/subjects.tsv", "s-spanish", "d-spanish"),
             ("registry/subjects.tsv", "d-languages", "d-languages,d-music"),
             ("registry/subjects.tsv", "Spanish", "ENGLISH"),

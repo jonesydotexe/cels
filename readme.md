@@ -22,3 +22,7 @@ The validator prints row counts and exits nonzero on failure. Changes stay on de
 ## Curriculum coverage
 
 See the [audit](registry/audit.md) for proposed exercises and unresolved allocations. Run `python3 -B audit.py` to list unlinked and shared subjects by owner as JSON.
+
+## Curriculum hierarchy
+
+See the [five-tier proposal](registry/hierarchy.md) for naming and compatibility. Run `python3 -B hierarchy.py` to export the full ownership paths as TSV.

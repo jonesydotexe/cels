@@ -18,3 +18,7 @@ Before adoption, reconcile the subject catalogue with an approved source, review
 ## DEV revision 2
 
 The [curriculum audit](registry/audit.md) adds a coverage report and a fifth test method. The initial four-test result above applies to revision 1. The updated suite passed locally with five methods. Subject ownership and portfolio data are unchanged.
+
+## DEV revision 3
+
+The proposed [five-tier hierarchy](registry/hierarchy.md) covers all registered subjects with example tasks. Six test methods passed locally. The data is a starting sample. Most subjects have only one skill. No learning outcome or project coverage increase is claimed.

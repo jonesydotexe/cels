@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.3 · 2026-12-16
+
+- Added 38 skills and 39 observable subskills, a path exporter and hierarchy checks.
+- Broadened seven subject labels and preserved all subject IDs and project references.
+
 ## 0.1.0-dev.2 · 2026-12-16
 
 - Added a reproducible project coverage audit and proposed exercises for 23 unlinked subjects.

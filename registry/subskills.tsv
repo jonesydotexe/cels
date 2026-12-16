@@ -1,0 +1,40 @@
+id	name	skill
+u-sentence-construction-01	Order a subject verb and object	k-sentence-construction
+u-verb-agreement-01	Match a present tense ending to its subject	k-verb-agreement
+u-script-recognition-01	Distinguish letters by dot position	k-script-recognition
+u-character-analysis-01	Identify the dictionary radical in a character	k-character-analysis
+u-subtraction-01	Calculate the difference between two readings	k-subtraction
+u-linear-equations-01	Solve a one-variable equation of the form ax + b = c for nonzero a	k-linear-equations
+u-descriptive-statistics-01	Compute the median of an odd sample	k-descriptive-statistics
+u-word-segmentation-01	Separate an English stem from a plural suffix	k-word-segmentation
+u-source-evaluation-01	Distinguish a direct observation from an inference	k-source-evaluation
+u-deductive-reasoning-01	Identify the conclusion of a valid syllogism	k-deductive-reasoning
+u-chord-analysis-01	Identify the third of a major triad	k-chord-analysis
+u-household-monitoring-01	Flag a falling cumulative meter reading	k-household-monitoring
+u-cash-flow-planning-01	Convert weekly costs to a monthly average	k-cash-flow-planning
+u-tariff-comparison-01	Calculate a bill including a daily standing charge	k-tariff-comparison
+u-pacing-01	Calculate average walking speed from a route log	k-pacing
+u-time-allocation-01	Calculate remaining time after scheduled activities	k-time-allocation
+u-map-reading-01	Convert a map distance using a ratio scale	k-map-reading
+u-cell-identification-01	Locate the nucleus in a labelled reference diagram	k-cell-identification
+u-anatomical-orientation-01	Identify left and right in an anterior view	k-anatomical-orientation
+u-systems-analysis-01	Trace blood flow between heart and lungs on a diagram	k-systems-analysis
+u-population-measures-01	Identify the denominator of a prevalence estimate	k-population-measures
+u-study-interpretation-01	Distinguish cross-sectional from longitudinal observations	k-study-interpretation
+u-institutional-analysis-01	Classify a provider by sector from its charter	k-institutional-analysis
+u-service-mapping-01	Check a directory entry against a dated public listing	k-service-mapping
+u-consent-analysis-01	Identify the stated scope of consent in a fictional case	k-consent-analysis
+u-lesson-design-01	Write a measurable learning objective	k-lesson-design
+u-retrieval-practice-01	Generate a varied recall prompt for a recorded error	k-retrieval-practice
+u-rubric-design-01	Define an observable pass criterion	k-rubric-design
+u-indexing-01	Assign one stable lookup key to a record	k-indexing
+u-nutrient-comparison-01	Convert a per-serving quantity to a per-100-gram value	k-nutrient-comparison
+u-recipe-scaling-01	Calculate ingredient mass for a revised portion count	k-recipe-scaling
+u-yield-estimation-01	Calculate harvest mass per unit area	k-yield-estimation
+u-stock-reconciliation-01	Compute closing quantity after purchases use and waste	k-stock-reconciliation
+u-energy-measurement-01	Express a change in electrical energy in kWh	k-energy-measurement
+u-signal-interpretation-01	Read a voltage value from a scaled graph	k-signal-interpretation
+u-bounded-lookup-01	Return an empty result for an absent key	k-bounded-lookup
+u-population-sampling-01	Calculate mean abundance per quadrat	k-population-sampling
+u-addition-01	Sum a list of quantities with matching units	k-addition
+u-linear-equations-02	Verify a solution by substitution	k-linear-equations
