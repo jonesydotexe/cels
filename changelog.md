@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.4 · 2026-12-16
+
+- Added 24 activities, eight skills, eight subskills and nine subject links across four high-priority projects.
+- Added learner and assessor output, activity validation and schedule replay checks.
+
 ## 0.1.0-dev.3 · 2026-12-16
 
 - Added 38 skills and 39 observable subskills, a path exporter and hierarchy checks.

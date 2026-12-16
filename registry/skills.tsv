@@ -37,3 +37,11 @@ k-signal-interpretation	Signal interpretation	s-electronics
 k-bounded-lookup	Bounded lookup	s-programming
 k-population-sampling	Population sampling	s-ecology
 k-addition	Addition	s-arithmetic
+k-vocabulary-audit	Vocabulary reconciliation	s-english
+k-unit-recognition	Energy units	s-energy
+k-reading-log	Meter recording	s-home-economics
+k-attempt-labels	Attempt classification	s-retrieval-practice
+k-error-recording	Error documentation	s-retrieval-practice
+k-review-replay	Schedule simulation	s-programming
+k-key-recognition	Identifier selection	s-programming
+k-lookup-testing	Determinism testing	s-programming

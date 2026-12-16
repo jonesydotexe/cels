@@ -28,3 +28,7 @@ Earlier topics without exact labels include administration, resilience, security
 The catalogue mixes broad subjects such as English with narrow tasks such as tariff comparison. Define the subject versus skill boundary before expanding it. Review synonyms manually. A structurally valid reassignment can still be educationally wrong.
 
 The coverage regression test pins the current counts and shared examples. When a project link changes intentionally, review the JSON diff and update the test and dated baseline together.
+
+## Revision 4 follow-up
+
+The table above records the original audit. Nine additional subject links now have activities, bringing project coverage to 23 of 37 subjects. Fourteen remain unlinked. Run `python3 -B audit.py` for current gaps. Project links alone do not imply assessed performance.

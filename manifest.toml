@@ -1,5 +1,5 @@
 id = "cels"
-version = "0.1.0-dev.3"
+version = "0.1.0-dev.4"
 branch = "dev"
 digital_first = true
 analogue_optional = true
@@ -8,6 +8,7 @@ research = "research/hfil.toml"
 review = "temporal/review.toml"
 
 [tables]
+activities = "projects/activities.tsv"
 skills = "registry/skills.tsv"
 subskills = "registry/subskills.tsv"
 domains = "domains/domains.tsv"
@@ -20,4 +21,4 @@ projects = "projects/projects.tsv"
 
 [authority]
 adopted = ["domains", "level_count", "mastery_states", "pathway_count", "project_priorities", "single_subject_owner", "adaptive_review", "hfil_status"]
-proposed = ["five_tier_hierarchy", "skills", "subskills", "disciplines", "subjects", "level_mappings", "pathway_labels", "evidence_examples", "mastery_criteria", "review_parameters", "project_subject_links"]
+proposed = ["activities", "five_tier_hierarchy", "skills", "subskills", "disciplines", "subjects", "level_mappings", "pathway_labels", "evidence_examples", "mastery_criteria", "review_parameters", "project_subject_links"]

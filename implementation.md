@@ -22,3 +22,7 @@ The [curriculum audit](registry/audit.md) adds a coverage report and a fifth tes
 ## DEV revision 3
 
 The proposed [five-tier hierarchy](registry/hierarchy.md) covers all registered subjects with example tasks. Six test methods passed locally. The data is a starting sample. Most subjects have only one skill. No learning outcome or project coverage increase is claimed.
+
+## DEV revision 4
+
+The four high-priority projects each have six proposed activities spanning L01–L06. Together they target 17 distinct subjects across 18 project-subject links because programming is shared. Eight tests passed locally, including hierarchy alignment and scheduler replay. The content is a sample. L07–L12 and the other four projects have no activity rows yet. Criteria require human review. No learner results are recorded.

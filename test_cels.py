@@ -11,8 +11,8 @@ class Framework(unittest.TestCase):
     def test_coverage(self):
         from audit import coverage
         data = coverage(validate())
-        self.assertEqual(sum(r["linked"] for r in data.values()), 14)
-        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 23)
+        self.assertEqual(sum(r["linked"] for r in data.values()), 23)
+        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 14)
         self.assertEqual(data["general"]["shared"], ["s-arithmetic"])
         self.assertEqual(data["infrastructure"]["shared"], ["s-programming"])
         self.assertTrue(all(r["linked"] for r in data.values()))
@@ -27,11 +27,34 @@ class Framework(unittest.TestCase):
                          ("general", "d-mathematics", "s-algebra", "k-linear-equations"))
         self.assertEqual(lineage(tables, "u-tariff-comparison-01")[2], "s-tariff-comparison")
 
+    def test_project_activities(self):
+        from hierarchy import lineage
+        tables = validate()
+        for project, info in tables["projects"].items():
+            if info["priority"] != "high":
+                continue
+            rows = [r for r in tables["activities"].values() if r["project"] == project]
+            self.assertEqual({r["level"] for r in rows}, {f"L{i:02}" for i in range(1, 7)})
+            self.assertEqual({lineage(tables, r["subskill"])[2] for r in rows},
+                             set(info["subjects"].split(",")))
+
+    def test_lapse_activity(self):
+        criterion = validate()["activities"]["a-review-replay"]["criterion"]
+        days = tomllib.loads((ROOT / "temporal/review.toml").read_text())["days"]
+        stage, day = 3, date(2026, 1, 10)
+        for outcome in ("failed", "independent"):
+            stage, day = schedule(day, stage, outcome, days)
+            self.assertIn(f"stage {stage} due {day}", criterion)
+
     def test_snapshot(self):
         validate()
 
     def test_rejected_edits(self):
         edits = [
+            ("projects/activities.tsv", "u-script-recognition-01", "u-subtraction-01"),
+            ("projects/activities.tsv", "u-script-recognition-01", "u-unknown"),
+            ("projects/activities.tsv", "L01", "L13"),
+            ("projects/activities.tsv", "\trose", "\tunknown"),
             ("registry/skills.tsv", "s-algebra", "s-arithmetic"),
             ("registry/skills.tsv", "s-algebra", "s-algebra,s-english"),
             ("registry/subskills.tsv", "\tk-addition", "\tk-absent"),

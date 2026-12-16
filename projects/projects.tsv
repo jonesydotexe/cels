@@ -1,9 +1,9 @@
 id	name	domain	priority	subjects	acceptance
-rose	ROSE	general	high	s-morphology,s-english	Compare vocabulary stages by ID and report collisions
-domestic-energy-laboratory	Domestic Energy Laboratory	home	high	s-home-economics,s-energy,s-arithmetic	Calculate consumption with units and flag a meter reset
+rose	ROSE	general	high	s-morphology,s-english,s-spanish,s-arabic,s-chinese	Compare vocabulary stages by ID and report collisions
+domestic-energy-laboratory	Domestic Energy Laboratory	home	high	s-home-economics,s-energy,s-arithmetic,s-tariff-comparison,s-budgeting	Calculate consumption with units and flag a meter reset
 navigation-conditioning	Navigation and conditioning	defence	medium	s-map-reading,s-conditioning	Compare planned distance with a synthetic walk log
 anatomy-physiology	Anatomy and physiology	medics	low	s-human-structure,s-human-function	Check delayed diagram labels against a cited source
 social-care-mapping	Social-care mapping	care	low	s-service-mapping	Verify directory entries against dated public information
-errorbook	Digital 错题本	education	high	s-retrieval-practice,s-programming	Replay a lapse and check next-day review
+errorbook	Digital 错题本	education	high	s-retrieval-practice,s-programming,s-lesson-design,s-rubric-design	Replay a lapse and check next-day review
 household-food-management	Household food management	food	medium	s-stock-control,s-arithmetic	Reconcile purchases usage and waste with closing stock
-anthro.software	anthro.software	infrastructure	high	s-programming,s-indexing	Test deterministic lookup and an absent word on a fixed list
+anthro.software	anthro.software	infrastructure	high	s-programming,s-indexing,s-electronics,s-ecology	Test deterministic lookup and an absent word on a fixed list

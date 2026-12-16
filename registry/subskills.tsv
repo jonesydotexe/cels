@@ -38,3 +38,11 @@ u-bounded-lookup-01	Return an empty result for an absent key	k-bounded-lookup
 u-population-sampling-01	Calculate mean abundance per quadrat	k-population-sampling
 u-addition-01	Sum a list of quantities with matching units	k-addition
 u-linear-equations-02	Verify a solution by substitution	k-linear-equations
+u-vocabulary-audit-01	Compare stages by immutable ID and isolate conflicts	k-vocabulary-audit
+u-unit-recognition-01	Recognise an energy unit among other units	k-unit-recognition
+u-reading-log-01	Describe a sequence of timed meter readings	k-reading-log
+u-attempt-labels-01	Recognise when recall depended on assistance	k-attempt-labels
+u-error-recording-01	Separate an original response from its correction	k-error-recording
+u-review-replay-01	Replay dated review events through a scheduling function	k-review-replay
+u-key-recognition-01	Distinguish a stable key from a mutable label	k-key-recognition
+u-lookup-testing-01	Test repeated lookups against a fixed expected value	k-lookup-testing

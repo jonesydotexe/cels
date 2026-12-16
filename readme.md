@@ -26,3 +26,16 @@ See the [audit](registry/audit.md) for proposed exercises and unresolved allocat
 ## Curriculum hierarchy
 
 See the [five-tier proposal](registry/hierarchy.md) for naming and compatibility. Run `python3 -B hierarchy.py` to export the full ownership paths as TSV.
+
+## Run an activity set
+
+Choose `rose`, `domestic-energy-laboratory`, `errorbook` or `anthro.software`. Use a UTF-8 terminal. The first command prints learner prompts. The second includes criteria for review.
+
+```sh
+python3 -B activities.py rose
+python3 -B activities.py rose --answers
+```
+
+The [activity registry](projects/activities.tsv) contains six proposed tasks per project, one per level L01–L06. Each row identifies one primary subskill. Follow its parent links for the assessed skill and subject. The examples use synthetic data. For the error book replay import schedule from assessment.review and use the days in temporal/review.toml.
+
+Save work privately by activity ID, date and assistance received. Check each criterion after the attempt. Revisit the same skill with changed inputs before judging mastery.
