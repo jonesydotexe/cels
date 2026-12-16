@@ -29,7 +29,7 @@ See the [five-tier proposal](registry/hierarchy.md) for naming and compatibility
 
 ## Run an activity set
 
-Choose `rose`, `domestic-energy-laboratory`, `errorbook` or `anthro.software`. Use a UTF-8 terminal. The first command prints learner prompts. The second includes criteria for review.
+Choose a project ID from the [portfolio](projects/projects.tsv) or run `python3 -B activities.py --help` to list all eight. Use a UTF-8 terminal. The first command prints learner prompts. The second includes criteria for review.
 
 ```sh
 python3 -B activities.py rose

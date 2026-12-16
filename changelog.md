@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.5 · 2026-12-16
+
+- Added 24 tasks, eight skills and eight subskills in Defence, Food, Medics and Care.
+- Added nine subject links and checks for missing levels and worksheet output across all projects.
+
 ## 0.1.0-dev.4 · 2026-12-16
 
 - Added 24 activities, eight skills, eight subskills and nine subject links across four high-priority projects.

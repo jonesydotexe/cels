@@ -46,3 +46,11 @@ u-error-recording-01	Separate an original response from its correction	k-error-r
 u-review-replay-01	Replay dated review events through a scheduling function	k-review-replay
 u-key-recognition-01	Distinguish a stable key from a mutable label	k-key-recognition
 u-lookup-testing-01	Test repeated lookups against a fixed expected value	k-lookup-testing
+u-route-symbols-01	Recognise a landmark symbol from a supplied key	k-route-symbols
+u-walk-log-01	Describe walking periods separately from breaks	k-walk-log
+u-walk-comparison-01	Compare logged and planned distance time and speed	k-walk-comparison
+u-stock-units-01	Identify stock quantities with matching units	k-stock-units
+u-diagram-audit-01	Correct reversed labels against a reference sequence	k-diagram-audit
+u-delayed-trace-01	Reconstruct a pathway after a delay and check each link	k-delayed-trace
+u-directory-fields-01	Distinguish a verification date from service hours	k-directory-fields
+u-directory-revision-01	Combine dated changes with unresolved entries	k-directory-revision

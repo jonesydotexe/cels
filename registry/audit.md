@@ -32,3 +32,7 @@ The coverage regression test pins the current counts and shared examples. When a
 ## Revision 4 follow-up
 
 The table above records the original audit. Nine additional subject links now have activities, bringing project coverage to 23 of 37 subjects. Fourteen remain unlinked. Run `python3 -B audit.py` for current gaps. Project links alone do not imply assessed performance.
+
+## Revision 5 follow-up
+
+All eight projects now have six tasks each. Of 37 subjects, 32 have project links. Algebra, statistics, epistemology, formal logic and harmony remain unlinked in General. These counts measure explicit curriculum links only.

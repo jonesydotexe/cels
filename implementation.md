@@ -26,3 +26,7 @@ The proposed [five-tier hierarchy](registry/hierarchy.md) covers all registered 
 ## DEV revision 4
 
 The four high-priority projects each have six proposed activities spanning L01–L06. Together they target 17 distinct subjects across 18 project-subject links because programming is shared. Eight tests passed locally, including hierarchy alignment and scheduler replay. The content is a sample. L07–L12 and the other four projects have no activity rows yet. Criteria require human review. No learner results are recorded.
+
+## DEV revision 5
+
+Defence and Food retain medium priority. Medics and Care retain low priority. Each now has six activities. The 48 tasks cover L01–L06 across eight projects. All are proposed examples. The walking log, stock ledger, reference sequences and service directory scenarios use classroom data. For delayed recall, keep the reference out of sight during reconstruction and record any help separately. No learner results or external provider checks are claimed. L07–L12 remain unpopulated in the activity registry.

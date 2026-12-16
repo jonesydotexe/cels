@@ -91,6 +91,7 @@ def validate(root=ROOT):
         require((row["domain"], row["priority"]) == (domain.lower(), priority), key)
         refs = row["subjects"].split(",")
         require(len(set(refs)) == len(refs) and set(refs) <= tables["subjects"].keys(), key)
+    coverage = {key: set() for key in projects}
     for key, row in tables["activities"].items():
         project = row["project"]
         leaf = row["subskill"]
@@ -100,6 +101,9 @@ def validate(root=ROOT):
         skill = tables["subskills"][leaf]["skill"]
         subject = tables["skills"][skill]["subject"]
         require(subject in projects[project]["subjects"].split(","), key + " subject outside project")
+        coverage[project].add(row["level"])
+    for project, levels in coverage.items():
+        require(set(list(tables["levels"])[:6]) <= levels, project + " missing foundation level")
     return tables
 
 

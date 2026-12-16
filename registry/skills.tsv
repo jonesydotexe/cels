@@ -45,3 +45,11 @@ k-error-recording	Error documentation	s-retrieval-practice
 k-review-replay	Schedule simulation	s-programming
 k-key-recognition	Identifier selection	s-programming
 k-lookup-testing	Determinism testing	s-programming
+k-route-symbols	Map key interpretation	s-map-reading
+k-walk-log	Walking interval recording	s-conditioning
+k-walk-comparison	Route evaluation	s-conditioning
+k-stock-units	Inventory classification	s-stock-control
+k-diagram-audit	Diagram verification	s-human-structure
+k-delayed-trace	Delayed circuit reconstruction	s-human-function
+k-directory-fields	Directory metadata	s-service-mapping
+k-directory-revision	Directory reconciliation	s-service-mapping

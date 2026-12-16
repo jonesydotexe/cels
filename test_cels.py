@@ -11,8 +11,8 @@ class Framework(unittest.TestCase):
     def test_coverage(self):
         from audit import coverage
         data = coverage(validate())
-        self.assertEqual(sum(r["linked"] for r in data.values()), 23)
-        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 14)
+        self.assertEqual(sum(r["linked"] for r in data.values()), 32)
+        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 5)
         self.assertEqual(data["general"]["shared"], ["s-arithmetic"])
         self.assertEqual(data["infrastructure"]["shared"], ["s-programming"])
         self.assertTrue(all(r["linked"] for r in data.values()))
@@ -31,9 +31,8 @@ class Framework(unittest.TestCase):
         from hierarchy import lineage
         tables = validate()
         for project, info in tables["projects"].items():
-            if info["priority"] != "high":
-                continue
             rows = [r for r in tables["activities"].values() if r["project"] == project]
+            self.assertEqual(len(rows), 6)
             self.assertEqual({r["level"] for r in rows}, {f"L{i:02}" for i in range(1, 7)})
             self.assertEqual({lineage(tables, r["subskill"])[2] for r in rows},
                              set(info["subjects"].split(",")))
@@ -46,11 +45,28 @@ class Framework(unittest.TestCase):
             stage, day = schedule(day, stage, outcome, days)
             self.assertIn(f"stage {stage} due {day}", criterion)
 
+    def test_worksheets(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from activities import render
+        tables = validate()
+        for project in tables["projects"]:
+            for answers in (False, True):
+                with redirect_stdout(StringIO()) as stream:
+                    render(tables, project, answers)
+                output = stream.getvalue()
+                self.assertEqual(output.count("## L"), 6)
+                for row in tables["activities"].values():
+                    if row["project"] == project:
+                        self.assertIn(row["prompt"], output)
+                        self.assertEqual(row["criterion"] in output, answers)
+
     def test_snapshot(self):
         validate()
 
     def test_rejected_edits(self):
         edits = [
+            ("projects/activities.tsv", "L01", "L02"),
             ("projects/activities.tsv", "u-script-recognition-01", "u-subtraction-01"),
             ("projects/activities.tsv", "u-script-recognition-01", "u-unknown"),
             ("projects/activities.tsv", "L01", "L13"),
