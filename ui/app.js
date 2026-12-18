@@ -1,0 +1,147 @@
+'use strict';
+const $ = s => document.querySelector(s), main = $('main'), dialog = $('dialog');
+const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const pages = ['Today','Reviews','Browse','Progress','Errors'];
+const token = location.hash.slice(1) || sessionStorage.getItem('session');
+if (token) sessionStorage.setItem('session', token);
+history.replaceState(null, '', '/');
+let data, page = 0, session, busy = false, timer, filter = '', project = '', level = '';
+const title = key => data.tasks[key].name;
+const subject = key => data.subjects[data.paths[key][2]].name;
+const due = () => Object.values(data.history).filter(r=>r.due<=data.day).sort((a,b)=>a.due.localeCompare(b.due));
+function warn(message) {
+  $('#notice').textContent = message;
+  clearTimeout(timer);
+  timer = setTimeout(()=>$('#notice').textContent='',5000);
+}
+async function api(op, fields={}) {
+  const response = await fetch('/api',{method:'POST',headers:{'X-Session':token,'Content-Type':'application/json'},
+    body:JSON.stringify({op,day:data?.day,...fields})});
+  if (response.status===403) throw Error('Open the private link printed by study.py.');
+  const result = await response.json();
+  if (!response.ok) throw Error(result.error);
+  return result;
+}
+async function run(fn) {
+  if (busy) return;
+  busy = true;
+  try { await fn(); } catch(e) { warn(e.message); } finally { busy=false; }
+}
+$('nav').innerHTML = pages.map((p,i)=>'<button data-page="'+i+'">'+p+' <kbd>'+(i+1)+'</kbd></button>').join('');
+$('#help').onclick = ()=>dialog.showModal();
+const art = '<svg viewBox="0 0 460 230" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="328" cy="94" r="54" fill="#ffda8c"/><path d="M0 230L170 85 227 136 272 99 380 196 460 121V230" fill="#4d856d"/><path d="M0 230Q180 172 248 158T460 87V230" fill="#85b394"/><path d="M0 230Q135 124 253 190T460 140V230" fill="#286455"/><path d="M105 230Q200 214 295 178T460 153V230" fill="#174b40"/><path d="M237 230Q378 205 324 190T377 159Q268 176 306 193T186 230" fill="#f4d699"/></svg>';
+function row(key, note='') {
+  const task=data.tasks[key];
+  return '<button class="row" data-start="'+esc(key)+'"><b>'+task.level+'</b><span>'+esc(task.name)+
+    '<small>'+esc(subject(key))+' · '+esc(note || data.projects[task.project].name)+'</small></span><i aria-hidden="true">→</i></button>';
+}
+function leave() {
+  if (session && !confirm('Discard this unsaved subject session?')) return false;
+  session=null;
+  return true;
+}
+function show(index, message='') {
+  page=index;
+  document.querySelectorAll('[data-page]').forEach((b,i)=>i===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const history=Object.values(data.history);
+  const done=new Set(history.filter(r=>r.day===data.day).map(r=>r.subject)).size;
+  const next=data.queue[0]?.[0];
+  const header='<div class="line"><h1>'+pages[page]+'</h1><p class="muted">'+esc(data.day)+' · '+done+' / '+data.limit+' subjects <progress aria-label="Daily subjects" value="'+done+'" max="'+data.limit+'"></progress></p></div>';
+  let body='';
+  if (page===0) {
+    body='<section class="hero">'+art+'<article><div class="label">'+(next?'Up next · '+data.tasks[next].level:'Daily plan')+'</div>'+
+      (next?'<h2>'+esc(title(next))+'</h2><p>'+esc(subject(next))+' · '+esc(data.projects[data.tasks[next].project].name)+'</p><button data-start="'+next+'">Start session →</button>':'<h2>All done for today</h2><p>Check Reviews for your next date.</p>')+
+      '</article></section><div class="line"><h2>Study plan</h2><small>'+due().length+' due for review</small></div>'+
+      data.queue.map(batch=>row(batch[0],(data.history[batch[0]]?'Review':'New')+(batch.length>1?' · '+batch.length+' exercises':''))).join('');
+  } else if (page===1) {
+    const upcoming=history.filter(r=>r.due>data.day).sort((a,b)=>a.due.localeCompare(b.due));
+    body='<h2>Due now · '+due().length+'</h2>'+ (due().map(r=>row(r.activity,'Due '+r.due)).join('')||'<p>No reviews due today.</p>')+
+      '<h2>Upcoming</h2>'+(upcoming.map(r=>row(r.activity,'Scheduled '+r.due)).join('')||'<p>Complete a session to schedule a review.</p>');
+  } else if (page===2) {
+    body='<div class="tools"><input id="search" type="search" aria-label="Search curriculum" placeholder="Search activities or subjects" value="'+esc(filter)+'"><select id="project" aria-label="Project"><option value="">All projects</option>'+
+      Object.entries(data.projects).map(([k,r])=>'<option value="'+k+'">'+esc(r.name)+'</option>').join('')+'</select><select id="level" aria-label="Level"><option value="">All levels</option>'+
+      [...new Set(Object.values(data.tasks).map(t=>t.level))].sort().map(l=>'<option>'+l+'</option>').join('')+'</select></div><div id="results"></div>';
+  } else if (page===3) {
+    body='<p>'+history.length+' / '+Object.keys(data.tasks).length+' activities attempted · '+due().length+' reviews due</p>';
+    const skills=[...new Set(history.map(r=>r.skill))].sort();
+    if(!skills.length) body+='<p>Complete a session to see skill progress.</p>';
+    for(const k of skills) {
+      const mark=data.marks[k], state=mark?.state||'M0';
+      const items=history.filter(r=>r.skill===k);
+      body+='<details><summary>'+esc(data.skills[k].name)+' · '+state+' '+esc(data.mastery[state].name)+'</summary>'+
+        items.map(r=>'<p>'+esc(title(r.activity))+' · '+esc(r.outcome)+' · review '+r.due+' · interval stage '+r.stage+'</p>').join('')+
+        (mark?'<p>Evidence · '+esc(mark.evidence)+'</p>':'')+
+        '<form data-skill="'+k+'"><label>Mastery<select name="state">'+Object.entries(data.mastery).map(([m,v])=>'<option value="'+m+'" '+(m===state?'selected':'')+'>'+m+' · '+esc(v.criterion)+'</option>').join('')+'</select></label><label>Evidence and rationale<textarea name="evidence" required></textarea></label><button class="primary">Record judgement</button></form></details>';
+    }
+  } else {
+    body='<p>Assisted and failed attempts · newest first</p>'+ (data.errors.map(r=>'<details><summary>'+esc(title(r.activity))+' · '+r.day+' · '+esc(r.outcome)+'</summary><p>'+esc(r.prompt)+'</p><p>Response · '+esc(r.response)+'</p><p>Correction · '+esc(r.correction)+'</p><p>Criterion · '+esc(r.criterion)+'</p>'+row(r.activity,'Practise again')+'</details>').join('')||'<p>No corrections recorded yet.</p>');
+  }
+  main.innerHTML=header+(message?'<p class="tip" role="status">'+esc(message)+'</p>':'')+body;
+  if(page===2) {
+    $('#project').value=project; $('#level').value=level;
+    $('#search').oninput=$('#level').onchange=$('#project').onchange=search;
+    search();
+  }
+  main.focus(); window.scrollTo(0,0);
+}
+function search(){
+  filter=$('#search').value; project=$('#project').value; level=$('#level').value;
+  const keys=Object.keys(data.tasks).filter(k=>{
+    const t=data.tasks[k];
+    return (!project||project===t.project)&&(!level||level===t.level)&&
+      [k,t.name,subject(k),t.prompt,data.skills[data.paths[k][3]].name].join(' ').toLowerCase().includes(filter.trim().toLowerCase());
+  }).sort((a,b)=>data.tasks[a].level.localeCompare(data.tasks[b].level));
+  $('#results').innerHTML='<p class="muted" role="status">'+keys.length+' activities</p>'+keys.map(k=>row(k)).join('');
+}
+function exercise(){
+  const {batch,index,response}=session, key=batch[index], task=data.tasks[key];
+  main.innerHTML='<div class="line"><h1>'+esc(task.name)+'</h1><button id="cancel">Leave session</button></div><section><p class="muted">'+esc(subject(key))+' · '+task.level+' · '+(index+1)+' of '+batch.length+'</p><p class="prompt">'+esc(task.prompt)+'</p><form id="practice">'+
+    (!response?'<label for="answer">Your answer or work reference</label><textarea id="answer" required></textarea><button class="primary">Check response</button>':
+      '<p>Your response · '+esc(response)+'</p><div class="tip">Criterion · '+esc(task.criterion)+'</div><label for="outcome">How did you do?</label><select id="outcome" required><option value="">Choose outcome</option><option value="independent">Independent</option><option value="assisted">Assisted</option><option value="failed">Failed</option></select><label for="note">Correction or help received (required unless independent)</label><textarea id="note"></textarea><button class="primary">'+(index+1===batch.length?'Save session':'Next exercise')+'</button>')+'</form></section>';
+  $('#cancel').onclick=()=>{if(!busy&&leave())show(page)};
+  if(response) $('#outcome').onchange=()=>$('#note').required=$('#outcome').value!=='independent';
+  $('#answer, #outcome').focus();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b||busy||!data)return;
+  if(b.dataset.page!==undefined && leave())show(+b.dataset.page);
+  if(b.dataset.start)run(async()=>{
+    const batch=await api('start',{key:b.dataset.start});
+    session={batch,index:0,answers:{}}; exercise();
+  });
+});
+document.addEventListener('submit',e=>{
+  if(dialog.open)return;
+  e.preventDefault();
+  run(async()=>{
+    if(e.target.dataset.skill){
+      data=await api('assess',{skill:e.target.dataset.skill,...Object.fromEntries(new FormData(e.target))});
+      show(3,'Judgement recorded.');return;
+    }
+    if(!session.response){
+      const answer=$('#answer').value.trim();
+      if(!answer)return warn('Enter your answer or a work reference.');
+      session.response=answer; exercise();return;
+    }
+    const key=session.batch[session.index], outcome=$('#outcome').value, note=$('#note').value.trim();
+    if(outcome!=='independent'&&!note)return warn('Add the correction or hint.');
+    session.answers[key]=[session.response,outcome,note];
+    if(session.index+1<session.batch.length){ session.index++;session.response='';exercise();return; }
+    data=await api('save',{answers:session.answers});
+    session=null;show(0,'Session saved. Next review for '+title(key)+' · '+data.history[key].due);
+  });
+});
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.isComposing||busy||dialog.open||!data)return;
+  if(e.key==='Escape'&&session){e.preventDefault();if(leave())show(page);return;}
+  if(e.ctrlKey&&e.key==='Enter'&&e.target.form){e.preventDefault();e.target.form.requestSubmit();return;}
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;
+  if(e.key==='?')dialog.showModal();
+  if(session)return;
+  if(e.key.toLowerCase()==='s'&&data.queue.length){show(0);$('.hero button').click();return;}
+  if(/^[1-5]$/.test(e.key))show(Number(e.key)-1);
+  if(e.key==='/'){e.preventDefault();show(2);$('#search').focus();}
+});
+window.onbeforeunload=e=>{if(session){e.preventDefault();e.returnValue=true;}};
+run(async()=>{data=await api('state');show(0);});

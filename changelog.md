@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-dev.8 · 2026-12-18
+
+- Added an optional offline browser dashboard with keyboard shortcuts and pointer controls.
+- Added review, study, search, progress and correction views sharing the CLI profile.
+- Tested submission, stale sessions and local request boundaries.
+
 ## 0.1.0-dev.7 · 2026-12-18
 
 - Added offline SQLite profiles, subject sessions, dated review planning, manual skill judgements and progress reports.

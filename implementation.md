@@ -38,3 +38,9 @@ Each project now includes evaluation, synthesis, investigation, specialist work,
 ## DEV revision 7 · 18 December 2026
 
 The offline CLI uses the existing interval function and a subject queue that groups due activities. Six learner tests cover persistence, isolation, limits, schedule changes, delayed judgement, interactive input and rollback. The session uses local calendar dates. It assumes stable registry IDs and one person operating each profile. There is no migration tool for renamed activities. The program records self-reports and cannot verify independent work or research claims.
+
+## DEV revision 8 · 18 December 2026
+
+The optional browser interface reuses the CLI database and scheduling functions. The server serves three fixed assets and checks the host, origin and a per-launch session token for API calls. It binds only to IPv4 loopback. Local browser users with the link can access the selected profile.
+
+Nineteen automated tests passed locally. Additional Edge checks exercised keyboard-only submission, mouse navigation, judgement recording and touch submission at 360 CSS pixels. Touch was emulated. Physical devices, screen readers and other browser engines remain unverified. The browser checks used temporary synthetic data and are separate from the Python suite.

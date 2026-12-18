@@ -6,6 +6,25 @@
 
 Run `python3 -B activities.py rose` with Python 3.11 or later to print a sample activity set. The project ID selects a CELS exercise.
 
+## Keyboard, mouse and touch
+
+Run `python3 -B study.py` from the checkout with Python 3.11+ and SQLite. It opens the default browser on this computer. Use `--profile demo` to choose an alias shared with learn.py or `--no-browser` to print the local link only. Keep that link private. Stop with Ctrl+C in the terminal when finished.
+
+| Key | Action |
+| --- | --- |
+| 1–5 | Today, Reviews, Browse, Progress or Errors |
+| S | Start the next subject |
+| / | Focus curriculum search |
+| Tab or Shift + Tab | Move between controls |
+| Enter or Space | Activate the focused button |
+| Ctrl + Enter | Submit the current form |
+| Escape | Close help or request to leave a session |
+| ? | Show keyboard help |
+
+Single-key navigation pauses during study and text entry. Click or tap any activity to begin. Reveal the criterion after writing a response, choose an outcome, then save. The whole subject saves together. Expand a skill in Progress to record a judgement. Errors lists assisted and failed attempts. Reload between sessions after CLI changes or a date change.
+
+The interface uses a temporary loopback server with no external assets. It works on touch devices running the server locally. A phone cannot connect to a server running on a separate computer. Records are unencrypted. Use a trusted local browser and keep a single profile window open. Closing the tab does not stop the process.
+
 ## Offline practice
 
 Use a UTF-8 terminal from the repository root. Python 3.11+ with SQLite is sufficient.
