@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.6 · 2026-12-18
+
+- Added 48 advanced activities and subskills. Linked the remaining five subjects.
+- Added research evidence requirements and checks for unique project-level pairs and subject use.
+
 ## 0.1.0-dev.5 · 2026-12-16
 
 - Added 24 tasks, eight skills and eight subskills in Defence, Food, Medics and Care.

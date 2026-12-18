@@ -39,9 +39,15 @@ python3 -B activities.py rose
 python3 -B activities.py rose --answers
 ```
 
-The [activity registry](projects/activities.tsv) contains six proposed tasks per project, one per level L01–L06. Each row identifies one primary subskill. Follow its parent links for the assessed skill and subject. The examples use synthetic data. For the error book replay import schedule from assessment.review and use the days in temporal/review.toml.
+The [activity registry](projects/activities.tsv) contains twelve proposed tasks per project, one per level L01–L12. Each row identifies one primary subskill. Follow its parent links for the assessed skill and subject. The examples use synthetic data. For the error book replay import schedule from assessment.review and use the days in temporal/review.toml.
 
 Save work privately by activity ID, date and assistance received. Check each criterion after the attempt. Revisit the same skill with changed inputs before judging mastery.
+
+## L12 evidence protocol
+
+Treat the final task as a research brief. State a testable contribution and compare it with the closest prior work, citing sources and recording the search limits. Freeze the baseline and evaluation criteria before testing. Provide inputs, versions, commands, outputs and counterexamples. Separate synthetic results from observations.
+
+An independent reviewer must reproduce the comparison and assess the originality claim. Record unresolved objections. Report a null result honestly and leave originality unverified if evidence is insufficient. Completing a worksheet confers no qualification.
 
 ## Licence
 

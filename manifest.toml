@@ -1,5 +1,5 @@
 id = "cels"
-version = "0.1.0-dev.5"
+version = "0.1.0-dev.6"
 branch = "dev"
 digital_first = true
 analogue_optional = true

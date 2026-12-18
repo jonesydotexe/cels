@@ -11,8 +11,8 @@ class Framework(unittest.TestCase):
     def test_coverage(self):
         from audit import coverage
         data = coverage(validate())
-        self.assertEqual(sum(r["linked"] for r in data.values()), 32)
-        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 5)
+        self.assertEqual(sum(r["linked"] for r in data.values()), 37)
+        self.assertEqual(sum(len(r["unlinked"]) for r in data.values()), 0)
         self.assertEqual(data["general"]["shared"], ["s-arithmetic"])
         self.assertEqual(data["infrastructure"]["shared"], ["s-programming"])
         self.assertTrue(all(r["linked"] for r in data.values()))
@@ -32,8 +32,8 @@ class Framework(unittest.TestCase):
         tables = validate()
         for project, info in tables["projects"].items():
             rows = [r for r in tables["activities"].values() if r["project"] == project]
-            self.assertEqual(len(rows), 6)
-            self.assertEqual({r["level"] for r in rows}, {f"L{i:02}" for i in range(1, 7)})
+            self.assertEqual(len(rows), 12)
+            self.assertEqual({r["level"] for r in rows}, {f"L{i:02}" for i in range(1, 13)})
             self.assertEqual({lineage(tables, r["subskill"])[2] for r in rows},
                              set(info["subjects"].split(",")))
 
@@ -55,17 +55,29 @@ class Framework(unittest.TestCase):
                 with redirect_stdout(StringIO()) as stream:
                     render(tables, project, answers)
                 output = stream.getvalue()
-                self.assertEqual(output.count("## L"), 6)
+                self.assertEqual(output.count("## L"), 12)
                 for row in tables["activities"].values():
                     if row["project"] == project:
                         self.assertIn(row["prompt"], output)
                         self.assertEqual(row["criterion"] in output, answers)
+
+    def test_advanced_matrix(self):
+        from hierarchy import lineage
+        tables = validate()
+        rows = list(tables["activities"].values())
+        self.assertEqual(len(rows), 96)
+        self.assertEqual({lineage(tables, r["subskill"])[2] for r in rows}, set(tables["subjects"]))
+        for row in rows:
+            if row["level"] == "L12":
+                self.assertIn("independent reproduction", row["criterion"])
 
     def test_snapshot(self):
         validate()
 
     def test_rejected_edits(self):
         edits = [
+            ("projects/activities.tsv", "L12", "L11"),
+            ("projects/activities.tsv", "u-chord-analysis-l08", "u-word-segmentation-l09"),
             ("projects/activities.tsv", "L01", "L02"),
             ("projects/activities.tsv", "u-script-recognition-01", "u-subtraction-01"),
             ("projects/activities.tsv", "u-script-recognition-01", "u-unknown"),

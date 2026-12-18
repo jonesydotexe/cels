@@ -36,3 +36,7 @@ The table above records the original audit. Nine additional subject links now ha
 ## Revision 5 follow-up
 
 All eight projects now have six tasks each. Of 37 subjects, 32 have project links. Algebra, statistics, epistemology, formal logic and harmony remain unlinked in General. These counts measure explicit curriculum links only.
+
+## Revision 6 · 18 December 2026
+
+All 37 provisional subjects now have an explicit activity. ROSE covers epistemology and harmony. The energy project uses algebra, the error book uses formal logic and the lookup benchmark uses statistics. Each retains its original General owner. No historical gaps above remain open within this catalogue.

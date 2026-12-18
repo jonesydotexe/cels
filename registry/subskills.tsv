@@ -54,3 +54,51 @@ u-diagram-audit-01	Correct reversed labels against a reference sequence	k-diagra
 u-delayed-trace-01	Reconstruct a pathway after a delay and check each link	k-delayed-trace
 u-directory-fields-01	Distinguish a verification date from service hours	k-directory-fields
 u-directory-revision-01	Combine dated changes with unresolved entries	k-directory-revision
+u-source-evaluation-l07	Evaluate a vocabulary claim	k-source-evaluation
+u-chord-analysis-l08	Combine harmony and phrase structure	k-chord-analysis
+u-word-segmentation-l09	Investigate suffix errors	k-word-segmentation
+u-vocabulary-audit-l10	Reconcile homographs	k-vocabulary-audit
+u-script-recognition-l11	Formulate a contrast test	k-script-recognition
+u-vocabulary-audit-l12	Defend a sense alignment method	k-vocabulary-audit
+u-tariff-comparison-l07	Evaluate tariff sensitivity	k-tariff-comparison
+u-linear-equations-l08	Model a tariff crossover	k-linear-equations
+u-household-monitoring-l09	Investigate a missing reading	k-household-monitoring
+u-energy-measurement-l10	Bound meter uncertainty	k-energy-measurement
+u-cash-flow-planning-l11	Formulate a budget stress test	k-cash-flow-planning
+u-household-monitoring-l12	Defend a reset detector	k-household-monitoring
+u-walk-comparison-l07	Evaluate route forecasts	k-walk-comparison
+u-time-allocation-l08	Combine route constraints	k-time-allocation
+u-walk-log-l09	Investigate time discrepancies	k-walk-log
+u-map-reading-l10	Quantify scale error	k-map-reading
+u-pacing-l11	Formulate a pacing study	k-pacing
+u-walk-comparison-l12	Defend a route estimator	k-walk-comparison
+u-population-measures-l07	Evaluate denominators	k-population-measures
+u-diagram-audit-l08	Combine diagram conventions	k-diagram-audit
+u-delayed-trace-l09	Investigate scoring sensitivity	k-delayed-trace
+u-population-measures-l10	Standardise sample rates	k-population-measures
+u-diagram-audit-l11	Formulate a diagram audit	k-diagram-audit
+u-delayed-trace-l12	Defend a reconstruction metric	k-delayed-trace
+u-consent-analysis-l07	Evaluate scope conflicts	k-consent-analysis
+u-directory-revision-l08	Combine conflicting notices	k-directory-revision
+u-study-interpretation-l09	Investigate attrition bias	k-study-interpretation
+u-institutional-analysis-l10	Separate funding and operation	k-institutional-analysis
+u-service-mapping-l11	Formulate a freshness audit	k-service-mapping
+u-directory-revision-l12	Defend a reconciliation rule	k-directory-revision
+u-deductive-reasoning-l07	Evaluate a mastery inference	k-deductive-reasoning
+u-lesson-design-l08	Combine retrieval and feedback	k-lesson-design
+u-review-replay-l09	Investigate review divergence	k-review-replay
+u-rubric-design-l10	Calibrate an assessment rubric	k-rubric-design
+u-retrieval-practice-l11	Formulate a transfer hypothesis	k-retrieval-practice
+u-review-replay-l12	Defend a scheduling policy	k-review-replay
+u-stock-reconciliation-l07	Evaluate stock records	k-stock-reconciliation
+u-recipe-scaling-l08	Combine recipes under constraints	k-recipe-scaling
+u-yield-estimation-l09	Investigate aggregation bias	k-yield-estimation
+u-nutrient-comparison-l10	Normalise mixed serving data	k-nutrient-comparison
+u-stock-reconciliation-l11	Formulate a waste model	k-stock-reconciliation
+u-stock-reconciliation-l12	Defend an inventory policy	k-stock-reconciliation
+u-lookup-testing-l07	Evaluate lookup stability	k-lookup-testing
+u-indexing-l08	Combine independent indexes	k-indexing
+u-descriptive-statistics-l09	Investigate latency outliers	k-descriptive-statistics
+u-signal-interpretation-l10	Calibrate signal conversion	k-signal-interpretation
+u-bounded-lookup-l11	Formulate a lookup benchmark	k-bounded-lookup
+u-lookup-testing-l12	Defend a lookup strategy	k-lookup-testing

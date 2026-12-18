@@ -30,3 +30,7 @@ The four high-priority projects each have six proposed activities spanning L01�
 ## DEV revision 5
 
 Defence and Food retain medium priority. Medics and Care retain low priority. Each now has six activities. The 48 tasks cover L01–L06 across eight projects. All are proposed examples. The walking log, stock ledger, reference sequences and service directory scenarios use classroom data. For delayed recall, keep the reference out of sight during reconstruction and record any help separately. No learner results or external provider checks are claimed. L07–L12 remain unpopulated in the activity registry.
+
+## DEV revision 6 · 18 December 2026
+
+Each project now includes evaluation, synthesis, investigation, specialist work, hypothesis formulation and an original research brief. All 96 prompts are DEV proposals. The 37 registered subjects each have an activity. This checks reach within the provisional catalogue only. Task difficulty, qualification mapping and educational effectiveness remain unverified. No L12 research has been conducted here.
