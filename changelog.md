@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.7 · 2026-12-18
+
+- Added offline SQLite profiles, subject sessions, dated review planning, manual skill judgements and progress reports.
+- Added isolated learner tests with temporary data.
+
 ## 0.1.0-dev.6 · 2026-12-18
 
 - Added 48 advanced activities and subskills. Linked the remaining five subjects.

@@ -34,3 +34,7 @@ Defence and Food retain medium priority. Medics and Care retain low priority. Ea
 ## DEV revision 6 · 18 December 2026
 
 Each project now includes evaluation, synthesis, investigation, specialist work, hypothesis formulation and an original research brief. All 96 prompts are DEV proposals. The 37 registered subjects each have an activity. This checks reach within the provisional catalogue only. Task difficulty, qualification mapping and educational effectiveness remain unverified. No L12 research has been conducted here.
+
+## DEV revision 7 · 18 December 2026
+
+The offline CLI uses the existing interval function and a subject queue that groups due activities. Six learner tests cover persistence, isolation, limits, schedule changes, delayed judgement, interactive input and rollback. The session uses local calendar dates. It assumes stable registry IDs and one person operating each profile. There is no migration tool for renamed activities. The program records self-reports and cannot verify independent work or research claims.

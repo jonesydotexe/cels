@@ -6,6 +6,18 @@
 
 Run `python3 -B activities.py rose` with Python 3.11 or later to print a sample activity set. The project ID selects a CELS exercise.
 
+## Offline practice
+
+Use a UTF-8 terminal from the repository root. Python 3.11+ with SQLite is sufficient.
+
+```sh
+python3 -B learn.py plan
+python3 -B learn.py study
+python3 -B learn.py report
+```
+
+Study presents one subject session. Answer before reading the criterion, then record your outcome. Repeat study for the next subject. Use [profile instructions](profiles/readme.md) for advanced access, evidence and storage details.
+
 ## Verification
 
 Run `python3 -B validate.py` and `python3 -B -m unittest -v` from the repository root. See the curriculum audit below for coverage gaps.
