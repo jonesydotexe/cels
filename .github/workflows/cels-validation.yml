@@ -65,3 +65,10 @@ jobs:
       - run: python -B proposals/cels005/browser_acceptance.py
       - run: python -B -m proposals.cels005.browser_reviews
       - run: python -B browser_backup.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Accessibility · axe-core and keyboard flows
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cels-axe" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+          AXE_CORE="$RUNNER_TEMP/cels-axe/node_modules/axe-core/axe.min.js" python -B browser_accessibility.py

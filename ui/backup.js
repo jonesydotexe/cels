@@ -48,6 +48,7 @@ el('download').onclick=()=>run(async()=>{
  document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  el('downloadStatus').textContent='Download requested. Check your downloads before closing.';
+ el('downloadStatus').focus();
 });
 el('preview').onclick=()=>run(async()=>{
  reset();

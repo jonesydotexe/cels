@@ -20,7 +20,11 @@
   const label=state.profile;
   const message=document.createElement('p');
   message.setAttribute('role','status');
-  panel.before(message);
+  message.tabIndex=-1;
+  message.className='note';
+  const region=document.createElement('section');
+  region.setAttribute('aria-label','Review status');
+  region.append(message);panel.before(region);
   message.textContent='Local profile · '+label;
   function redraw(){
    integration.review=false;
@@ -57,9 +61,11 @@
     }else{
      message.textContent='Saved in '+label+' · Due '+state.cards[skill].due;
      by('save-review').remove();
+     message.focus();
     }
    }catch{
     message.textContent='Could not confirm the change. Reload to check your profile and review dates.';
+    message.focus();
    }finally{
     controls.forEach(b=>b.disabled=false);busy=false;
    }

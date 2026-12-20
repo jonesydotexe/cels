@@ -2,17 +2,16 @@
 const $ = s => document.querySelector(s), main = $('main'), dialog = $('dialog');
 const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pages = ['Today','Reviews','Browse','Progress','Errors'];
-const token = location.hash.slice(1) || sessionStorage.getItem('session');
+const token = (/^#[a-f0-9]{48}$/.test(location.hash) ? location.hash.slice(1) : sessionStorage.getItem('session'));
 if (token) sessionStorage.setItem('session', token);
 history.replaceState(null, '', '/');
-let data, page = 0, session, busy = false, timer, filter = '', project = '', level = '';
+let data, page = 0, session, busy = false, filter = '', project = '', level = '';
 const title = key => data.tasks[key].name;
 const subject = key => data.subjects[data.paths[key][2]].name;
 const due = () => Object.values(data.history).filter(r=>r.due<=data.day).sort((a,b)=>a.due.localeCompare(b.due));
 function warn(message) {
   $('#notice').textContent = message;
-  clearTimeout(timer);
-  timer = setTimeout(()=>$('#notice').textContent='',5000);
+  $('#notice').focus();
 }
 async function api(op, fields={}) {
   const response = await fetch('/api',{method:'POST',headers:{'X-Session':token,'Content-Type':'application/json'},
@@ -24,11 +23,16 @@ async function api(op, fields={}) {
 }
 async function run(fn) {
   if (busy) return;
+  $('#notice').textContent='';
   busy = true;
   try { await fn(); } catch(e) { warn(e.message); } finally { busy=false; }
 }
 $('nav').innerHTML = pages.map((p,i)=>'<button data-page="'+i+'">'+p+' <kbd>'+(i+1)+'</kbd></button>').join('');
+const shortcuts=$('#shortcuts');
+shortcuts.checked=sessionStorage.getItem('shortcuts')!=='off';
+shortcuts.onchange=()=>sessionStorage.setItem('shortcuts',shortcuts.checked?'on':'off');
 $('#help').onclick = ()=>dialog.showModal();
+$('.skip').onclick=e=>{e.preventDefault();main.focus()};
 const art = '<svg viewBox="0 0 460 230" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="328" cy="94" r="54" fill="#ffda8c"/><path d="M0 230L170 85 227 136 272 99 380 196 460 121V230" fill="#4d856d"/><path d="M0 230Q180 172 248 158T460 87V230" fill="#85b394"/><path d="M0 230Q135 124 253 190T460 140V230" fill="#286455"/><path d="M105 230Q200 214 295 178T460 153V230" fill="#174b40"/><path d="M237 230Q378 205 324 190T377 159Q268 176 306 193T186 230" fill="#f4d699"/></svg>';
 function row(key, note='') {
   const task=data.tasks[key];
@@ -41,6 +45,8 @@ function leave() {
   return true;
 }
 function show(index, message='') {
+  $('#notice').textContent='';
+  document.title=pages[index]+' · CELS Study';
   page=index;
   document.querySelectorAll('[data-page]').forEach((b,i)=>i===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   const history=Object.values(data.history);
@@ -58,9 +64,9 @@ function show(index, message='') {
     body='<h2>Due now · '+due().length+'</h2>'+ (due().map(r=>row(r.activity,'Due '+r.due)).join('')||'<p>No reviews due today.</p>')+
       '<h2>Upcoming</h2>'+(upcoming.map(r=>row(r.activity,'Scheduled '+r.due)).join('')||'<p>Complete a session to schedule a review.</p>');
   } else if (page===2) {
-    body='<div class="tools"><input id="search" type="search" aria-label="Search curriculum" placeholder="Search activities or subjects" value="'+esc(filter)+'"><select id="project" aria-label="Project"><option value="">All projects</option>'+
-      Object.entries(data.projects).map(([k,r])=>'<option value="'+k+'">'+esc(r.name)+'</option>').join('')+'</select><select id="level" aria-label="Level"><option value="">All levels</option>'+
-      [...new Set(Object.values(data.tasks).map(t=>t.level))].sort().map(l=>'<option>'+l+'</option>').join('')+'</select></div><div id="results"></div>';
+    body='<div class="tools"><label>Search curriculum<input id="search" type="search" aria-label="Search curriculum" placeholder="Search activities or subjects" value="'+esc(filter)+'"></label><label>Project<select id="project" aria-label="Project"><option value="">All projects</option>'+
+      Object.entries(data.projects).map(([k,r])=>'<option value="'+k+'">'+esc(r.name)+'</option>').join('')+'</select></label><label>Level<select id="level" aria-label="Level"><option value="">All levels</option>'+
+      [...new Set(Object.values(data.tasks).map(t=>t.level))].sort().map(l=>'<option>'+l+'</option>').join('')+'</select></label></div><p class="muted" id="count" role="status"></p><div id="results"></div>';
   } else if (page===3) {
     body='<p>'+history.length+' / '+Object.keys(data.tasks).length+' activities attempted · '+due().length+' reviews due</p>';
     const skills=[...new Set(history.map(r=>r.skill))].sort();
@@ -91,13 +97,14 @@ function search(){
     return (!project||project===t.project)&&(!level||level===t.level)&&
       [k,t.name,subject(k),t.prompt,data.skills[data.paths[k][3]].name].join(' ').toLowerCase().includes(filter.trim().toLowerCase());
   }).sort((a,b)=>data.tasks[a].level.localeCompare(data.tasks[b].level));
-  $('#results').innerHTML='<p class="muted" role="status">'+keys.length+' activities</p>'+keys.map(k=>row(k)).join('');
+  $('#count').textContent=keys.length+' activities';
+  $('#results').innerHTML=keys.map(k=>row(k)).join('');
 }
 function exercise(){
   const {batch,index,response}=session, key=batch[index], task=data.tasks[key];
-  main.innerHTML='<div class="line"><h1>'+esc(task.name)+'</h1><button id="cancel">Leave session</button></div><section><p class="muted">'+esc(subject(key))+' · '+task.level+' · '+(index+1)+' of '+batch.length+'</p><p class="prompt">'+esc(task.prompt)+'</p><form id="practice">'+
-    (!response?'<label for="answer">Your answer or work reference</label><textarea id="answer" required></textarea><button class="primary">Check response</button>':
-      '<p>Your response · '+esc(response)+'</p><div class="tip">Criterion · '+esc(task.criterion)+'</div><label for="outcome">How did you do?</label><select id="outcome" required><option value="">Choose outcome</option><option value="independent">Independent</option><option value="assisted">Assisted</option><option value="failed">Failed</option></select><label for="note">Correction or help received (required unless independent)</label><textarea id="note"></textarea><button class="primary">'+(index+1===batch.length?'Save session':'Next exercise')+'</button>')+'</form></section>';
+  main.innerHTML='<div class="line"><h1>'+esc(task.name)+'</h1><button id="cancel">Leave session</button></div><section><p class="muted">'+esc(subject(key))+' · '+task.level+' · '+(index+1)+' of '+batch.length+'</p><p class="prompt" id="prompt">'+esc(task.prompt)+'</p><form id="practice">'+
+    (!response?'<label for="answer">Your answer or work reference</label><textarea id="answer" aria-describedby="prompt" required></textarea><button class="primary">Check response</button>':
+      '<p>Your response · '+esc(response)+'</p><div class="tip" id="criterion">Criterion · '+esc(task.criterion)+'</div><label for="outcome">How did you do?</label><select id="outcome" aria-describedby="criterion" required><option value="">Choose outcome</option><option value="independent">Independent</option><option value="assisted">Assisted</option><option value="failed">Failed</option></select><label for="note">Correction or help received (required unless independent)</label><textarea id="note"></textarea><button class="primary">'+(index+1===batch.length?'Save session':'Next exercise')+'</button>')+'</form></section>';
   $('#cancel').onclick=()=>{if(!busy&&leave())show(page)};
   if(response) $('#outcome').onchange=()=>$('#note').required=$('#outcome').value!=='independent';
   $('#answer, #outcome').focus();
@@ -137,7 +144,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&session){e.preventDefault();if(leave())show(page);return;}
   if(e.ctrlKey&&e.key==='Enter'&&e.target.form){e.preventDefault();e.target.form.requestSubmit();return;}
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;
-  if(e.key==='?')dialog.showModal();
+  if(!shortcuts.checked)return;
+  if(e.key==='?'){e.preventDefault();dialog.showModal();return;}
   if(session)return;
   if(e.key.toLowerCase()==='s'&&data.queue.length){show(0);$('.hero button').click();return;}
   if(/^[1-5]$/.test(e.key))show(Number(e.key)-1);
