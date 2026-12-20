@@ -75,11 +75,20 @@ class GeneralHistory(unittest.TestCase):
             self.save(previous=None)
         self.assertEqual(len(history(self.db)),2)
 
+    def test_upper_level_routes(self):
+        for strand in ("lit", "num", "rea"):
+            for level in (3, 4):
+                result = self.save(unit=f"{strand}-0{level}")
+                self.assertEqual(result["suggestion"]["unit"], f"{strand}-0{level+1}")
+            result = self.save(unit=strand+"-06", outcome="failed")
+            self.assertEqual(result["suggestion"]["unit"], strand+"-05")
+
+
     def test_independent_histories_and_deletion(self):
         for key in UNITS:
             self.save(unit=key, outcome="assisted")
         first = history(self.db)[0]
-        self.assertEqual(len(history(self.db)),9)
+        self.assertEqual(len(history(self.db)),18)
         with closing(connect("beta",self.folder)) as other:
             self.assertEqual(history(other),[])
         data = dict(op="general-remove",unit=first["unit"],day=self.day.isoformat(),
@@ -89,7 +98,7 @@ class GeneralHistory(unittest.TestCase):
         data["consent"] = True
         result = action(self.db,data,self.day)
         self.assertNotIn(first["unit"],result["latest"])
-        self.assertEqual(len(result["errors"]),8)
+        self.assertEqual(len(result["errors"]),17)
 
     def test_v1_v2_recovery_and_corruption(self):
         target = self.base / "learner.json"

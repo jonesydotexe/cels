@@ -3,10 +3,10 @@ import json
 from graphlib import TopologicalSorter
 from pathlib import Path
 
-LEVELS = ("L01", "L02", "L03")
-STRANDS = {"Literacy": ("sentence-construction",)*3,
-           "Numeracy": ("addition", "addition", "subtraction"),
-           "Reasoning": ("deductive-reasoning",)*3}
+LEVELS = ("L01", "L02", "L03", "L04", "L05", "L06")
+STRANDS = {"Literacy": ("sentence-construction",)*6,
+           "Numeracy": ("addition", "addition", "subtraction") + ("linear-equations",)*3,
+           "Reasoning": ("deductive-reasoning",)*6}
 
 
 def validate(data, graph, tables):

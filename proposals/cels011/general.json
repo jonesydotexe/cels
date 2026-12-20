@@ -109,6 +109,205 @@
       "task": "Every bicycle in a shed has wheels. An object in the shed has wheels. Explain why you cannot be certain it is a bicycle.",
       "criterion": "Give a possible non-bicycle with wheels and explain how it fits the rule.",
       "model": "A wheelbarrow could also be in the shed. Every bicycle could still have wheels even if a wheelbarrow has wheels too."
+    },
+    {
+      "id": "lit-04",
+      "strand": "Literacy",
+      "level": "L04",
+      "skill": "k-sentence-construction",
+      "before": [
+        "lit-03"
+      ],
+      "title": "Write a clear instruction",
+      "question": "Sam must send the form to Lee before noon. Which instruction keeps all three details?",
+      "choices": [
+        "Lee, send Sam the form before noon.",
+        "Sam, send Lee the form at noon.",
+        "Sam, send Lee the form before noon."
+      ],
+      "answer": 2,
+      "hint": "Check the sender, recipient and deadline.",
+      "why": "Sam sends it, Lee receives it and noon is too late.",
+      "task": "Ask Ari to call Jo after lunch in one sentence.",
+      "criterion": "Name the caller, recipient and time.",
+      "model": "Ari, call Jo after lunch."
+    },
+    {
+      "id": "lit-05",
+      "strand": "Literacy",
+      "level": "L05",
+      "skill": "k-sentence-construction",
+      "before": [
+        "lit-04"
+      ],
+      "title": "Resolve an ambiguous reference",
+      "question": "“When Ana called Bea, she was on the train.” Why might two readers disagree?",
+      "choices": [
+        "She could mean Ana or Bea.",
+        "The sentence gives two train times.",
+        "The caller is unnamed."
+      ],
+      "answer": 0,
+      "hint": "Replace she with each name in turn.",
+      "why": "Either person could be travelling. The sentence identifies the caller only.",
+      "task": "Rewrite “Mina told Liv that she won” twice to show each possible winner.",
+      "criterion": "Keep Mina as speaker and name a different winner each time.",
+      "model": "Mina told Liv that Mina won. Mina told Liv that Liv won."
+    },
+    {
+      "id": "lit-06",
+      "strand": "Literacy",
+      "level": "L06",
+      "skill": "k-sentence-construction",
+      "before": [
+        "lit-05"
+      ],
+      "title": "Combine two notices",
+      "question": "One notice says “The library opens at 10.” Another says “On Fridays it opens at 12 instead.” Which summary preserves both?",
+      "choices": [
+        "The library opens at 12 every day.",
+        "The library opens at 10 except on Fridays, when it opens at 12.",
+        "The library opens twice on Fridays."
+      ],
+      "answer": 1,
+      "hint": "Look for the exception to the usual time.",
+      "why": "Instead replaces the usual opening on Friday.",
+      "task": "Combine “Delivery costs £4” and “Orders of £30 or more get free delivery” in one sentence.",
+      "criterion": "Include the fee, the exception and the exact boundary.",
+      "model": "Delivery costs £4 unless you spend at least £30, when it is free."
+    },
+    {
+      "id": "num-04",
+      "strand": "Numeracy",
+      "level": "L04",
+      "skill": "k-linear-equations",
+      "before": [
+        "num-03",
+        "prep-linear-equations"
+      ],
+      "title": "Recover a unit price",
+      "question": "Three identical tickets plus one £2 booking fee cost £20. What is the price per ticket?",
+      "choices": [
+        "£6",
+        "£7",
+        "£8"
+      ],
+      "answer": 0,
+      "hint": "Remove the fee before sharing the balance.",
+      "why": "£20 minus £2 leaves £18 for three tickets. £18 divided by 3 is £6.",
+      "task": "Four equal fares and a single £3 fee total £31. Find one fare and check it.",
+      "criterion": "Subtract the fee, divide by four and verify the total.",
+      "model": "£28 divided by 4 is £7. Four lots of £7 plus £3 gives £31."
+    },
+    {
+      "id": "num-05",
+      "strand": "Numeracy",
+      "level": "L05",
+      "skill": "k-linear-equations",
+      "before": [
+        "num-04"
+      ],
+      "title": "Find the modelling error",
+      "question": "A bike costs £5 once plus £3 per hour. Jo solves 5 + 3h = 26 by dividing 26 by 3 and then subtracting 5. What went wrong?",
+      "choices": [
+        "The hourly rate should be added once.",
+        "The fixed fee was treated as hours after division.",
+        "The correct equation is 5h + 3 = 26."
+      ],
+      "answer": 1,
+      "hint": "Track which quantities are pounds and which are hours.",
+      "why": "Remove £5 first. £21 divided by £3 per hour gives 7 hours.",
+      "task": "A £2 fee plus £4 per visit totals £22. Explain why 22 divided by 4 minus 2 fails.",
+      "criterion": "Identify the unit mismatch and calculate the visits.",
+      "model": "The £2 fee cannot be subtracted from a count of visits. (£22 minus £2) divided by £4 gives 5 visits."
+    },
+    {
+      "id": "num-06",
+      "strand": "Numeracy",
+      "level": "L06",
+      "skill": "k-linear-equations",
+      "before": [
+        "num-05"
+      ],
+      "title": "Compare two plans",
+      "question": "Plan A costs £6 plus £2 per visit. Plan B costs £4 per visit. When are they equal and which costs less at five visits?",
+      "choices": [
+        "Two visits, then B",
+        "Three visits, then B",
+        "Three visits, then A"
+      ],
+      "answer": 2,
+      "hint": "Find when the £2 saving per visit covers £6.",
+      "why": "Both cost £12 at three visits. At five visits A costs £16 and B costs £20.",
+      "task": "Compare £8 plus £2 per trip with £4 per trip. Find the break-even point and the cheaper choice at six trips.",
+      "criterion": "Equate the totals and check both prices at six trips.",
+      "model": "8 + 2t = 4t gives four trips. At six trips the first costs £20 and the second £24."
+    },
+    {
+      "id": "rea-04",
+      "strand": "Reasoning",
+      "level": "L04",
+      "skill": "k-deductive-reasoning",
+      "before": [
+        "rea-03"
+      ],
+      "title": "Apply a two-part rule",
+      "question": "A parcel qualifies exactly when it is sealed and weighs under 2 kg. Which qualifies?",
+      "choices": [
+        "Sealed, 2 kg",
+        "Open, 1 kg",
+        "Sealed, 1.5 kg"
+      ],
+      "answer": 2,
+      "hint": "Check both conditions including the boundary.",
+      "why": "Only the sealed 1.5 kg parcel meets both conditions.",
+      "task": "A pass works exactly when signed and dated. Decide whether a signed but undated pass works.",
+      "criterion": "Identify the missing requirement and conclude.",
+      "model": "It fails because the date is missing."
+    },
+    {
+      "id": "rea-05",
+      "strand": "Reasoning",
+      "level": "L05",
+      "skill": "k-deductive-reasoning",
+      "before": [
+        "rea-04"
+      ],
+      "title": "Test a universal claim",
+      "question": "Someone claims every late train is crowded. Which observation disproves this?",
+      "choices": [
+        "A late train with no passengers",
+        "A crowded train arriving on time",
+        "A late crowded train"
+      ],
+      "answer": 0,
+      "hint": "Find a case where the condition holds but the conclusion fails.",
+      "why": "One late empty train contradicts the claim about every late train.",
+      "task": "Give a counterexample to “Every red folder is locked” and explain why it works.",
+      "criterion": "Meet the colour condition while breaking the lock condition.",
+      "model": "A red unlocked folder is red but fails the claimed requirement."
+    },
+    {
+      "id": "rea-06",
+      "strand": "Reasoning",
+      "level": "L06",
+      "skill": "k-deductive-reasoning",
+      "before": [
+        "rea-05"
+      ],
+      "title": "Combine rules and exceptions",
+      "question": "All staff may enter the lab except trainees. Everyone allowed into the lab must wear goggles. Pat is staff and wears goggles. What follows?",
+      "choices": [
+        "Pat must be allowed in.",
+        "Pat must be a trainee.",
+        "Pat might be a trainee, so permission is uncertain."
+      ],
+      "answer": 2,
+      "hint": "Does wearing goggles prove permission?",
+      "why": "Both a trainee and another staff member could wear goggles. The missing fact is training status.",
+      "task": "All members except guests may vote. Voters must show ID. A member shows ID. Is eligibility certain? Give two cases.",
+      "criterion": "Distinguish a necessary condition from permission and apply the exception.",
+      "model": "No. A guest member with ID cannot vote. A non-guest member with ID may vote."
     }
   ]
 }

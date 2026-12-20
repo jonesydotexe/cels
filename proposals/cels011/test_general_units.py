@@ -14,10 +14,10 @@ class GeneralUnits(unittest.TestCase):
         self.data = json.loads(Path(__file__).with_name("general.json").read_text(encoding="utf8"))
 
     def test_complete_matrix(self):
-        self.assertEqual(len(GENERAL), 9)
+        self.assertEqual(len(GENERAL), 18)
         for strand in ("Literacy","Numeracy","Reasoning"):
             self.assertEqual({u["level"] for u in GENERAL if u["strand"] == strand},
-                             {"L01","L02","L03"})
+                             {"L01","L02","L03","L04","L05","L06"})
         self.assertEqual(len(TABLES["activities"]), 96)
 
     def test_answer_keys(self):
@@ -29,7 +29,14 @@ class GeneralUnits(unittest.TestCase):
             "num-03":"It rose by 7 because 18 plus 7 is 25.",
             "rea-01":"Jo wins a badge.",
             "rea-02":"Nia is a member, so has a pass and may enter.",
-            "rea-03":"No. Visitors might wear badges too."})
+            "rea-03":"No. Visitors might wear badges too.",
+            "lit-04":"Sam, send Lee the form before noon.",
+            "lit-05":"She could mean Ana or Bea.",
+            "lit-06":"The library opens at 10 except on Fridays, when it opens at 12.",
+            "num-04":"£6", "num-05":"The fixed fee was treated as hours after division.",
+            "num-06":"Three visits, then A", "rea-04":"Sealed, 1.5 kg",
+            "rea-05":"A late train with no passengers",
+            "rea-06":"Pat might be a trainee, so permission is uncertain."})
 
     def test_dependency_errors(self):
         for invalid in (["unknown"],["rea-01"],[],["lit-01","lit-01"]):
@@ -41,7 +48,7 @@ class GeneralUnits(unittest.TestCase):
             validate(self.data, GRAPH, TABLES)
 
     def test_malformed_content(self):
-        for field, value in (("skill","k-unknown"),("level","L04"),("strand","Other"),
+        for field, value in (("skill","k-unknown"),("level","L07"),("strand","Other"),
                              ("answer",True),("answer",3),("criterion"," "),
                              ("choices",["same","Same","other"]),("id","num-01")):
             data = deepcopy(self.data)

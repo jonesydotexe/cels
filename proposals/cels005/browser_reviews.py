@@ -60,7 +60,7 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
         with closing(connect("adaptive",folder)) as db:
             assert not cards(db) and not history(db)
         p.reload()
-        button(p,"General practice · L01–L03").tap()
+        button(p,"General practice · L01–L06").tap()
         expect(button(p,"From this check · L01 · Recognise a total")).to_have_count(0)
     with session(browser, home, "alpha") as p:
         button(p, "Begin check").press("Enter")
@@ -98,7 +98,7 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
         with closing(connect("alpha", folder)) as db:
             assert not cards(db)
     with session(browser, home, "alpha") as p:
-        button(p,"General practice · L01–L03").tap()
+        button(p,"General practice · L01–L06").tap()
         button(p,"L02 · Describe how to add").tap()
         button(p,"Add 2 to reach 10, then add all 5.").tap()
         with closing(connect("alpha", folder)) as db:
@@ -106,7 +106,7 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
         button(p,"Save General result to alpha").press("Enter")
         expect(p.get_by_text("Saved in alpha",exact=False)).to_be_focused()
         p.reload()
-        button(p,"General practice · L01–L03").tap()
+        button(p,"General practice · L01–L06").tap()
         expect(button(p,"Try this earlier step · L01 · Recognise a total")).to_be_visible()
         p.locator("#panel summary").last.press("Enter")
         expect(p.get_by_text("Correction · Split 5",exact=False)).to_be_visible()
@@ -115,11 +115,11 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
         expect(button(p,"Save General result to alpha")).to_have_count(0)
         p.get_by_role("link",name="Return to study").tap()
         p.get_by_role("link",name="Open General progress and error book").tap()
-        expect(p.get_by_text("1 of 9 checks recorded",exact=False)).to_be_visible()
+        expect(p.get_by_text("1 of 18 checks recorded",exact=False)).to_be_visible()
         p.locator("#panel summary").first.press("Enter")
         p.once("dialog",lambda d:d.accept())
         button(p,"Remove history for Describe how to add").tap()
-        expect(p.get_by_text("0 of 9 checks recorded",exact=False)).to_be_visible()
+        expect(p.get_by_text("0 of 18 checks recorded",exact=False)).to_be_visible()
         with closing(connect("alpha",folder)) as db:
             assert not history(db)
     print("PASS General opt-in, re-open, earlier step, error book, early practice and removal")
