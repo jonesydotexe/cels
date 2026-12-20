@@ -34,6 +34,14 @@ The study dashboard links to these records from Today, Progress, Reviews and Err
 
 ## CELS-019 · Proposed reassessment
 
-After answering a General check, choose **Try an unseen question**. Each unit has two alternatives in a fixed order. Opening an item consumes it for the lifetime of this page, including skips and access barriers. Only answered alternatives count towards the displayed result. The record disappears on reload. Questions and keys are delivered to the browser, so this is formative practice and cannot establish prior exposure across visits.
+After answering a General check, choose **Try an unseen question**. Each unit has two alternatives in a fixed order. Opening an item consumes it for the lifetime of this page, including skips and access barriers. Only answered alternatives count towards the displayed result. Unsaved exposure disappears on reload. Questions and keys are delivered to the browser, so this is formative practice and cannot establish prior exposure across visits.
 
-Two correct alternatives prompt a provisional M3 evidence review. Verify the learner’s explanation and independent work on a varied task before considering a judgement. One correct answer alone prompts an explanation. Errors suggest guided practice. This proposed threshold has no educational validation. Reassessment never submits answers, changes a review date or awards mastery.
+Two correct alternatives prompt a provisional M3 evidence review. Verify the learner’s explanation and independent work on a varied task before considering a judgement. One correct answer alone prompts an explanation. Errors suggest guided practice. This proposed threshold has no educational validation. No answer text is submitted and no mastery judgement is awarded.
+
+## CELS-020 · Optional delayed checks
+
+Save a scored alternative to start a separate schedule for that unit. The local profile keeps the unit, A/B identifier, outcome, date, stage and due date. No ongoing permission is assumed. Only a deliberate save records each result. Skips, access barriers and early practice cannot advance the schedule. Unsaved exposure cannot be recognised across reloads.
+
+Return to General practice for due checks. A and B alternate, so later reviews reuse familiar questions. Two independent successes on separate dates prompt a transfer check. This cannot establish M5. Remove the unit’s retention history separately from its diagnostic history. Existing backup copies remain unchanged.
+
+Profiles with a retention table export as version 4. Earlier archives remain importable. Older clients cannot import version 4. Profiles and backups are unencrypted.

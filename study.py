@@ -11,6 +11,9 @@ import webbrowser
 from learn import ROOT, TABLES, RULES, TASKS, PATHS, connect, latest, plan, save, assess
 
 
+from proposals.cels011 import retention
+
+
 def state(db, day):
     from proposals.cels005.foundation import cards, GRAPH, GENERAL
     from proposals.cels005.graph import canvas
@@ -23,6 +26,7 @@ def state(db, day):
     for source, records, label in (
         ("Curriculum", history, lambda key: key),
         ("Foundation", cards(db), lambda key: TABLES["skills"][key]["name"]),
+        ("Retention", {k: v[-1] for k, v in retention.snapshot(db).items()}, lambda k: UNITS[k]["title"]),
         ("General", general["latest"], lambda key: UNITS[key]["title"]),
         ("ROSE", rose["latest"], lambda key: ROOTS[key]["word"]),
     ):
@@ -44,6 +48,8 @@ def state(db, day):
 def action(db, data, day):
     if not isinstance(data, dict):
         raise ValueError("Expected an object")
+    if data.get("op") in ("retention-save", "retention-remove"):
+        return retention.change(db, data, day)
     if data.get("op") in ("rose-save", "rose-remove"):
         from proposals.cels013.progress import change
         return change(db, day, data)
@@ -52,7 +58,7 @@ def action(db, data, day):
         return change(db, day, data)
     if data.get("op") == "foundation":
         from proposals.cels005.foundation import snapshot
-        return snapshot(db, day)
+        return dict(snapshot(db, day), retention=retention.snapshot(db))
     if data.get("op") in ("foundation-save", "foundation-remove"):
         from proposals.cels005.foundation import change
         return change(db, day, data)

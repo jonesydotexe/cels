@@ -60,7 +60,7 @@ el('preview').onclick=()=>run(async()=>{
  ticket=result.ticket;
  el('consentText').textContent='I agree to create '+alias+' with this data in unencrypted local storage.';
  el('confirm').hidden=false;
- announce('Valid v'+result.version+' backup for '+alias+'\nAttempts: '+c.attempts+'\nJudgements: '+c.judgements+'\nSaved reviews: '+c.foundation_cards+'\nGeneral results: '+(c.general_history||0)+'\nROSE results: '+(c.rose_history||0));
+ announce('Valid v'+result.version+' backup for '+alias+'\nAttempts: '+c.attempts+'\nJudgements: '+c.judgements+'\nSaved reviews: '+c.foundation_cards+'\nGeneral results: '+(c.general_history||0)+'\nROSE results: '+(c.rose_history||0)+'\nRetention checks: '+(c.retention_history||0));
 });
 el('restore').onclick=()=>run(async()=>{
  if(!ticket||!el('allowRestore').checked)return;

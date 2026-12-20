@@ -46,6 +46,38 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
     home = Path(temp)
     folder = home / ".cels"
     browser = w.chromium.launch()
+    with session(browser, home, "keep") as p:
+        button(p,"General practice · L01–L06").tap()
+        button(p,"L01 · Find the action").tap()
+        button(p,"packs").tap()
+        button(p,"Try an unseen question").tap()
+        button(p,"mends").tap()
+        button(p,"Save retention to keep").tap()
+        expect(p.get_by_text("Retention saved in keep",exact=False)).to_be_focused()
+        p.reload()
+        button(p,"General practice · L01–L06").tap()
+        expect(button(p,"Retention check · Find the action")).to_have_count(0)
+        button(p,"L01 · Find the action").tap()
+        button(p,"packs").tap()
+        button(p,"Try an unseen question").tap()
+        button(p,"carries").tap()
+        expect(button(p,"Save retention to keep")).to_have_count(0)
+        button(p,"All General exercises").tap()
+        p.once("dialog",lambda d:d.accept())
+        button(p,"Delete retention · Find the action").tap()
+        expect(p.get_by_text("Retention removed from keep")).to_be_visible()
+    from proposals.cels011 import retention
+    yesterday = date.today() - timedelta(days=1)
+    with closing(connect("delayed",folder)) as db:
+        retention.change(db,dict(op="retention-save", day=yesterday.isoformat(), consent=True,
+                         previous=None, unit="lit-01", variant="A", outcome="independent"),yesterday)
+    with session(browser, home, "delayed") as p:
+        button(p,"General practice · L01–L06").tap()
+        button(p,"Retention check · Find the action").tap()
+        button(p,"carries").tap()
+        button(p,"Save retention to delayed").tap()
+        expect(p.get_by_text("Two independent answers on separate dates.",exact=False)).to_be_visible()
+        expect(button(p,"Retention check · Find the action")).to_have_count(0)
     with session(browser, home, "adaptive") as p:
         button(p,"Begin check").tap()
         button(p,"Skip").tap()

@@ -136,6 +136,7 @@
   function catalogue(){
    screen('General practice');
    textBlock('Choose any level. Each check has a separate practice task. Suggested earlier steps are optional. Save individual results to record progress and schedule reviews. Mastery stays unchanged.');
+   retentionList();
    overview();
    for(const strand of new Set(units.map(u=>u.strand))){
     textBlock(strand,'h2');
@@ -166,24 +167,79 @@
    earlier(u);
    button('All General exercises',catalogue);
   }
-  // Exposure is scoped to this document. Never write reassessment to the profile.
+  async function keep(u,attempt){
+   if(busy)return;
+   const previous=state.retention[u.id]?.at(-1)??null;
+   if(!attempt&&!confirm('Delete all retention checks for '+u.title+' in '+label+'?'))return;
+   busy=true;
+   const controls=[...panel.querySelectorAll('button:not(:disabled)')];
+   controls.forEach(b=>b.disabled=true);
+   try{
+    const extra=attempt?{variant:attempt.variant,outcome:attempt.result==='correct'?'independent':'failed'}:{};
+    state.retention=await request(attempt?'retention-save':'retention-remove',{
+     day:state.day,unit:u.id,consent:true,previous,...extra
+    });
+    catalogue();
+    message.textContent=attempt?'Retention saved in '+label+' · Due '+state.retention[u.id].at(-1).due:
+     'Retention removed from '+label;
+   }catch{
+    message.textContent='Change unconfirmed. Reload to check saved evidence and review dates.';
+   }finally{
+    controls.forEach(b=>b.disabled=false);
+    busy=false;
+    message.focus();
+   }
+  }
+  function retentionList(){
+   const entries=Object.entries(state.retention).sort((a,b)=>a[1].at(-1).due.localeCompare(b[1].at(-1).due));
+   if(!entries.length)return;
+   textBlock('Retention checks','h2');
+   for(const [key,rows] of entries){
+    const u=byId.get(key),last=rows.at(-1);
+    textBlock(u.title+' · Due '+last.due,'h3');
+    const details=textBlock('','details');
+    textBlock(rows.length+' saved checks · '+u.title,'summary',details);
+    for(const r of rows)textBlock(r.day+' · '+r.variant+' · '+r.outcome,'p',details);
+    if(rows.length>=2&&rows.slice(-2).every(r=>r.outcome==='independent')){
+     textBlock('Two independent answers on separate dates. Check transfer on an unfamiliar task before considering consolidation. Mastery is unchanged.');
+    }
+    if(last.due<=state.day){
+     const variant=last.variant==='A'?'B':'A';
+     if(evidence.get(key)?.some(a=>a.variant===variant)){
+      textBlock('Already opened on this page. Reload to retry this check.');
+     }else button('Retention check · '+u.title,()=>openItem(u,variant));
+    }
+    button('Delete retention · '+u.title,()=>keep(u,null));
+   }
+  }
   const evidence=new Map();
-  function alternatives(u){
+  function alternatives(u,current=null){
    const attempts=evidence.get(u.id)||[];
-   textBlock('Reassessment · this page only','h2');
-   textBlock('Questions count as seen when opened. Reloading clears this record. Your reviews and mastery stay unchanged.');
+   const saved=state.retention[u.id]||[];
+   const last=saved.at(-1);
+   const unused=['A','B'].filter(v=>![...attempts,...saved].some(a=>a.variant===v));
+   textBlock('Reassessment','h2');
+   textBlock('Unseen means absent from saved checks and this page. Reloading clears unsaved attempts. Mastery stays unchanged.');
+   if(current?.result&&(!last||(last.due<=state.day&&last.variant!==current.variant))){
+    textBlock('Optional · Save the unit, question ID, result, date and schedule in '+label+' on this device, unencrypted. No answer text is saved. The next check uses the other question.');
+    button('Save retention to '+label,()=>keep(u,current));
+   }
    const scored=attempts.filter(x=>x.result);
    const correct=scored.filter(x=>x.result==='correct').length;
-   textBlock(correct+' independent answers from '+scored.length+' assessed alternatives. '+(2-attempts.length)+' unseen on this page.');
+   textBlock(correct+' independent answers from '+scored.length+' assessed alternatives. '+unused.length+' unseen.');
    if(correct===2){
     textBlock('Consider M3 · Proficient for review. First explain your method in your own words and solve a varied task independently. These choices alone cannot verify mastery.');
    }else if(scored.length){
     textBlock(correct===scored.length?'Collect M2 evidence by explaining your method in your own words.':'Practise with guidance, then try a different example independently.');
    }
-   if(attempts.length<2){
-    button('Try an unseen question',()=>{
-     const item=u.variants[attempts.length];
-     const attempt={result:null};
+   if(unused.length){
+    button('Try an unseen question',()=>openItem(u,unused[0]));
+   }else textBlock('No unseen questions left for this unit.');
+  }
+  function openItem(u,variant){
+     const attempts=evidence.get(u.id)||[];
+     const item=u.variants[variant==='A'?0:1];
+     const attempt={result:null,variant};
      attempts.push(attempt);
      evidence.set(u.id,attempts);
      screen('Reassessment · '+u.title);
@@ -199,15 +255,14 @@
        textBlock('Answer · '+item.choices[item.answer]);
        textBlock(item.why).className='note';
       }
-      alternatives(u);
+      alternatives(u,attempt);
       button('Try the practice task',()=>practice(u));
       button('All General exercises',catalogue);
      }
      item.choices.forEach((choice,i)=>button(choice,()=>finish(i),answers));
      button('Skip',()=>finish(-1));
      button('I can’t access this',()=>finish(-2));
-    });
-   }else textBlock('No unseen questions left for this unit on this page.');
+
   }
   function feedback(u,index,helped){
    const correct=index===u.answer;
