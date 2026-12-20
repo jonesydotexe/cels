@@ -31,9 +31,9 @@ def exercise(browser, home, version):
                                     mode="Recognition", outcome="assisted", consent=True,
                                     day=today.isoformat()))
         if version == 4:
-            retention.change(db, today, dict(op="retention-save", unit="rea-02", previous=None,
+            retention.change(db, dict(op="retention-save", unit="rea-02", previous=None,
                                              variant="A", outcome="independent", consent=True,
-                                             day=today.isoformat()))
+                                             day=today.isoformat()), today)
     source = backup.profile("alpha", folder)
     expected = backup.snapshot(source)
     dest = backup.profile("beta", folder)
