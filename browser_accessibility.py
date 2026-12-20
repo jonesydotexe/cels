@@ -9,9 +9,9 @@ from playwright.sync_api import sync_playwright, expect
 AXE = Path(os.environ["AXE_CORE"])
 SCAN = """async () => {
  const result=await axe.run(document,{runOnly:{type:'tag',values:[
- 'wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations']});
+ 'wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations','incomplete']});
  return {violations:result.violations.map(r=>[r.id,r.nodes.slice(0,3).map(n=>n.target)]),
-         incomplete:result.incomplete.map(r=>r.id)};
+         incomplete:result.incomplete.map(r=>[r.id,r.nodes.slice(0,6).map(n=>n.target)])};
 }"""
 
 
@@ -23,7 +23,7 @@ def audit(p):
     def scan(label):
         result = p.evaluate(SCAN)
         states.append(label)
-        incomplete.update(result["incomplete"])
+        incomplete.update(rule for rule, _ in result["incomplete"])
         if result["violations"]:
             failed.append((label, result["violations"]))
         print(label, result, flush=True)
@@ -34,6 +34,23 @@ def audit(p):
             if overflow > 0:
                 failed.append((label, width, percent, "horizontal overflow", overflow))
         p.evaluate("document.documentElement.style.removeProperty('font-size')")
+        p.set_viewport_size({"width": 320, "height": 800})
+        # Apply user text spacing without changing the application's CSP.
+        overflow = p.evaluate("""() => {
+          const nodes=Array.from(document.querySelectorAll('body,body *'));
+          const saved=nodes.map(n=>n.style.cssText);
+          for(const n of nodes){
+            n.style.setProperty('line-height','1.5','important');
+            n.style.setProperty('letter-spacing','0.12em','important');
+            n.style.setProperty('word-spacing','0.16em','important');
+            if(n.matches('p')) n.style.setProperty('margin-bottom','2em','important');
+          }
+          const result=document.documentElement.scrollWidth-innerWidth;
+          nodes.forEach((n,i)=>n.style.cssText=saved[i]);
+          return result;
+        }""")
+        if overflow > 0:
+            failed.append((label, "text spacing overflow", overflow))
         p.set_viewport_size({"width": 1024, "height": 800})
 
     def btn(name):
@@ -44,7 +61,11 @@ def audit(p):
 
     expect(p.locator("h1")).to_have_text("Today")
     scan("today")
+    assert p.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
+    assert p.evaluate("document.getAnimations().length===0")
     p.locator(".skip").focus()
+    assert p.locator(".skip").bounding_box()["y"] >= 0
+    scan("skip link focused")
     key("Enter")
     expect(p.locator("main")).to_be_focused()
     btn("Keyboard shortcuts").press("Enter")
@@ -106,6 +127,7 @@ def audit(p):
     btn("Validate and preview").press("Enter")
     expect(p.get_by_role("alert")).to_be_focused()
     scan("invalid backup")
+    assert p.evaluate("document.activeElement.getBoundingClientRect().top>=0")
     p.locator("#allowExport").press("Space")
     with p.expect_download() as download:
         btn("Download JSON").press("Enter")
@@ -116,7 +138,7 @@ def audit(p):
     scan("restore consent")
     print("Manual review needed for axe incomplete rules:", sorted(incomplete))
     assert not failed, failed
-    print("PASS axe WCAG A/AA rules, keyboard, reflow and font scaling across", len(states), "states")
+    print("PASS axe WCAG A/AA rules, keyboard, reflow, spacing and font scaling across", len(states), "states")
 
 
 with TemporaryDirectory() as home, sync_playwright() as w:
