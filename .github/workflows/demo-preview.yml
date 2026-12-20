@@ -3,6 +3,12 @@ on:
   pull_request:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this validated main revision to GitHub Pages
+        type: boolean
+        default: false
+        required: true
 permissions:
   contents: read
 jobs:
@@ -10,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Stage only the standalone demo
@@ -68,7 +74,7 @@ jobs:
                   browser.close()
           PY
       - name: Package validated Pages content without publishing
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _preview
           name: demo-pages-preview
@@ -110,7 +116,7 @@ jobs:
                       and protected == "true" and branch.get("protected") is True
                       and branch.get("commit", {}).get("sha") == sha
                       and checks.get("enforcement_level") == "everyone"
-                      and REQUIRED.issubset(checks.get("contexts", []))
+                      and REQUIRED == set(checks.get("contexts", []))
                       and site.get("build_type") == "workflow"
                       and site.get("https_enforced") is True
                       and site.get("cname") is None
@@ -144,25 +150,72 @@ jobs:
               raise SystemExit("Release preflight blocked")
           PY
 
-  # Inactive release template. Review the entire existing site before enabling.
-  # Confirm main-only github-pages environment approval and all required checks.
-  # Never reuse an artifact from another run. Recheck the main SHA after approval.
-  # deploy:
-  #   needs: [browser, release-preflight]
-  #   if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && needs.release-preflight.outputs.eligible == 'true' && needs.browser.result == 'success'
-  #   runs-on: ubuntu-24.04
-  #   environment: github-pages
-  #   concurrency: pages-production
-  #   permissions:
-  #     contents: read
-  #     pages: write
-  #     id-token: write
-  #   steps:
-  #     - name: Reject superseded revisions
-  #       env:
-  #         GH_TOKEN: ${{ github.token }}
-  #       run: |
-  #         test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq 'select(.protected == true) | .commit.sha')" = "$GITHUB_SHA"
-  #     - uses: actions/deploy-pages@v4
-  #       with:
-  #         artifact_name: demo-pages-preview
+  release-decision:
+    needs: [browser, release-preflight]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+    outputs:
+      allow: ${{ steps.decide.outputs.allow }}
+    steps:
+      - name: Test rejection cases and decide on this run
+        id: decide
+        env:
+          BROWSER: ${{ needs.browser.result }}
+          PREFLIGHT: ${{ needs.release-preflight.result }}
+          ELIGIBLE: ${{ needs.release-preflight.outputs.eligible }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          python3 - <<'PY'
+          import os
+          def allow(browser, preflight, eligible, publish):
+              return (browser, preflight, eligible, publish) == ("success", "success", "true", "true")
+          assert allow("success", "success", "true", "true")
+          for bad in ("failure", "skipped", "cancelled", ""):
+              assert not allow(bad, "success", "true", "true")
+              assert not allow("success", bad, "true", "true")
+          for bad in ("false", ""):
+              assert not allow("success", "success", bad, "true")
+              assert not allow("success", "success", "true", bad)
+          env = os.environ
+          ok = allow(env["BROWSER"], env["PREFLIGHT"], env["ELIGIBLE"], env["PUBLISH"])
+          print("12 negative decision tests passed. Publish:", ok)
+          if env["GITHUB_EVENT_NAME"] != "workflow_dispatch" and ok:
+              raise SystemExit("Unexpected publication decision")
+          with open(env["GITHUB_OUTPUT"], "a") as out:
+              print("allow=" + str(ok).lower(), file=out)
+          if env["BROWSER"] != "success" or env["PREFLIGHT"] != "success":
+              raise SystemExit("Validation failed")
+          PY
+
+  deploy:
+    needs: [browser, release-preflight, release-decision]
+    if: >-
+      success() && github.event_name == 'workflow_dispatch' && inputs.publish == true &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      needs.browser.result == 'success' && needs.release-preflight.result == 'success' &&
+      needs.release-decision.outputs.allow == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: github-pages
+    concurrency: pages-production
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Recheck protected main and Pages immediately before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" | jq -e --arg sha "$GITHUB_SHA" '
+            .protected == true and .commit.sha == $sha and
+            (.protection.required_status_checks | .enforcement_level == "everyone" and
+              (.contexts | sort) == (["browser","release-preflight"] | sort))'
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e '
+            .build_type == "workflow" and .https_enforced == true and
+            .cname == null and .html_url == "https://jonesydotexe.github.io/cels/"'
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: demo-pages-preview
