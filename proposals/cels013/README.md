@@ -16,6 +16,10 @@ python3 -B -m unittest -v proposals.cels013.test_rose
 
 A source change requires deliberate review of pins, IDs, stages and examples. CI checks the projection and browser behaviour without access to the separate archive.
 
-## Learner boundary
+## CELS-014 · Optional history
 
-Results are temporary. Answers, skips and hints are never posted or added to the learner database, scheduled reviews, error history or mastery judgements. No timed tasks. The answer key is inspectable. The lesson is for low-stakes practice. Human review of wording, assistive technology and learning effectiveness remains open.
+Choose a stage and mode or use a suggested root within the selected stage. Suggestions favour the oldest due date, then failed and assisted attempts on ties, then canonical rank. Failed reviews lead to recognition, other due reviews to retrieval. Once due work is clear, suggestions introduce the first unseen root. All stages stay available.
+
+Use **Save ROSE result** to record a single assessed outcome. Skips, access barriers, typed answers and selected options remain unsaved. The profile stores the canonical ID, date, mode, outcome, interval stage and due date. Both modes share a schedule. The first review is tomorrow. Independent reviews advance, hints move back one stage and failures reset to one day. The intervals are 1, 3, 7, 14, 30, 60 and 120 days. Early practice never moves a date. Refresh after midnight or a conflicting save.
+
+The ROSE error book reconstructs corrections from the approved root and proposed example. Removal clears all history for that root in the active profile after confirmation. It does not change backups or mastery. Aliases use separate unencrypted databases. Backups with the ROSE table use v3. Previous v1 and v2 files remain supported. These are optional learning aids with inspectable answer keys. Human validation remains pending.

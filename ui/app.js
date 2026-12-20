@@ -89,6 +89,13 @@ function show(index, message='') {
       general.length+' checks recorded · '+count+' due for review';
     if(page!==2)body+='<section><h2>General practice</h2><p>'+info+'</p><a href="/foundation#general">Open General progress and error book</a></section>';
   }
+  const roots=Object.values(data.rose_progress.latest);
+  if(roots.length && page!==2){
+    const count=roots.filter(r=>r.due<=data.day).length;
+    const info=page===4 ? data.rose_progress.errors.length+' saved corrections' :
+      roots.length+' roots recorded · '+count+' due for review';
+    body+='<section><h2>ROSE English</h2><p>'+info+'</p><a href="/foundation#rose">Open ROSE reviews and error book</a></section>';
+  }
   main.innerHTML=header+(message?'<p class="tip" role="status">'+esc(message)+'</p>':'')+body;
   if(page===2) {
     $('#project').value=project; $('#level').value=level;

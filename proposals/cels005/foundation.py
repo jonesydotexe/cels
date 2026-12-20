@@ -7,6 +7,7 @@ from assessment.review import schedule
 from learn import RULES, TABLES, latest
 from proposals.cels011.general import load as load_general
 from proposals.cels013.lesson import LESSON
+from proposals.cels013.progress import snapshot as rose_snapshot
 from .graph import recommend, validate
 
 HERE = Path(__file__).parent
@@ -62,7 +63,8 @@ def snapshot(db, day):
                 for k in result["related"]:
                     tip += " Related practice: " + NODES[k]["name"] + "."
             advice[skill][status] = tip
-    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL, rose=LESSON, progress=progress(db, day))
+    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL, rose=LESSON,
+                rose_progress=rose_snapshot(db, day), progress=progress(db, day))
 
 
 def change(db, day, data):

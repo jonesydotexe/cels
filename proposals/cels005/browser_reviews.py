@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, expect
 from learn import connect
 from .foundation import cards
+from proposals.cels013 import progress as rose
 from proposals.cels011.progress import history
 
 
@@ -106,5 +107,37 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
         with closing(connect("alpha",folder)) as db:
             assert not history(db)
     print("PASS General opt-in, re-open, earlier step, error book, early practice and removal")
+    with session(browser, home, "alpha") as p:
+        button(p,"ROSE English · U1–U8").tap()
+        button(p,"U1 Retrieval").tap()
+        p.get_by_label("Missing word").fill("private-fixture")
+        button(p,"Check word").tap()
+        with closing(connect("alpha",folder)) as db:
+            assert not rose.snapshot(db,date.today())["latest"]
+        with p.expect_request(lambda r: r.method=="POST" and r.url.endswith("/api")) as req:
+            button(p,"Save ROSE result to alpha").press("Enter")
+        assert "private-fixture" not in req.value.post_data
+        expect(p.get_by_text("Saved in alpha",exact=False)).to_be_focused()
+        p.reload()
+        button(p,"ROSE English · U1–U8").tap()
+        p.locator("#panel summary").last.press("Enter")
+        expect(p.get_by_text("Correction · be",exact=False)).to_be_visible()
+        button(p,"U1 Recognition").tap()
+        button(p,"Asks for a state").tap()
+        expect(button(p,"Save ROSE result to alpha")).to_have_count(0)
+        expect(p.get_by_text("Practice only.",exact=False)).to_be_visible()
+        p.get_by_role("link",name="Return to study").tap()
+        p.get_by_role("link",name="Open ROSE reviews and error book").tap()
+        expect(p.get_by_text("1 of 8 roots recorded",exact=False)).to_be_visible()
+        p.locator("#panel summary").first.press("Enter")
+        p.once("dialog", lambda d:d.accept())
+        button(p,"Remove history for RV-001").tap()
+        expect(p.get_by_text("0 of 8 roots recorded",exact=False)).to_be_visible()
+    with session(browser,home,"beta") as p:
+        button(p,"ROSE English · U1–U8").tap()
+        button(p,"U1 · New root · Recognition").tap()
+        button(p,"Skip").tap()
+        expect(button(p,"Save ROSE result to beta")).to_have_count(0)
+    print("PASS ROSE opt-in, no answer transmission, correction, cross-mode review, removal and skip")
     browser.close()
     print("PASS Chromium diagnostic, graph advice, consent, profile separation, due review and deletion")

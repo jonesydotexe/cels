@@ -15,6 +15,7 @@ from assessment.review import schedule
 from learn import ROOT, RULES, PATHS, TABLES, TASKS, OUTCOMES, connect
 from proposals.cels005.foundation import SKILLS
 from proposals.cels011 import progress
+from proposals.cels013 import progress as rose
 
 LIMIT = 32 * 1024 * 1024
 FIELDS = {
@@ -48,12 +49,17 @@ def day(text):
 
 
 def schema(records):
+    fields = FIELDS.copy()
     if "general_history" in records:
-        return {**FIELDS, "general_history": progress.COLUMNS}
-    return FIELDS
+        fields["general_history"] = progress.COLUMNS
+    if "rose_history" in records:
+        fields["rose_history"] = rose.COLUMNS
+    return fields
 
 
 def version(records):
+    if "rose_history" in records:
+        return 3
     return 2 if "general_history" in records else 1
 
 
@@ -72,6 +78,7 @@ def validate(data):
                     require(type(value) is str and "\x00" not in value)
                     require(key == "correction" or value.strip())
 
+    rose.validate_history(data.get("rose_history", []))
     progress.validate_history(data.get("general_history", []))
     previous, independent, practiced = {}, {}, {}
     for row in data["attempts"]:
@@ -209,6 +216,8 @@ def _publish(records, alias, folder):
                            "(skill TEXT PRIMARY KEY, stage INTEGER NOT NULL, due TEXT NOT NULL)")
             if "general_history" in records:
                 db.execute(progress.CREATE)
+            if "rose_history" in records:
+                db.execute(rose.CREATE)
             for table, columns in schema(records).items():
                 if records[table]:
                     keys = columns.split()

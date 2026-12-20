@@ -169,11 +169,12 @@
    if(next)button('Next · '+unitLabel(next),()=>diagnose(next),panel,true);
    button('All General exercises',catalogue);
   }
+  function openRose(){rosePractice(state,redraw,textBlock,request);}
   function redraw(){
    integration.review=false;
    initialHome();
    button('General practice · L01–L03',catalogue);
-   button('ROSE English · U1–U8',()=>rosePractice(state.rose,redraw,textBlock));
+   button('ROSE English · U1–U8',openRose);
    const description=document.createElement('p');
    description.textContent='Nothing saves automatically. Save a review to keep only the skill, interval stage and due date in '+label+' on this device, unencrypted. The error book is temporary.';
    panel.append(description);
@@ -223,7 +224,7 @@
    control.id='save-review';
   }};
   home=redraw;
-  if(location.hash==='#general')catalogue();else redraw();
+  if(location.hash==='#rose')openRose();else if(location.hash==='#general')catalogue();else redraw();
  }catch{
   show('FOUNDATIONS','Profile unavailable','<p>Open study with your private session link and try again.</p>');
  }
