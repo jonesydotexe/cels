@@ -8,8 +8,18 @@ Start the local study server with `python3 -B study.py --profile demo`. Choose *
 | Numeracy | Choose a total | Explain making ten | Explain a difference and check by addition |
 | Reasoning | Recognise a conclusion | Describe a two-rule chain | Test a reversed implication with a counterexample |
 
-Each of the nine units combines one multiple-choice diagnostic with an independent response task, criterion and worked example. The learner compares their own response. A correct choice alone cannot establish competence. The optional hint distinguishes assisted answers. Skips and access barriers remain unassessed. Nothing in the new section writes to the learner profile or changes the review schedule. The browser receives all items at once, so the answer key is inspectable.
+Each of the nine units combines one multiple-choice diagnostic with an independent response task, criterion and worked example. The learner compares their own response. A correct choice alone cannot establish competence. The optional hint distinguishes assisted answers. Skips and access barriers remain unassessed. The default path remains session-only. CELS-012 adds a separate save choice for each assessed diagnostic. The browser receives all items at once, so the answer key is inspectable.
 
 The JSON catalogue references the existing General skills and CELS-004 readiness nodes. Each L02 or L03 unit suggests the preceding unit in its strand. Numeracy L03 adds a subtraction warm-up. These suggestions never lock a level. They do not alter the 96 project activities, canonical ROSE material or HFIL. Level placement and educational effectiveness require learner and educator review.
 
 Run `python3 -B -m unittest -v proposals.cels011.test_general_units` from the root. The accessibility browser suite also checks each diagnostic, practice disclosure, hint, access barrier, skip, wrong answer and optional navigation path using synthetic data.
+
+## CELS-012 · Opt-in progress
+
+Choose **Save General result** after an assessed diagnostic to record the unit ID, date, outcome, interval stage and due date in the named local profile. Raw choices, written work, skips and access barriers are never recorded. The answer key and correction come from the curriculum. Self-checking a practice task is separate from saving a diagnostic. No mastery judgement is inferred.
+
+Each unit has its own history. A first save schedules tomorrow. On a due or overdue day an independent answer advances one interval, an assisted answer steps back one and a failed answer resets to tomorrow. Intervals are 1, 3, 7, 14, 30, 60 and 120 days after the actual attempt. Early practice never changes a date. Reopen after midnight or if another tab changes the same unit.
+
+The catalogue suggests overdue work first. Otherwise it uses the latest outcome to offer a next unit, an earlier prerequisite or a worked example. All levels remain available. Open **General error book** to see assisted and failed outcomes with the corresponding explanation. Removing a unit's history clears its dates and corrections after confirmation. Previous backup copies are unaffected.
+
+The study dashboard links to these records from Today, Progress, Reviews and Errors. General checks are separate from the daily subject count. Backups containing the General history table use version 2. Version 1 imports remain supported. An older client cannot read version 2. Profiles and exported files remain unencrypted.

@@ -40,6 +40,7 @@ def cards(db):
 
 
 def snapshot(db, day):
+    from proposals.cels011.progress import progress
     marks = {k: r["state"] for k, r in latest(db, "judgements").items() if k in NODES and NODES[k]["kind"] == "skill"}
     advice = {}
     for skill in SKILLS:
@@ -54,7 +55,7 @@ def snapshot(db, day):
                 for k in result["related"]:
                     tip += " Related practice: " + NODES[k]["name"] + "."
             advice[skill][status] = tip
-    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL)
+    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL, progress=progress(db, day))
 
 
 def change(db, day, data):

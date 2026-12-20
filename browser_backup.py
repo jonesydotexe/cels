@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 import learner_backup as backup
 from learn import connect, plan, save, assess, PATHS
 from proposals.cels005.foundation import change
+from proposals.cels011 import progress
 
 
 def exercise(browser, home):
@@ -23,6 +24,8 @@ def exercise(browser, home):
         assess(db, today, PATHS[key][3], "M3", "synthetic evidence")
         change(db, today, dict(op="foundation-save", consent=True, day=today.isoformat(),
                                skill="k-addition", status="Needs practice", previous=None))
+        progress.change(db, today, dict(op="general-save", unit="rea-02", previous=None,
+                                        consent=True, day=today.isoformat(), outcome="failed"))
     source = backup.profile("alpha", folder)
     expected = backup.snapshot(source)
     dest = backup.profile("beta", folder)
@@ -72,7 +75,7 @@ def exercise(browser, home):
         expect(ui("error")).to_contain_text("already exists")
         ui("alias").fill("beta")
         ui("preview").tap()
-        for label in ("Attempts: 1","Judgements: 1","Saved reviews: 1"):
+        for label in ("Attempts: 1","Judgements: 1","Saved reviews: 1","General results: 1","Valid v2 backup"):
             expect(ui("summary")).to_contain_text(label)
         expect(ui("summary")).to_be_focused()
         assert "private synthetic answer" not in page.locator("body").inner_text()

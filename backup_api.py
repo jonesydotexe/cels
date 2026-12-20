@@ -67,7 +67,7 @@ def handle(handler):
         if route == "/backup/preview":
             token = secrets.token_hex(24)
             server.backup_preview = (token, alias, digest, time.monotonic() + TTL)
-            return reply({"ticket": token, "version": 1,
+            return reply({"ticket": token, "version": archive.version(records),
                           "counts": {key: len(rows) for key, rows in records.items()}})
         archive._publish(records, alias, base)
         reply({"created": alias})

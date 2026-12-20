@@ -11,14 +11,14 @@
 <p id="error" role="alert" tabindex="-1"></p>
 <section aria-labelledby="exportTitle">
 <h2 id="exportTitle">Download a backup</h2>
-<p>Includes answers, corrections, mastery evidence and saved reviews. Temporary notes are excluded. Keep the file private.</p>
+<p>Includes answers, corrections, mastery evidence saved reviews and General results. Temporary notes are excluded. Keep the file private.</p>
 <label><input id="allowExport" type="checkbox" disabled>I understand this download is unencrypted.</label>
 <button id="download" disabled>Download JSON</button>
 <p id="downloadStatus" tabindex="-1" role="status"></p>
 </section>
 <section aria-labelledby="importTitle">
 <h2 id="importTitle">Restore to a new profile</h2>
-<p>Choose a trusted CELS v1 JSON backup up to 32 MiB. The local study server checks for damage, but cannot verify who made the file. Previewing saves nothing.</p>
+<p>Choose a trusted CELS v1 or v2 JSON backup up to 32 MiB. The local study server checks for damage, but cannot verify who made the file. Previewing saves nothing.</p>
 <label for="archive">Backup file</label>
 <input id="archive" type="file" accept=".json,application/json" disabled>
 <label for="alias">New profile alias</label>

@@ -44,7 +44,7 @@ el('download').onclick=()=>run(async()=>{
  el('downloadStatus').textContent='';
  const blob=await request('export',{'X-Consent':'export'});
  const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='cels-backup-v1.json';
+ a.href=URL.createObjectURL(blob);a.download='cels-backup.json';
  document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  el('downloadStatus').textContent='Download requested. Check your downloads before closing.';
@@ -60,7 +60,7 @@ el('preview').onclick=()=>run(async()=>{
  ticket=result.ticket;
  el('consentText').textContent='I agree to create '+alias+' with this data in unencrypted local storage.';
  el('confirm').hidden=false;
- announce('Valid v'+result.version+' backup for '+alias+'\nAttempts: '+c.attempts+'\nJudgements: '+c.judgements+'\nSaved reviews: '+c.foundation_cards);
+ announce('Valid v'+result.version+' backup for '+alias+'\nAttempts: '+c.attempts+'\nJudgements: '+c.judgements+'\nSaved reviews: '+c.foundation_cards+'\nGeneral results: '+(c.general_history||0));
 });
 el('restore').onclick=()=>run(async()=>{
  if(!ticket||!el('allowRestore').checked)return;

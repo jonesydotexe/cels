@@ -14,6 +14,7 @@ import tempfile
 from assessment.review import schedule
 from learn import ROOT, RULES, PATHS, TABLES, TASKS, OUTCOMES, connect
 from proposals.cels005.foundation import SKILLS
+from proposals.cels011 import progress
 
 LIMIT = 32 * 1024 * 1024
 FIELDS = {
@@ -46,10 +47,20 @@ def day(text):
     return parsed
 
 
+def schema(records):
+    if "general_history" in records:
+        return {**FIELDS, "general_history": progress.COLUMNS}
+    return FIELDS
+
+
+def version(records):
+    return 2 if "general_history" in records else 1
+
+
 def validate(data):
-    require(type(data) is dict and set(data) == set(FIELDS))
+    require(type(data) is dict and set(data) == set(schema(data)))
     days = RULES["days"]
-    for table, columns in FIELDS.items():
+    for table, columns in schema(data).items():
         require(type(data[table]) is list)
         names = set(columns.split())
         for row in data[table]:
@@ -61,6 +72,7 @@ def validate(data):
                     require(type(value) is str and "\x00" not in value)
                     require(key == "correction" or value.strip())
 
+    progress.validate_history(data.get("general_history", []))
     previous, independent, practiced = {}, {}, {}
     for row in data["attempts"]:
         key, outcome = row["activity"], row["outcome"]
@@ -109,7 +121,7 @@ def validate(data):
 
 
 def encode(records):
-    payload = dict(format=FORMAT, version=1, records=records)
+    payload = dict(format=FORMAT, version=version(records), records=records)
     return canonical(dict(payload=payload, sha256=hashlib.sha256(canonical(payload)).hexdigest()))
 
 
@@ -121,7 +133,8 @@ def decode(raw):
         payload = doc["payload"]
         require(type(payload) is dict and set(payload) == {"format", "version", "records"})
         require(payload["format"] == FORMAT and type(payload["version"]) is int
-                and payload["version"] == 1)
+                and type(payload["records"]) is dict
+                and payload["version"] == version(payload["records"]))
         require(doc["sha256"] == hashlib.sha256(canonical(payload)).hexdigest())
         validate(payload["records"])
         return payload["records"]
@@ -151,9 +164,9 @@ def snapshot(path):
         db.execute("BEGIN")
         require(db.execute("PRAGMA quick_check").fetchone()[0] == "ok")
         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        require({"attempts", "judgements"} <= tables <= set(FIELDS))
+        require({"attempts", "judgements"} <= tables <= set(schema(tables)))
         records = {}
-        for table, columns in FIELDS.items():
+        for table, columns in schema(tables).items():
             records[table] = []
             if table in tables:
                 rows = db.execute(f"SELECT * FROM {table} ORDER BY rowid")
@@ -194,7 +207,9 @@ def _publish(records, alias, folder):
             if records["foundation_cards"]:
                 db.execute("CREATE TABLE foundation_cards "
                            "(skill TEXT PRIMARY KEY, stage INTEGER NOT NULL, due TEXT NOT NULL)")
-            for table, columns in FIELDS.items():
+            if "general_history" in records:
+                db.execute(progress.CREATE)
+            for table, columns in schema(records).items():
                 if records[table]:
                     keys = columns.split()
                     params = ",".join(":" + k for k in keys)

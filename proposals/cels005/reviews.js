@@ -27,7 +27,7 @@
   region.append(message);panel.before(region);
   message.textContent='Local profile · '+label;
   // CELS-011. Only the public curriculum is read from the snapshot.
-// Responses stay in this view and never enter the profile save flow.
+  // Only a deliberate save sends a diagnostic outcome.
   const units=state.general;
   const byId=new Map(units.map(u=>[u.id,u]));
   function textBlock(value,tag='p',parent=panel){
@@ -40,9 +40,78 @@
    const h=textBlock(title,'h1');h.tabIndex=-1;h.focus();
   }
   function unitLabel(u){return u.level+' · '+u.title}
+  function overview(){
+   const {latest,errors,suggestion}=state.progress;
+   const saved=Object.values(latest).sort((a,b)=>a.due.localeCompare(b.due));
+   const due=saved.filter(x=>x.due<=state.day);
+   textBlock(saved.length+' of '+units.length+' checks recorded · '+due.length+' due');
+   if(suggestion){
+    const u=byId.get(suggestion.unit);
+    button(suggestion.reason+' · '+unitLabel(u),()=>suggestion.practice?practice(u):diagnose(u),panel,true);
+   }
+   if(saved.length){
+    textBlock('Progress and reviews','h2');
+    for(const card of saved){
+     const u=byId.get(card.unit);
+     const box=textBlock('','details');
+     textBlock(unitLabel(u)+' · '+card.outcome+' · Due '+card.due,'summary',box);
+     textBlock('Recorded '+card.day+' · Review stage '+(card.stage+1)+' of 7','p',box);
+     button(card.due<=state.day?'Review '+u.title:'Practise '+u.title,()=>diagnose(u),box);
+     button('Remove history for '+u.title,()=>{
+      if(confirm('Remove all saved General results, error entries and review dates for '+u.title+' in '+label+'?'))updateGeneral(u);
+     },box);
+    }
+   }
+   if(errors.length){
+    textBlock('General error book','h2');
+    for(const entry of errors){
+     const u=byId.get(entry.unit);
+     const box=textBlock('','details');
+     textBlock(u.title+' · '+entry.day+' · '+entry.outcome,'summary',box);
+     textBlock(u.question,'p',box);
+     textBlock('Correction · '+u.why,'p',box);
+     button('Practise again · '+u.title,()=>practice(u),box);
+    }
+   }
+  }
+  async function updateGeneral(u,outcome){
+   if(busy)return;
+   busy=true;
+   const controls=[...panel.querySelectorAll('button:not(:disabled)')];
+   controls.forEach(b=>b.disabled=true);
+   try{
+    state.progress=await request(outcome?'general-save':'general-remove',{
+     day:state.day,unit:u.id,previous:state.progress.latest[u.id]??null,consent:true,outcome
+    });
+    if(outcome){
+     message.textContent='Saved in '+label+' · Due '+state.progress.latest[u.id].due;
+     by('save-general').remove();
+     message.focus();
+    }else{
+     message.textContent='Removed '+u.title+' from '+label;
+     catalogue();
+    }
+   }catch{
+    message.textContent='Change unconfirmed. Reload to check the date and saved progress before retrying.';
+    message.focus();
+   }finally{
+    controls.forEach(b=>b.disabled=false);busy=false;
+   }
+  }
+  function offerGeneral(u,outcome){
+   const old=state.progress.latest[u.id];
+   if(old&&old.due>state.day){
+    textBlock('Practice only. Your next review is due '+old.due+'.');
+    return;
+   }
+   textBlock('Optional · Store the unit, outcome, date and review schedule in '+label+' on this device, unencrypted. Assisted and failed results appear in the General error book. Your answer is not stored.');
+   const save=button('Save General result to '+label,()=>updateGeneral(u,outcome));
+   save.id='save-general';
+  }
   function catalogue(){
    screen('General practice');
-   textBlock('Choose any level. Each check has a separate practice task. Suggested earlier steps are optional. Nothing here changes your profile, mastery or review dates.');
+   textBlock('Choose any level. Each check has a separate practice task. Suggested earlier steps are optional. Save individual results to record progress and schedule reviews. Mastery stays unchanged.');
+   overview();
    for(const strand of new Set(units.map(u=>u.strand))){
     textBlock(strand,'h2');
     const list=textBlock('','div');list.className='answers';
@@ -84,6 +153,7 @@
     textBlock('Answer · '+u.choices[u.answer]);
     textBlock(u.why).className='note';
     if(!correct||helped)earlier(u);
+    offerGeneral(u,!correct?'failed':helped?'assisted':'independent');
    }
    button('Try the practice task',()=>practice(u),panel,true);
    button('All General exercises',catalogue);
@@ -152,7 +222,7 @@
    control.id='save-review';
   }};
   home=redraw;
-  redraw();
+  if(location.hash==='#general')catalogue();else redraw();
  }catch{
   show('FOUNDATIONS','Profile unavailable','<p>Open study with your private session link and try again.</p>');
  }

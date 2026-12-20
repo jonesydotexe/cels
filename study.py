@@ -12,12 +12,13 @@ from learn import ROOT, TABLES, RULES, TASKS, PATHS, connect, latest, plan, save
 
 
 def state(db, day):
+    from proposals.cels011.progress import progress
     history = latest(db, "attempts")
     marks = latest(db, "judgements")
     rows = [dict(row) for row in db.execute(
         "SELECT * FROM attempts WHERE outcome != 'independent' ORDER BY rowid DESC")]
     return dict(day=day.isoformat(), limit=RULES["daily_subject_limit"], queue=plan(db, day),
-                history={k: dict(r) for k, r in history.items()}, errors=rows,
+                general_progress=progress(db, day), history={k: dict(r) for k, r in history.items()}, errors=rows,
                 marks={k: dict(r) for k, r in marks.items()}, tasks=TASKS, paths=PATHS,
                 subjects=TABLES["subjects"], skills=TABLES["skills"], mastery=TABLES["mastery"],
                 projects=TABLES["projects"])
@@ -26,6 +27,9 @@ def state(db, day):
 def action(db, data, day):
     if not isinstance(data, dict):
         raise ValueError("Expected an object")
+    if data.get("op") in ("general-save", "general-remove"):
+        from proposals.cels011.progress import change
+        return change(db, day, data)
     if data.get("op") == "foundation":
         from proposals.cels005.foundation import snapshot
         return snapshot(db, day)

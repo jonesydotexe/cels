@@ -82,6 +82,13 @@ function show(index, message='') {
   } else {
     body='<p>Assisted and failed attempts · newest first</p>'+ (data.errors.map(r=>'<details><summary>'+esc(title(r.activity))+' · '+r.day+' · '+esc(r.outcome)+'</summary><p>'+esc(r.prompt)+'</p><p>Response · '+esc(r.response)+'</p><p>Correction · '+esc(r.correction)+'</p><p>Criterion · '+esc(r.criterion)+'</p>'+row(r.activity,'Practise again')+'</details>').join('')||'<p>No corrections recorded yet.</p>');
   }
+  const general=Object.values(data.general_progress.latest);
+  if(general.length){
+    const count=general.filter(r=>r.due<=data.day).length;
+    const info=page===4 ? data.general_progress.errors.length+' saved corrections' :
+      general.length+' checks recorded · '+count+' due for review';
+    if(page!==2)body+='<section><h2>General practice</h2><p>'+info+'</p><a href="/foundation#general">Open General progress and error book</a></section>';
+  }
   main.innerHTML=header+(message?'<p class="tip" role="status">'+esc(message)+'</p>':'')+body;
   if(page===2) {
     $('#project').value=project; $('#level').value=level;
