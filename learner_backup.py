@@ -181,7 +181,11 @@ def export(alias, target, folder=None):
 
 
 def restore(archive, alias, folder=None):
-    records = load(archive)
+    _publish(load(archive), alias, folder)
+
+
+def _publish(records, alias, folder):
+    """Accept only records returned by load or decode."""
     target = profile(alias, folder)
     target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:

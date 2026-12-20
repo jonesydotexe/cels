@@ -55,3 +55,11 @@ Check the recovered attempts, judgements and review dates before relying on the 
 The v1 UTF-8 JSON archive includes persistent attempts, responses, corrections, evidence, mastery judgements and saved foundation reviews. It omits the profile alias, browser session, tokens and temporary notes. Free text can identify you. This is plaintext. Keep it outside Git and use private encrypted storage for transport. SHA-256 detects accidental damage only. Trust the source before importing. Validation checks structure and consistency, not the truth of learner evidence.
 
 The check command reads at most 32 MiB plus one byte and reports only record counts. Use the same curriculum revision and interval settings for recovery. Unknown versions, incompatible tasks and invalid schedules are rejected. Restore builds a temporary database, checks SQLite integrity and compares the records before publication. The destination filesystem must support hard links. On failure keep the original and try a new path or alias. Run the synthetic recovery suite with `python3 -B -m unittest -v test_learner_backup`.
+
+## CELS-009 · Browser backup and recovery
+
+Run the local study server and open **Backup and recovery** below the study area. Check the active alias. Confirm the unencrypted export before downloading. The browser chooses the download location. Move the file to private storage.
+
+Choose a trusted v1 backup, enter an unused alias and select **Validate and preview**. The local server checks the archive without staging it on disk. The preview shows counts only. Check the destination and confirm creation. Cancelling clears the form. Changing the alias or file requires a fresh preview. A server session keeps one short-lived preview ticket, bound to the file digest and destination. An attempted restore consumes it. After ten minutes, preview again. Restore repeats validation before creating a new profile. It never switches the active session.
+
+Test with `python3 -B browser_backup.py` after installing Playwright and Chromium. This exercises the actual loopback server at emulated mobile sizes with synthetic data. Physical devices and screen readers require separate checks.

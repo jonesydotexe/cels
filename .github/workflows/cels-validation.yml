@@ -64,3 +64,4 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python -B proposals/cels005/browser_acceptance.py
       - run: python -B -m proposals.cels005.browser_reviews
+      - run: python -B browser_backup.py

@@ -87,7 +87,10 @@ class Handler(BaseHTTPRequestHandler):
             from proposals.cels005.foundation import assets
             text, mime = assets()[self.path]
             return self.reply(text.encode(), mime)
-        pages = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+        pages = {"/backup": ("backup.html", "text/html"),
+                 "/backup.js": ("backup.js", "text/javascript"),
+                 "/backup.css": ("backup.css", "text/css"),
+                 "/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                  "/style.css": ("style.css", "text/css")}
         if self.headers.get("Host") != self.server.host or self.path not in pages:
             return self.send_error(404)
@@ -95,10 +98,14 @@ class Handler(BaseHTTPRequestHandler):
         self.reply((ROOT / "ui" / file).read_bytes(), mime)
 
     def do_POST(self):
-        if (self.path != "/api" or self.headers.get("Host") != self.server.host
+        from backup_api import ROUTES, handle
+        if ((self.path != "/api" and self.path not in ROUTES)
+                or self.headers.get("Host") != self.server.host
                 or self.headers.get("Origin") != "http://" + self.server.host
                 or self.headers.get("X-Session") != self.server.token):
             return self.send_error(403)
+        if self.path in ROUTES:
+            return handle(self)
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if not 0 < size <= 1000000:

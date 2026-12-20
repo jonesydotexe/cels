@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backup and recovery · CELS</title>
+<link rel="stylesheet" href="/backup.css">
+<main>
+<a href="/">← Return to study</a>
+<h1>Backup and recovery</h1>
+<p id="profile">Opening your local profile…</p>
+<p id="error" role="alert" tabindex="-1"></p>
+<section aria-labelledby="exportTitle">
+<h2 id="exportTitle">Download a backup</h2>
+<p>Includes answers, corrections, mastery evidence and saved reviews. Temporary notes are excluded. Keep the file private.</p>
+<label><input id="allowExport" type="checkbox" disabled>I understand this download is unencrypted.</label>
+<button id="download" disabled>Download JSON</button>
+<p id="downloadStatus" role="status"></p>
+</section>
+<section aria-labelledby="importTitle">
+<h2 id="importTitle">Restore to a new profile</h2>
+<p>Choose a trusted CELS v1 JSON backup up to 32 MiB. The local study server checks for damage, but cannot verify who made the file. Previewing saves nothing.</p>
+<label for="archive">Backup file</label>
+<input id="archive" type="file" accept=".json,application/json" disabled>
+<label for="alias">New profile alias</label>
+<p id="rules">Start with a lowercase letter. Use up to 32 lowercase letters, numbers, underscores or hyphens.</p>
+<input id="alias" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="rules" disabled>
+<button id="preview" disabled>Validate and preview</button>
+<div id="summary" role="status" tabindex="-1"></div>
+<div id="confirm" hidden>
+<p>Existing profiles stay unchanged. This preview expires in 10 minutes.</p>
+<label><input id="allowRestore" type="checkbox"><span id="consentText"></span></label>
+<button id="restore" disabled>Create new profile</button>
+<button class="secondary" id="cancel">Cancel preview</button>
+</div>
+</section>
+</main>
+<script src="/backup.js"></script>
+</html>
