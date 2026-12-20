@@ -166,6 +166,49 @@
    earlier(u);
    button('All General exercises',catalogue);
   }
+  // Exposure is scoped to this document. Never write reassessment to the profile.
+  const evidence=new Map();
+  function alternatives(u){
+   const attempts=evidence.get(u.id)||[];
+   textBlock('Reassessment · this page only','h2');
+   textBlock('Questions count as seen when opened. Reloading clears this record. Your reviews and mastery stay unchanged.');
+   const scored=attempts.filter(x=>x.result);
+   const correct=scored.filter(x=>x.result==='correct').length;
+   textBlock(correct+' independent answers from '+scored.length+' assessed alternatives. '+(2-attempts.length)+' unseen on this page.');
+   if(correct===2){
+    textBlock('Consider M3 · Proficient for review. First explain your method in your own words and solve a varied task independently. These choices alone cannot verify mastery.');
+   }else if(scored.length){
+    textBlock(correct===scored.length?'Collect M2 evidence by explaining your method in your own words.':'Practise with guidance, then try a different example independently.');
+   }
+   if(attempts.length<2){
+    button('Try an unseen question',()=>{
+     const item=u.variants[attempts.length];
+     const attempt={result:null};
+     attempts.push(attempt);
+     evidence.set(u.id,attempts);
+     screen('Reassessment · '+u.title);
+     textBlock(item.question,'h2');
+     const answers=textBlock('','div');answers.className='answers';
+     function finish(index){
+      if(index<0){
+       screen(index===-1?'Skipped':'Access barrier');
+       textBlock('Unassessed. You can choose another exercise.');
+      }else{
+       attempt.result=index===item.answer?'correct':'incorrect';
+       screen(index===item.answer?'Correct independently':'Needs practice');
+       textBlock('Answer · '+item.choices[item.answer]);
+       textBlock(item.why).className='note';
+      }
+      alternatives(u);
+      button('Try the practice task',()=>practice(u));
+      button('All General exercises',catalogue);
+     }
+     item.choices.forEach((choice,i)=>button(choice,()=>finish(i),answers));
+     button('Skip',()=>finish(-1));
+     button('I can’t access this',()=>finish(-2));
+    });
+   }else textBlock('No unseen questions left for this unit on this page.');
+  }
   function feedback(u,index,helped){
    const correct=index===u.answer;
    const status=index===-1?'Skipped':index===-2?'Access barrier':
@@ -179,6 +222,7 @@
     textBlock(u.why).className='note';
     if(!correct||helped)earlier(u);
     offerGeneral(u,!correct?'failed':helped?'assisted':'independent');
+    alternatives(u);
    }
    button('Try the practice task',()=>practice(u),panel,true);
    button('All General exercises',catalogue);

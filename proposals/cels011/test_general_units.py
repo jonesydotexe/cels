@@ -38,6 +38,19 @@ class GeneralUnits(unittest.TestCase):
             "rea-05":"A late train with no passengers",
             "rea-06":"Pat might be a trainee, so permission is uncertain."})
 
+    def test_reassessment_bank(self):
+        from .variants import BANK, attach
+        self.assertEqual(len({v["question"] for u in GENERAL for v in u["variants"]}), 36)
+        for strand, keys in {"lit":"021012012012", "num":"102012012012",
+                             "rea":"102012201201"}.items():
+            actual = "".join(str(v["answer"]) for u in GENERAL if u["id"].startswith(strand)
+                             for v in u["variants"])
+            self.assertEqual(actual, keys)
+        for invalid in ([], BANK["lit-01"][:1], BANK["lit-01"][:1]*2,
+                        [("Q","a|b|c",True,"why"), BANK["lit-01"][1]]):
+            with self.assertRaises(ValueError):
+                attach(GENERAL, {**BANK, "lit-01": invalid})
+
     def test_dependency_errors(self):
         for invalid in (["unknown"],["rea-01"],[],["lit-01","lit-01"]):
             self.data["units"][1]["before"] = invalid

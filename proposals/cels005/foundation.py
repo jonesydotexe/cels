@@ -5,6 +5,7 @@ from pathlib import Path
 
 from assessment.review import schedule
 from learn import RULES, TABLES, latest
+from proposals.cels011.variants import attach
 from proposals.cels011.general import load as load_general
 from proposals.cels013.lesson import LESSON
 from proposals.cels013.progress import snapshot as rose_snapshot
@@ -13,7 +14,7 @@ from .graph import recommend, validate
 HERE = Path(__file__).parent
 GRAPH = json.loads((HERE / "CELS-004.json").read_text(encoding="utf8"))
 validate(GRAPH)
-GENERAL = load_general(GRAPH, TABLES)
+GENERAL = attach(load_general(GRAPH, TABLES))
 NODES = {node["id"]: node for node in GRAPH["nodes"]}
 SKILLS = ("k-sentence-construction", "k-addition", "k-vocabulary-audit", "k-subtraction")
 OUTCOMES = {"Correct independently": "independent", "Correct with a hint": "assisted",

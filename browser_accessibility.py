@@ -182,6 +182,24 @@ def audit(p):
             scan("General diagnostic")
         btn(unit["choices"][unit["answer"]]).press("Space")
         expect(p.locator("h1")).to_have_text("Correct independently")
+        if index in (0, 1, 2):
+            for n, item in enumerate(unit["variants"]):
+                btn("Try an unseen question").press("Enter")
+                expect(p.get_by_role("heading",level=2)).to_have_text(item["question"])
+                if index == 0:
+                    btn(item["choices"][item["answer"]]).press("Enter")
+                elif index == 1:
+                    btn(("Skip","I can’t access this")[n]).press("Enter")
+                else:
+                    btn(item["choices"][(item["answer"]+1)%3]).press("Enter")
+            expect(btn("Try an unseen question")).to_have_count(0)
+            expect(p.locator("#panel")).to_contain_text(("Consider M3","0 assessed","Practise with guidance")[index])
+            if index == 0:
+                scan("reassessment evidence")
+                btn("All General exercises").press("Enter")
+                btn(name).press("Enter")
+                btn(unit["choices"][unit["answer"]]).press("Enter")
+                expect(btn("Try an unseen question")).to_have_count(0)
         btn("Try the practice task").press("Enter")
         p.locator("#panel summary").press("Enter")
         expect(p.get_by_text(unit["criterion"],exact=True)).to_be_visible()

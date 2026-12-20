@@ -31,3 +31,9 @@ Each unit has its own history. A first save schedules tomorrow. On a due or over
 The catalogue suggests overdue work first. Otherwise it uses the latest outcome to offer a next unit, an earlier prerequisite or a worked example. All levels remain available. Open **General error book** to see assisted and failed outcomes with the corresponding explanation. Removing a unit's history clears its dates and corrections after confirmation. Previous backup copies are unaffected.
 
 The study dashboard links to these records from Today, Progress, Reviews and Errors. General checks are separate from the daily subject count. Backups containing the General history table use version 2. Version 1 imports remain supported. An older client cannot read version 2. Profiles and exported files remain unencrypted.
+
+## CELS-019 · Proposed reassessment
+
+After answering a General check, choose **Try an unseen question**. Each unit has two alternatives in a fixed order. Opening an item consumes it for the lifetime of this page, including skips and access barriers. Only answered alternatives count towards the displayed result. The record disappears on reload. Questions and keys are delivered to the browser, so this is formative practice and cannot establish prior exposure across visits.
+
+Two correct alternatives prompt a provisional M3 evidence review. Verify the learner’s explanation and independent work on a varied task before considering a judgement. One correct answer alone prompts an explanation. Errors suggest guided practice. This proposed threshold has no educational validation. Reassessment never submits answers, changes a review date or awards mastery.
