@@ -51,6 +51,19 @@ class Retention(unittest.TestCase):
         self.assertEqual(action(self.db, dict(op="retention-remove", unit="lit-01",
             previous=self.old, consent=True, day=self.day.isoformat()), self.day), {})
 
+    def test_diagnostic_removal_preserves_distinct_retention_consent(self):
+        self.save("A")
+        fields = dict(day=self.day.isoformat(), unit="lit-01", consent=True)
+        saved = action(self.db, dict(fields, op="general-save", previous=None,
+                                     outcome="failed"), self.day)
+        action(self.db, dict(fields, op="general-remove",
+                             previous=saved["latest"]["lit-01"]), self.day)
+        state = action(self.db, {"op": "state"}, self.day)
+        self.assertFalse(state["general_progress"]["errors"])
+        self.assertFalse(state["general_progress"]["latest"])
+        self.assertEqual([(r["source"], r["key"]) for r in state["reviews"]],
+                         [("Retention", "lit-01")])
+
     def test_v4_restore_and_tampering(self):
         self.save("A")
         self.day += timedelta(days=1)

@@ -12,11 +12,11 @@ from playwright.sync_api import sync_playwright, expect
 import learner_backup as backup
 from learn import connect, plan, save, assess, PATHS
 from proposals.cels005.foundation import change
-from proposals.cels011 import progress
+from proposals.cels011 import progress, retention
 from proposals.cels013 import progress as rose
 
 
-def exercise(browser, home):
+def exercise(browser, home, version):
     folder = home / ".cels"
     today = date.today()
     with closing(connect("alpha", folder)) as db:
@@ -30,6 +30,10 @@ def exercise(browser, home):
         rose.change(db, today, dict(op="rose-save", canonical_id="RV-001", previous=None,
                                     mode="Recognition", outcome="assisted", consent=True,
                                     day=today.isoformat()))
+        if version == 4:
+            retention.change(db, today, dict(op="retention-save", unit="rea-02", previous=None,
+                                             variant="A", outcome="independent", consent=True,
+                                             day=today.isoformat()))
     source = backup.profile("alpha", folder)
     expected = backup.snapshot(source)
     dest = backup.profile("beta", folder)
@@ -79,7 +83,7 @@ def exercise(browser, home):
         expect(ui("error")).to_contain_text("already exists")
         ui("alias").fill("beta")
         ui("preview").tap()
-        for label in ("Attempts: 1","Judgements: 1","Saved reviews: 1","General results: 1","ROSE results: 1","Valid v3 backup"):
+        for label in ("Attempts: 1","Judgements: 1","Saved reviews: 1","General results: 1","ROSE results: 1",f"Valid v{version} backup", f"Retention checks: {int(version == 4)}"):
             expect(ui("summary")).to_contain_text(label)
         expect(ui("summary")).to_be_focused()
         assert "private synthetic answer" not in page.locator("body").inner_text()
@@ -107,7 +111,7 @@ def exercise(browser, home):
         fits()
         assert page.evaluate("localStorage.length===0 && sessionStorage.length===1")
         assert not errors, errors
-        print("PASS mobile Chromium portrait and landscape, keyboard, touch, preview privacy, consent and recovery")
+        print(f"PASS v{version} mobile Chromium portrait and landscape, keyboard, touch, preview privacy, consent and recovery")
     finally:
         context.close()
         process.terminate()
@@ -115,7 +119,9 @@ def exercise(browser, home):
 
 
 if __name__ == "__main__":
-    with TemporaryDirectory() as tmp, sync_playwright() as pw:
+    with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        exercise(browser, Path(tmp))
+        for version in (3, 4):
+            with TemporaryDirectory() as tmp:
+                exercise(browser, Path(tmp), version)
         browser.close()

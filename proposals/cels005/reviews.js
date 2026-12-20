@@ -83,7 +83,7 @@
      textBlock('Recorded '+card.day+' · Review stage '+(card.stage+1)+' of 7','p',box);
      button(card.due<=state.day?'Review '+u.title:'Practise '+u.title,()=>diagnose(u),box);
      button('Remove history for '+u.title,()=>{
-      if(confirm('Remove all saved General results, error entries and review dates for '+u.title+' in '+label+'?'))updateGeneral(u);
+      if(confirm('Remove diagnostic results, errors and diagnostic review dates for '+u.title+' in '+label+'? Saved retention checks and existing backups will remain.'))updateGeneral(u);
      },box);
     }
    }
