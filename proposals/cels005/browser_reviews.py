@@ -1,0 +1,83 @@
+"""Run as a module from the checkout root. Only synthetic, isolated profiles."""
+from contextlib import contextmanager, closing
+from datetime import date, timedelta
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import sync_playwright, expect
+from learn import connect
+from .foundation import cards
+
+
+@contextmanager
+def session(browser, home, profile):
+    process = subprocess.Popen([sys.executable, "-B", "study.py", "--profile", profile,
+                                "--no-browser"], env={**os.environ, "HOME": str(home)},
+                               stdout=subprocess.PIPE, text=True)
+    context = browser.new_context(viewport={"width":320, "height":720}, has_touch=True)
+    try:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        url = process.stdout.readline().strip()
+        assert url.startswith("http://127.0.0.1:")
+        page.goto(url)
+        page.get_by_role("link", name="Foundations & reviews").tap()
+        expect(page.get_by_text("Saved reviews · "+profile)).to_be_visible()
+        page.get_by_role("button", name="Larger text").tap()
+        yield page
+        assert not errors, errors
+    finally:
+        context.close()
+        process.terminate()
+        process.wait(timeout=5)
+
+
+def button(page, name):
+    return page.get_by_role("button", name=name, exact=True)
+
+
+with TemporaryDirectory() as temp, sync_playwright() as w:
+    home = Path(temp)
+    folder = home / ".cels"
+    browser = w.chromium.launch()
+    with session(browser, home, "alpha") as p:
+        button(p, "Begin check").press("Enter")
+        button(p, "Skip").click()
+        expect(button(p, "Save review to alpha")).to_have_count(0)
+        button(p, "Continue").click()
+        button(p, "3").tap()
+        expect(p.get_by_text("Explore Addition. Related practice: Subtraction.")).to_be_visible()
+        with closing(connect("alpha", folder)) as db:
+            assert not cards(db)
+        button(p, "Save review to alpha").tap()
+        expect(p.get_by_text("Saved in alpha", exact=False)).to_be_visible()
+        p.reload()
+        expect(button(p, "Remove Adding")).to_be_visible()
+        expect(button(p, "Review Adding")).to_have_count(0)
+    with session(browser, home, "beta") as p:
+        expect(p.get_by_text("No saved reviews.", exact=False)).to_be_visible()
+        expect(button(p, "Remove Adding")).to_have_count(0)
+    with closing(connect("alpha", folder)) as db:
+        assert cards(db)["k-addition"]["stage"] == 0
+        db.execute("UPDATE foundation_cards SET due=?", (date.today().isoformat(),))
+        db.commit()
+    with session(browser, home, "alpha") as p:
+        button(p, "Review Adding").click()
+        button(p, "6").press("Space")
+        button(p, "Save review to alpha").click()
+        expect(p.get_by_text("Saved in alpha", exact=False)).to_be_visible()
+        with closing(connect("alpha", folder)) as db:
+            card = cards(db)["k-addition"]
+            assert card["stage"] == 1
+            assert card["due"] == (date.today()+timedelta(days=3)).isoformat()
+        button(p, "Back to reviews").click()
+        button(p, "Remove Adding").click()
+        expect(p.get_by_text("Review removed from alpha")).to_be_visible()
+        with closing(connect("alpha", folder)) as db:
+            assert not cards(db)
+    browser.close()
+    print("PASS Chromium diagnostic, graph advice, consent, profile separation, due review and deletion")

@@ -63,3 +63,4 @@ jobs:
       - run: python -m pip install playwright==1.55.0
       - run: python -m playwright install --with-deps chromium
       - run: python -B proposals/cels005/browser_acceptance.py
+      - run: python -B -m proposals.cels005.browser_reviews
