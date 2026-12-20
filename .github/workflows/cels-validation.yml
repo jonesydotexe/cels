@@ -26,6 +26,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -B validate.py
+      - name: Check General coverage and proposed prerequisites
+        run: python -B -m unittest -v proposals.cels011.test_general_units
       - name: Verify reproducible General graph and Canvas
         run: |
           python -B -m proposals.cels005.audit_general > "$RUNNER_TEMP/general.json"

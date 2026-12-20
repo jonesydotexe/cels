@@ -110,6 +110,52 @@ def audit(p):
     expect(btn("Begin check")).to_be_visible()
     btn("Larger text").press("Space")
     scan("foundation")
+    from proposals.cels005.foundation import GENERAL
+    requests = []
+    def record(req):
+        if req.method == "POST":
+            requests.append(req.method)
+    p.on("request", record)
+    btn("General practice · L01–L03").press("Enter")
+    scan("General catalogue")
+    for index, unit in enumerate(GENERAL):
+        name = unit["level"]+" · "+unit["title"]
+        btn(name).press("Enter")
+        expect(p.locator("h1")).to_be_focused()
+        expect(p.get_by_role("heading", level=2)).to_have_text(unit["question"])
+        if index == 0:
+            scan("General diagnostic")
+        btn(unit["choices"][unit["answer"]]).press("Space")
+        expect(p.locator("h1")).to_have_text("Correct independently")
+        btn("Try the practice task").press("Enter")
+        p.locator("#panel summary").press("Enter")
+        expect(p.get_by_text(unit["criterion"],exact=True)).to_be_visible()
+        expect(p.get_by_text(unit["model"],exact=True)).to_be_visible()
+        if index == 8:
+            scan("General self-check")
+        btn("All General exercises").press("Enter")
+    for choice, expected in [("Skip","Skipped"),("I can’t access this","Access barrier")]:
+        btn(name).press("Enter")
+        btn(choice).press("Enter")
+        expect(p.locator("h1")).to_have_text(expected)
+        expect(p.locator("#panel")).to_contain_text("Unassessed")
+        btn("All General exercises").press("Enter")
+    btn(name).press("Enter")
+    btn(unit["choices"][1]).press("Enter")
+    expect(p.locator("h1")).to_have_text("Needs practice")
+    btn("Earlier step · L02 · Describe a chain of rules").press("Enter")
+    btn("Show hint").press("Enter")
+    expect(p.locator("#panel [role=status]")).to_have_text(GENERAL[7]["hint"])
+    btn(GENERAL[7]["choices"][GENERAL[7]["answer"]]).press("Enter")
+    expect(p.locator("h1")).to_have_text("Correct with a hint")
+    btn("Try the practice task").press("Enter")
+    btn("Next · "+name).press("Enter")
+    expect(p.locator("h1")).to_have_text(name)
+    btn("All General exercises").press("Enter")
+    btn("Back to foundations").press("Enter")
+    p.remove_listener("request", record)
+    assert not requests, "General practice must not post learner data"
+    print("PASS General L01–L03: nine checks, nine self-assessments, five outcomes, graph navigation, no POSTs")
     btn("Begin check").press("Enter")
     btn("Show hint").press("Enter")
     scan("hint")

@@ -4,12 +4,14 @@ import json
 from pathlib import Path
 
 from assessment.review import schedule
-from learn import RULES, latest
+from learn import RULES, TABLES, latest
+from proposals.cels011.general import load as load_general
 from .graph import recommend, validate
 
 HERE = Path(__file__).parent
 GRAPH = json.loads((HERE / "CELS-004.json").read_text(encoding="utf8"))
 validate(GRAPH)
+GENERAL = load_general(GRAPH, TABLES)
 NODES = {node["id"]: node for node in GRAPH["nodes"]}
 SKILLS = ("k-sentence-construction", "k-addition", "k-vocabulary-audit", "k-subtraction")
 OUTCOMES = {"Correct independently": "independent", "Correct with a hint": "assisted",
@@ -52,7 +54,7 @@ def snapshot(db, day):
                 for k in result["related"]:
                     tip += " Related practice: " + NODES[k]["name"] + "."
             advice[skill][status] = tip
-    return dict(day=day.isoformat(), cards=cards(db), advice=advice)
+    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL)
 
 
 def change(db, day, data):
