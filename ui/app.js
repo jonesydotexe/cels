@@ -50,6 +50,47 @@ function leave() {
   session=null;
   return true;
 }
+function mountMap() {
+  const {nodes,edges}=data.canvas;
+  const names=new Map(nodes.map(n=>[n.id,n.text.split('\n')[0]]));
+  const picker=$('#competency');
+  for(const n of nodes) picker.add(new Option(names.get(n.id),n.id));
+  const panel=$('#connections');
+  function draw(id,focus) {
+    picker.value=id;
+    const node=nodes.find(n=>n.id===id);
+    const mark=data.marks[id];
+    const count=Object.values(data.history).filter(r=>r.skill===id).length;
+    const checks=data.checkSkills.filter(u=>u.skill===id);
+    const recorded=checks.filter(u=>data.general_progress.latest[u.id]).length;
+    const status=id.startsWith('prep-') ? esc(node.text.split('\n').at(-1)) :
+      count+' activities attempted · '+(mark?esc(mark.state+' '+data.mastery[mark.state].name):'No mastery judgement')+
+      (checks.length?' · '+recorded+' of '+checks.length+' General checks recorded':'');
+    const links=edges.filter(e=>e.fromNode===id||e.toNode===id).map(e=>{
+      const incoming=e.toNode===id;
+      const target=incoming?e.fromNode:e.toNode;
+      const relation=e.label==='Suggested first'?(incoming?'Suggested first':'Practise next'):'Optional practice';
+      return '<button class="row" data-node="'+esc(target)+'"><span><small>'+relation+'</small>'+
+        esc(names.get(target))+'</span><i aria-hidden="true">'+(incoming?'←':'→')+'</i></button>';
+    });
+    panel.innerHTML='<div class="tip"><h3 tabindex="-1">'+esc(names.get(id))+'</h3><p>'+status+'</p></div>'+links.join('');
+    if(focus) panel.querySelector('h3').focus();
+  }
+  picker.onchange=()=>draw(picker.value,false);
+  panel.onclick=e=>{
+    const button=e.target.closest('[data-node]');
+    if(button) draw(button.dataset.node,true);
+  };
+  $('#canvasDownload').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data.canvas)],{type:'application/json'}));
+    a.download='CELS-General.canvas';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+  draw('k-addition',false);
+}
+
 function show(index, message='') {
   $('#notice').textContent='';
   document.title=pages[index]+' · CELS Study';
@@ -114,7 +155,13 @@ function show(index, message='') {
     body='<section><h2>'+ (page===3?'Learning overview':'Error books')+'</h2><p>'+summary+
       '</p><a href="/foundation">Open foundation practice</a></section>'+body;
   }
+  if(page===3) body='<section><h2>General competency map</h2>'+
+    '<p>Proposed connections. All practice is optional. Choose a skill or follow a connection.</p>'+
+    '<label for="competency">Map focus</label><select id="competency"></select>'+
+    '<div id="connections" aria-live="polite" aria-atomic="true"></div>'+
+    '<button id="canvasDownload">Download map for Think</button><p>Curriculum only. No learner records.</p></section>'+body;
   main.innerHTML=header+(message?'<p class="tip" role="status">'+esc(message)+'</p>':'')+body;
+  if(page===3) mountMap();
   if(page===2) {
     $('#project').value=project; $('#level').value=level;
     $('#search').oninput=$('#level').onchange=$('#project').onchange=search;

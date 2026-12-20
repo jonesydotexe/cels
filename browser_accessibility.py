@@ -106,6 +106,19 @@ def audit(p):
         key(number)
         p.locator("summary").first.press("Enter")
         scan(name)
+        if number == "4":
+            panel = p.locator("#connections")
+            panel.locator("button").filter(has_text="Suggested first").press("Enter")
+            expect(panel.locator("h3")).to_be_focused()
+            scan("readiness map")
+            panel.locator("button").filter(has_text="Practise next").press("Space")
+            expect(p.locator("#competency")).to_have_value("k-addition")
+            with p.expect_download() as download:
+                btn("Download map for Think").press("Enter")
+            import json
+            from proposals.cels005.foundation import GRAPH
+            from proposals.cels005.graph import canvas
+            assert json.loads(download.value.path().read_bytes()) == canvas(GRAPH)
     p.get_by_role("link", name="Foundations & reviews").press("Enter")
     expect(btn("Begin check")).to_be_visible()
     btn("Larger text").press("Space")

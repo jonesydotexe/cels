@@ -12,7 +12,8 @@ from learn import ROOT, TABLES, RULES, TASKS, PATHS, connect, latest, plan, save
 
 
 def state(db, day):
-    from proposals.cels005.foundation import cards
+    from proposals.cels005.foundation import cards, GRAPH, GENERAL
+    from proposals.cels005.graph import canvas
     from proposals.cels011.progress import progress, UNITS
     from proposals.cels013.progress import snapshot as rose_snapshot, ROOTS
     history = latest(db, "attempts")
@@ -32,6 +33,7 @@ def state(db, day):
     rows = [dict(row) for row in db.execute(
         "SELECT * FROM attempts WHERE outcome != 'independent' ORDER BY rowid DESC")]
     return dict(day=day.isoformat(), limit=RULES["daily_subject_limit"], queue=plan(db, day),
+                canvas=canvas(GRAPH), checkSkills=[dict(id=u["id"], skill=u["skill"]) for u in GENERAL],
                 general_progress=general, rose_progress=rose, reviews=reviews,
                 history={k: dict(r) for k, r in history.items()}, errors=rows,
                 marks={k: dict(r) for k, r in marks.items()}, tasks=TASKS, paths=PATHS,
