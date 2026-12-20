@@ -38,3 +38,20 @@ Run `python3 -B study.py --profile demo` and follow **Foundations & reviews**. T
 First save schedules tomorrow. Due cards appear on the Foundations screen. Each update needs a fresh save. The existing scheduler advances independent answers, backs up assisted answers and resets failures. Unanswered cards remain due. Remove a card to stop its reviews. Reopen the screen after midnight. Foundation practice has its own queue, separate from the main subject planner.
 
 Aliases separate local files, with no encryption or user authentication. Use a trusted device, a separate OS account on shared computers and one private session per profile. Stop the server after use. Test the integration with `python3 -B -m proposals.cels005.browser_reviews` after installing Playwright Chromium.
+
+## CELS-008 · Local learner backup and recovery
+
+Use Python 3.11+ from the repository root. Close study sessions first. Replace the example aliases and choose a private output path outside this checkout and the profile directory.
+
+```sh
+python3 -B learner_backup.py export "$HOME/cels-backup.json" --profile demo
+python3 -B learner_backup.py check "$HOME/cels-backup.json"
+python3 -B learner_backup.py restore "$HOME/cels-backup.json" --new-profile recovered
+python3 -B study.py --profile recovered
+```
+
+Check the recovered attempts, judgements and review dates before relying on the new profile. Keep the original until recovery has been verified. Restore always creates a new profile. No operation merges, switches or replaces existing profiles. For damaged storage, keep the damaged database separate and restore the last known good export. The tool does not repair broken SQLite files.
+
+The v1 UTF-8 JSON archive includes persistent attempts, responses, corrections, evidence, mastery judgements and saved foundation reviews. It omits the profile alias, browser session, tokens and temporary notes. Free text can identify you. This is plaintext. Keep it outside Git and use private encrypted storage for transport. SHA-256 detects accidental damage only. Trust the source before importing. Validation checks structure and consistency, not the truth of learner evidence.
+
+The check command reads at most 32 MiB plus one byte and reports only record counts. Use the same curriculum revision and interval settings for recovery. Unknown versions, incompatible tasks and invalid schedules are rejected. Restore builds a temporary database, checks SQLite integrity and compares the records before publication. The destination filesystem must support hard links. On failure keep the original and try a new path or alias. Run the synthetic recovery suite with `python3 -B -m unittest -v test_learner_backup`.
