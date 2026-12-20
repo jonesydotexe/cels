@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<html lang=en><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-y90BkNX/dnZtxoDShQIL6iZFSOuv7aynMEfRPJy5CHo='; script-src 'sha256-8tuNBT7cHGR/AvUiMOUWjt+rXuWqxm9wTZ36GFbKHWg=';">
+<meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1">
 <title>CELS · Practice studio</title>
 <style>
 *{box-sizing:border-box}body{--a:#09685d;margin:auto;padding:0 5% 40px;max-width:1050px;background:#f4f6f9;color:#182339;font:16px/1.55 system-ui}
 header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #d8dfe9}header strong{font-size:21px}strong:before{content:"";display:inline-block;width:17px;height:17px;background:var(--a);border-radius:50% 2px;margin-right:10px}
 h1{font-size:clamp(32px,6vw,56px);line-height:1.1;letter-spacing:-.045em;margin:44px 0 12px}p{color:#506079;margin:8px 0 24px}small,b,a{color:var(--a)}small,b{font:600 13px/1.6 monospace;letter-spacing:.05em}section,details{background:white;border:1px solid #dce2ec;border-radius:18px;padding:clamp(16px,4vw,32px);margin:16px 0}button,select,input,textarea{color:inherit;background:white;border:1px solid #b7c2d2;font:inherit;padding:11px 14px;border-radius:10px;max-width:100%}button,summary,select{cursor:pointer}button:first-child,button[aria-pressed=true]{background:var(--a);color:white}button[aria-pressed=false]{background:white;color:inherit}button:hover,summary:hover{box-shadow:0 0 0 2px var(--a)}textarea{width:100%;margin:10px 0;display:block}label{display:block;font-weight:600}select,input{flex:1;min-width:min(220px,100%)}h2{margin:10px 0;font-size:23px}summary{font-weight:650}details{padding:16px 20px;margin:8px 0}summary small{float:right}footer{font-size:14px;color:#52627b}output{display:block;white-space:pre-line;margin-top:18px}progress{accent-color:var(--a);width:100%}[hidden]{display:none}
 </style>
-<header><strong>CELS</strong><small>DEV / INTERACTIVE DEMO</small></header>
+<header><strong>CELS</strong><small><a href="../">Home</a></small></header>
 <main><h1>Practice studio</h1><p>Choose a project, try an activity and assess your answer against its criterion. Progress lasts until you reload.</p>
 <div class=row><select id=project aria-label="Project"></select><select id=activity aria-label="Activity"></select></div>
 <section><b id=status></b><progress max=12 id=bar></progress>
@@ -14,7 +16,7 @@ h1{font-size:clamp(32px,6vw,56px);line-height:1.1;letter-spacing:-.045em;margin:
 <div class=row><button id=reveal>Show criterion</button></div>
 <div hidden id=review><p id=criterion></p><div class=row><button id=pass>Met criterion</button><button id=retry>Review later</button></div></div>
 <output id=feedback></output></section><p>Proposed activities from the CELS dev curriculum. Ratings are self-assessments.</p></main>
-<footer>Offline demo · No data sent<a href="https://github.com/jonesydotexe/cels/tree/dev">View dev on GitHub ↗</a></footer>
+<footer>Demo inputs stay in this tab<a href="https://github.com/jonesydotexe/cels/tree/dev">View dev on GitHub ↗</a></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
