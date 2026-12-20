@@ -112,7 +112,7 @@ jobs:
         run: python3 -I tools/pages.py "$RUNNER_TEMP/artifact.tar"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: demo-pages-preview
+          name: github-pages
           path: ${{ runner.temp }}/artifact.tar
           retention-days: 3
           if-no-files-found: error
@@ -255,5 +255,5 @@ jobs:
             .cname == null and .html_url == "https://jonesydotexe.github.io/cels/"'
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
-          artifact_name: demo-pages-preview
+          artifact_name: github-pages
 
