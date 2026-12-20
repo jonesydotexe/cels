@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
       - name: Stage only the standalone demo
         run: |
+          test ! -L demo && test ! -e _preview && test ! -L _preview
           test -f demo/index.html && test ! -L demo/index.html
           mkdir -p _preview/demo
           cp demo/index.html _preview/demo/
@@ -72,3 +73,96 @@ jobs:
           path: _preview
           name: demo-pages-preview
           retention-days: 3
+  release-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      eligible: ${{ steps.policy.outputs.eligible }}
+    steps:
+      - name: Inspect Pages and test protected-main policy (read only)
+        id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROTECTED: ${{ github.ref_protected }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          env = os.environ
+          def read(path):
+              req = urllib.request.Request(
+                  env["GITHUB_API_URL"] + "/repos/" + env["GITHUB_REPOSITORY"] + path,
+                  headers={"Authorization": "Bearer " + env["GH_TOKEN"]})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as err:
+                  if err.code == 404 and path == "/pages":
+                      print("Pages returned 404. Site disabled or unavailable.")
+                      return {}
+                  raise
+
+          def eligible(event, ref, protected, sha, branch, site):
+              checks = branch.get("protection", {}).get("required_status_checks", {})
+              return (event == "workflow_dispatch" and ref == "refs/heads/main"
+                      and protected == "true" and branch.get("protected") is True
+                      and branch.get("commit", {}).get("sha") == sha
+                      and checks.get("enforcement_level") == "everyone"
+                      and REQUIRED.issubset(checks.get("contexts", []))
+                      and site.get("build_type") == "workflow"
+                      and site.get("https_enforced") is True
+                      and site.get("cname") is None
+                      and site.get("html_url") == expected)
+
+          expected = "https://jonesydotexe.github.io/cels/"
+          REQUIRED = {"browser", "release-preflight"}
+          sample = dict(protected=True, commit=dict(sha="abc"), protection=dict(
+              required_status_checks=dict(enforcement_level="everyone", contexts=list(REQUIRED))))
+          good = dict(build_type="workflow", https_enforced=True, html_url=expected)
+          case = dict(event="workflow_dispatch", ref="refs/heads/main", protected="true",
+                      sha="abc", branch=sample, site=good)
+          assert eligible(**case)
+          for change in [dict(event="pull_request"), dict(event="push"), dict(ref="refs/heads/dev"),
+                         dict(protected="false"), dict(sha="old"), dict(branch=dict(sample, protected=False)),
+                         dict(branch=dict(sample, protection={})), dict(site={}),
+                         dict(site=dict(good, build_type="legacy")), dict(site=dict(good, cname="custom")),
+                         dict(site=dict(good, https_enforced=False)), dict(site=dict(good, html_url="other"))]:
+              assert not eligible(**(case | change)), change
+
+          branch, site = read("/branches/main"), read("/pages")
+          print("Pages inventory", json.dumps({k:site.get(k) for k in
+                ("build_type", "source", "html_url", "cname", "https_enforced", "status")}))
+          print("Main protected", branch["protected"])
+          ok = eligible(env["GITHUB_EVENT_NAME"], env["GITHUB_REF"], env["PROTECTED"],
+                        env["GITHUB_SHA"], branch, site)
+          print("Release eligible", ok)
+          with open(env["GITHUB_OUTPUT"], "a") as out:
+              print("eligible=" + str(ok).lower(), file=out)
+          if env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and not ok:
+              raise SystemExit("Release preflight blocked")
+          PY
+
+  # Inactive release template. Review the entire existing site before enabling.
+  # Confirm main-only github-pages environment approval and all required checks.
+  # Never reuse an artifact from another run. Recheck the main SHA after approval.
+  # deploy:
+  #   needs: [browser, release-preflight]
+  #   if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && needs.release-preflight.outputs.eligible == 'true' && needs.browser.result == 'success'
+  #   runs-on: ubuntu-24.04
+  #   environment: github-pages
+  #   concurrency: pages-production
+  #   permissions:
+  #     contents: read
+  #     pages: write
+  #     id-token: write
+  #   steps:
+  #     - name: Reject superseded revisions
+  #       env:
+  #         GH_TOKEN: ${{ github.token }}
+  #       run: |
+  #         test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq 'select(.protected == true) | .commit.sha')" = "$GITHUB_SHA"
+  #     - uses: actions/deploy-pages@v4
+  #       with:
+  #         artifact_name: demo-pages-preview
