@@ -1,0 +1,74 @@
+name: Demo browser and Pages preview
+on:
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stage only the standalone demo
+        run: |
+          test -f demo/index.html && test ! -L demo/index.html
+          mkdir -p _preview/demo
+          cp demo/index.html _preview/demo/
+      - name: Install browser tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/preview-env"
+          source "$RUNNER_TEMP/preview-env/bin/activate"
+          pip install playwright==1.55.0
+          playwright install --with-deps chromium webkit
+      - name: Verify desktop and touch interactions
+        run: |
+          source "$RUNNER_TEMP/preview-env/bin/activate"
+          python -m http.server 8181 --bind 127.0.0.1 --directory _preview &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8181/demo/ >/dev/null
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              for engine, width in [(pw.chromium, 1280), (pw.webkit, 360)]:
+                  print(engine.name, width, flush=True)
+                  browser = engine.launch()
+                  page = browser.new_page(viewport=dict(width=width, height=800), has_touch=width==360)
+                  page.set_default_timeout(4000)
+                  errors = []
+                  page.on("pageerror", lambda e: errors.append(str(e)))
+                  assert page.goto("http://127.0.0.1:8181/demo/").ok
+                  get = lambda name: page.locator("#" + name)
+                  activate = lambda control: control.tap() if width == 360 else control.click()
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  page.keyboard.press("Tab")
+                  assert page.evaluate("document.activeElement !== document.body")
+                  assert page.locator("#project option").count() == 8
+                  for i in range(8):
+                      get("project").select_option(index=i)
+                      assert page.locator("#activity option").count() == 12
+                      get("answer").fill("Practice")
+                      activate(get("reveal"))
+                      activate(get("retry"))
+                      for j in range(12):
+                          assert get("prompt").inner_text().strip()
+                          if j == 11:
+                              assert get("answer").input_value() == "Practice"
+                          activate(get("reveal"))
+                          assert get("criterion").inner_text().strip()
+                          activate(get("pass"))
+                      assert get("bar").get_attribute("value") == "12"
+                  page.reload()
+                  assert get("bar").get_attribute("value") == "0"
+                  assert not errors, errors
+                  browser.close()
+          PY
+      - name: Package validated Pages content without publishing
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _preview
+          name: demo-pages-preview
+          retention-days: 3
