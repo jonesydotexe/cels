@@ -190,6 +190,7 @@
     message.focus();
    }
   }
+  function nextVariant(last){return last.variant==='A'?'B':'A'}
   function retentionList(){
    const entries=Object.entries(state.retention).sort((a,b)=>a[1].at(-1).due.localeCompare(b[1].at(-1).due));
    if(!entries.length)return;
@@ -204,7 +205,7 @@
      textBlock('Two independent answers on separate dates. Check transfer on an unfamiliar task before considering consolidation. Mastery is unchanged.');
     }
     if(last.due<=state.day){
-     const variant=last.variant==='A'?'B':'A';
+     const variant=nextVariant(last);
      if(evidence.get(key)?.some(a=>a.variant===variant)){
       textBlock('Already opened on this page. Reload to retry this check.');
      }else button('Retention check · '+u.title,()=>openItem(u,variant));
@@ -351,7 +352,27 @@
    control.id='save-review';
   }};
   home=redraw;
-  if(location.hash==='#rose')openRose();else if(location.hash==='#general')catalogue();else redraw();
+  function scheduledReview(){
+   const match=/^#review\/(General|Retention)\/([a-z]+-\d+)\/(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+   if(match){
+    const [,source,key,due]=match;
+    const unit=byId.get(key);
+    const last=source==='General'?state.progress.latest[key]:state.retention[key]?.at(-1);
+    if(unit&&last?.due===due&&due<=state.day){
+     if(source==='General')diagnose(unit);
+     else openItem(unit,nextVariant(last));
+     return;
+    }
+   }
+   catalogue();
+   message.textContent='Local profile · '+label+' · This review is no longer available or not yet due. Check Today for current reviews.';
+   message.focus();
+  }
+  // A reused tab or history restoration needs a fresh profile snapshot.
+  window.addEventListener('hashchange',()=>location.reload());
+  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
+  if(location.hash.startsWith('#review'))scheduledReview();
+  else if(location.hash==='#rose')openRose();else if(location.hash==='#general')catalogue();else redraw();
  }catch{
   show('FOUNDATIONS','Profile unavailable','<p>Open study with your private session link and try again.</p>');
  }

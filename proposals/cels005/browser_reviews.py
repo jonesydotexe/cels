@@ -109,6 +109,42 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
     with closing(connect("delayed",folder)) as db:
         retention.change(db,dict(op="retention-save", day=yesterday.isoformat(), consent=True,
                          previous=None, unit="lit-01", variant="A", outcome="independent"),yesterday)
+    from proposals.cels011 import progress
+    with closing(connect("scheduled",folder)) as db:
+        progress.change(db,yesterday,dict(op="general-save", day=yesterday.isoformat(),
+                        consent=True, previous=None, unit="lit-01", outcome="independent"))
+    with session(browser, home, "scheduled", today=True) as p:
+        link = p.get_by_role("link",name="General · Find the action",exact=True)
+        link.press("Enter")
+        expect(p.get_by_role("heading",level=1)).to_have_text("L01 · Find the action")
+        expect(p.get_by_role("heading",level=1)).to_be_focused()
+        button(p,"packs").tap()
+        button(p,"Save General result to scheduled").tap()
+        expect(p.get_by_text("Saved in scheduled",exact=False)).to_be_focused()
+        p.reload()
+        expect(p.get_by_text("This review is no longer",exact=False)).to_be_focused()
+        expect(button(p,"packs")).to_have_count(0)
+        p.get_by_role("link",name="Return to study").tap()
+        p.locator('nav [data-page="1"]').tap()
+        expect(p.get_by_text("General · Find the action",exact=False)).to_be_visible()
+        expect(link).to_have_count(0)
+    with session(browser, home, "delayed", today=True) as p:
+        p.locator('nav [data-page="1"]').tap()
+        link = p.get_by_role("link",name="Retention · Find the action",exact=True)
+        path = link.get_attribute("href")
+        before = backup.snapshot(backup.profile("delayed",folder))
+        for stale in (path.replace("lit-01","lit-99"),path.replace("Retention","General"),
+                      path[:-10]+"2000-01-01","/foundation#review/%ZZ"):
+            origin = p.url.split("/foundation")[0].rstrip("/")
+            p.goto(origin+stale)
+            expect(p.get_by_text("This review is no longer",exact=False)).to_be_focused()
+            expect(button(p,"carries")).to_have_count(0)
+            p.get_by_role("link",name="Return to study").tap()
+            p.locator('nav [data-page="1"]').tap()
+        link.tap()
+        expect(p.get_by_role("heading",level=1)).to_have_text("Reassessment · Find the action")
+        expect(button(p,"carries")).to_be_visible()
+        assert backup.snapshot(backup.profile("delayed",folder)) == before
     with session(browser, home, "delayed") as p:
         button(p,"General practice · L01–L06").tap()
         button(p,"Retention check · Find the action").tap()

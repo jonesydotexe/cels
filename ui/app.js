@@ -11,7 +11,11 @@ const subject = key => data.subjects[data.paths[key][2]].name;
 const due = () => data.reviews.filter(r=>r.due<=data.day);
 function reviewRow(r) {
   if(r.source==='Curriculum') return row(r.key,'Curriculum · '+r.due);
-  const path={General:'#general',Retention:'#general',ROSE:'#rose',Foundation:''}[r.source];
+  let path=r.source==='ROSE'?'#rose':'';
+  if(r.source==='General'||r.source==='Retention'){
+    if(r.due>data.day) return '<p>'+esc(r.source)+' · '+esc(r.label)+' · '+esc(r.due)+'</p>';
+    path='#review/'+r.source+'/'+encodeURIComponent(r.key)+'/'+encodeURIComponent(r.due);
+  }
   return '<p><a href="/foundation'+path+'">'+esc(r.source)+' · '+esc(r.label)+'</a> · '+esc(r.due)+'</p>';
 }
 
