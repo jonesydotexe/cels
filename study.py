@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.headers.get("Host") == self.server.host and self.path in (
-                "/foundation", "/foundation.css", "/foundation.js", "/reviews.js"):
+                "/foundation", "/foundation.css", "/foundation.js", "/rose.js", "/reviews.js"):
             from proposals.cels005.foundation import assets
             text, mime = assets()[self.path]
             return self.reply(text.encode(), mime)

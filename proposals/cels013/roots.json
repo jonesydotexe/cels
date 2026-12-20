@@ -1,0 +1,50 @@
+[
+  {
+    "canonical_id": "RV-001",
+    "word": "be",
+    "rank": 1,
+    "stage": 1
+  },
+  {
+    "canonical_id": "RV-002",
+    "word": "not",
+    "rank": 2,
+    "stage": 2
+  },
+  {
+    "canonical_id": "RV-003",
+    "word": "to",
+    "rank": 3,
+    "stage": 4
+  },
+  {
+    "canonical_id": "RV-004",
+    "word": "or",
+    "rank": 4,
+    "stage": 4
+  },
+  {
+    "canonical_id": "RV-005",
+    "word": "i",
+    "rank": 5,
+    "stage": 8
+  },
+  {
+    "canonical_id": "RV-006",
+    "word": "you",
+    "rank": 6,
+    "stage": 8
+  },
+  {
+    "canonical_id": "RV-007",
+    "word": "it",
+    "rank": 7,
+    "stage": 8
+  },
+  {
+    "canonical_id": "RV-008",
+    "word": "is",
+    "rank": 8,
+    "stage": 8
+  }
+]

@@ -116,6 +116,48 @@ def audit(p):
         if req.method == "POST":
             requests.append(req.method)
     p.on("request", record)
+    from proposals.cels013.lesson import LESSON
+    btn("ROSE English · U1–U8").press("Enter")
+    scan("ROSE stages")
+    for n in (1, 2, 4, 8):
+        for mode in ("Recognition", "Retrieval"):
+            btn(f"U{n} {mode}").press("Enter")
+            for i,item in enumerate(LESSON[:n]):
+                root = item["root"]
+                expect(p.locator("#panel h1")).to_be_focused()
+                if n == 1:
+                    scan("ROSE "+mode)
+                if mode == "Recognition":
+                    btn(item["role"]).press("Space")
+                else:
+                    field = p.get_by_role("textbox", name="Missing word")
+                    field.fill(" "+root["word"].upper()+" ")
+                    field.press("Enter")
+                expect(p.locator("h1")).to_have_text("Correct independently")
+                expect(p.locator("#panel h2")).to_contain_text(root["canonical_id"])
+                btn("See results" if i+1==n else "Next root").press("Enter")
+            expect(p.locator("#panel li")).to_have_count(n)
+            btn("Choose a stage").press("Enter")
+    btn("U4 Retrieval").click()
+    btn("Show hint").click()
+    field = p.get_by_role("textbox", name="Missing word")
+    field.fill("be")
+    btn("Check word").click()
+    expect(p.locator("h1")).to_have_text("Correct with a hint")
+    btn("Next root").click()
+    field.fill("be")
+    btn("Check word").click()
+    expect(p.locator("h1")).to_have_text("Needs practice")
+    btn("Next root").click()
+    btn("Skip").click()
+    expect(p.locator("h1")).to_have_text("Skipped")
+    btn("Next root").click()
+    btn("I can’t access this").click()
+    expect(p.locator("h1")).to_have_text("Access barrier")
+    btn("Choose a stage").click()
+    btn("Back to foundations").click()
+    assert not requests, "ROSE practice sent a POST request"
+    print("PASS ROSE U1/U2/U4/U8 recognition and retrieval, all 30 prompts, five outcomes and no POSTs")
     btn("General practice · L01–L03").press("Enter")
     scan("General catalogue")
     for index, unit in enumerate(GENERAL):

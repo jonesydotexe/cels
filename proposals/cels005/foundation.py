@@ -6,6 +6,7 @@ from pathlib import Path
 from assessment.review import schedule
 from learn import RULES, TABLES, latest
 from proposals.cels011.general import load as load_general
+from proposals.cels013.lesson import LESSON
 from .graph import recommend, validate
 
 HERE = Path(__file__).parent
@@ -23,13 +24,19 @@ def assets():
     html = (HERE / "CELS-003.html").read_text(encoding="utf8")
     head, tail = html.split("<style>")
     css, body = tail.split("</style>")
+    css += """
+    #rose-word{display:block;width:100%;min-height:48px;margin:.6rem 0;padding:.5rem;
+      box-sizing:border-box;font:inherit;color:inherit;border:2px solid #536979;border-radius:.5rem}
+    #rose-word:focus-visible{outline:3px solid #873600;outline-offset:3px}
+    """
     body, script = body.split("<script>")
     script, end = script.split("</script>")
     head = '\n'.join(line for line in head.splitlines() if not line.startswith('<meta http-equiv='))
     page = (head + '<link rel="stylesheet" href="/foundation.css">' + body
-            + '<script src="/foundation.js"></script><script src="/reviews.js"></script>' + end)
+            + '<script src="/foundation.js"></script><script src="/rose.js"></script><script src="/reviews.js"></script>' + end)
     return {"/foundation": (page, "text/html"), "/foundation.css": (css, "text/css"),
             "/foundation.js": (script, "text/javascript"),
+            "/rose.js": ((HERE.parent / "cels013" / "rose.js").read_text(encoding="utf8"), "text/javascript"),
             "/reviews.js": ((HERE / "reviews.js").read_text(encoding="utf8"), "text/javascript")}
 
 
@@ -55,7 +62,7 @@ def snapshot(db, day):
                 for k in result["related"]:
                     tip += " Related practice: " + NODES[k]["name"] + "."
             advice[skill][status] = tip
-    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL, progress=progress(db, day))
+    return dict(day=day.isoformat(), cards=cards(db), advice=advice, general=GENERAL, rose=LESSON, progress=progress(db, day))
 
 
 def change(db, day, data):

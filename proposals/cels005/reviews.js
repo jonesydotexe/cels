@@ -173,6 +173,7 @@
    integration.review=false;
    initialHome();
    button('General practice · L01–L03',catalogue);
+   button('ROSE English · U1–U8',()=>rosePractice(state.rose,redraw,textBlock));
    const description=document.createElement('p');
    description.textContent='Nothing saves automatically. Save a review to keep only the skill, interval stage and due date in '+label+' on this device, unencrypted. The error book is temporary.';
    panel.append(description);
