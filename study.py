@@ -12,14 +12,27 @@ from learn import ROOT, TABLES, RULES, TASKS, PATHS, connect, latest, plan, save
 
 
 def state(db, day):
-    from proposals.cels011.progress import progress
-    from proposals.cels013.progress import snapshot as rose_snapshot
+    from proposals.cels005.foundation import cards
+    from proposals.cels011.progress import progress, UNITS
+    from proposals.cels013.progress import snapshot as rose_snapshot, ROOTS
     history = latest(db, "attempts")
+    general = progress(db, day)
+    rose = rose_snapshot(db, day)
+    reviews = []
+    for source, records, label in (
+        ("Curriculum", history, lambda key: key),
+        ("Foundation", cards(db), lambda key: TABLES["skills"][key]["name"]),
+        ("General", general["latest"], lambda key: UNITS[key]["title"]),
+        ("ROSE", rose["latest"], lambda key: ROOTS[key]["word"]),
+    ):
+        for key, item in records.items():
+            reviews.append(dict(source=source, key=key, label=label(key), due=item["due"]))
+    reviews.sort(key=lambda r: (r["due"], r["source"], r["key"]))
     marks = latest(db, "judgements")
     rows = [dict(row) for row in db.execute(
         "SELECT * FROM attempts WHERE outcome != 'independent' ORDER BY rowid DESC")]
     return dict(day=day.isoformat(), limit=RULES["daily_subject_limit"], queue=plan(db, day),
-                general_progress=progress(db, day), rose_progress=rose_snapshot(db, day),
+                general_progress=general, rose_progress=rose, reviews=reviews,
                 history={k: dict(r) for k, r in history.items()}, errors=rows,
                 marks={k: dict(r) for k, r in marks.items()}, tasks=TASKS, paths=PATHS,
                 subjects=TABLES["subjects"], skills=TABLES["skills"], mastery=TABLES["mastery"],

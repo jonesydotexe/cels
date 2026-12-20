@@ -8,7 +8,13 @@ history.replaceState(null, '', '/');
 let data, page = 0, session, busy = false, filter = '', project = '', level = '';
 const title = key => data.tasks[key].name;
 const subject = key => data.subjects[data.paths[key][2]].name;
-const due = () => Object.values(data.history).filter(r=>r.due<=data.day).sort((a,b)=>a.due.localeCompare(b.due));
+const due = () => data.reviews.filter(r=>r.due<=data.day);
+function reviewRow(r) {
+  if(r.source==='Curriculum') return row(r.key,'Curriculum · '+r.due);
+  const path={General:'#general',ROSE:'#rose',Foundation:''}[r.source];
+  return '<p><a href="/foundation'+path+'">'+esc(r.source)+' · '+esc(r.label)+'</a> · '+esc(r.due)+'</p>';
+}
+
 function warn(message) {
   $('#notice').textContent = message;
   $('#notice').focus();
@@ -48,7 +54,7 @@ function show(index, message='') {
   $('#notice').textContent='';
   document.title=pages[index]+' · CELS Study';
   page=index;
-  document.querySelectorAll('[data-page]').forEach((b,i)=>i===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('nav [data-page]').forEach((b,i)=>i===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   const history=Object.values(data.history);
   const done=new Set(history.filter(r=>r.day===data.day).map(r=>r.subject)).size;
   const next=data.queue[0]?.[0];
@@ -56,13 +62,15 @@ function show(index, message='') {
   let body='';
   if (page===0) {
     body='<section class="hero">'+art+'<article><div class="label">'+(next?'Up next · '+data.tasks[next].level:'Daily plan')+'</div>'+
-      (next?'<h2>'+esc(title(next))+'</h2><p>'+esc(subject(next))+' · '+esc(data.projects[data.tasks[next].project].name)+'</p><button data-start="'+next+'">Start session →</button>':'<h2>All done for today</h2><p>Check Reviews for your next date.</p>')+
+      (next?'<h2>'+esc(title(next))+'</h2><p>'+esc(subject(next))+' · '+esc(data.projects[data.tasks[next].project].name)+'</p><button data-start="'+next+'">Start session →</button>':'<h2>Curriculum plan complete</h2><p>Check Reviews for your next date.</p>')+
       '</article></section><div class="line"><h2>Study plan</h2><small>'+due().length+' due for review</small></div>'+
       data.queue.map(batch=>row(batch[0],(data.history[batch[0]]?'Review':'New')+(batch.length>1?' · '+batch.length+' exercises':''))).join('');
+    if(due().length) body='<section><h2>Reviews due · '+due().length+'</h2>'+
+      due().slice(0,3).map(reviewRow).join('')+'<button data-page="1">See all reviews</button></section>'+body;
   } else if (page===1) {
-    const upcoming=history.filter(r=>r.due>data.day).sort((a,b)=>a.due.localeCompare(b.due));
-    body='<h2>Due now · '+due().length+'</h2>'+ (due().map(r=>row(r.activity,'Due '+r.due)).join('')||'<p>No reviews due today.</p>')+
-      '<h2>Upcoming</h2>'+(upcoming.map(r=>row(r.activity,'Scheduled '+r.due)).join('')||'<p>Complete a session to schedule a review.</p>');
+    const upcoming=data.reviews.filter(r=>r.due>data.day);
+    body='<h2>Due now · '+due().length+'</h2>'+ (due().map(reviewRow).join('')||'<p>No reviews due today.</p>')+
+      '<h2>Upcoming</h2>'+(upcoming.map(reviewRow).join('')||'<p>Complete a session to schedule a review.</p>');
   } else if (page===2) {
     body='<div class="tools"><label>Search curriculum<input id="search" type="search" aria-label="Search curriculum" placeholder="Search activities or subjects" value="'+esc(filter)+'"></label><label>Project<select id="project" aria-label="Project"><option value="">All projects</option>'+
       Object.entries(data.projects).map(([k,r])=>'<option value="'+k+'">'+esc(r.name)+'</option>').join('')+'</select></label><label>Level<select id="level" aria-label="Level"><option value="">All levels</option>'+
@@ -80,7 +88,7 @@ function show(index, message='') {
         '<form data-skill="'+k+'"><label>Mastery<select name="state">'+Object.entries(data.mastery).map(([m,v])=>'<option value="'+m+'" '+(m===state?'selected':'')+'>'+m+' · '+esc(v.criterion)+'</option>').join('')+'</select></label><label>Evidence and rationale<textarea name="evidence" required></textarea></label><button class="primary">Record judgement</button></form></details>';
     }
   } else {
-    body='<p>Assisted and failed attempts · newest first</p>'+ (data.errors.map(r=>'<details><summary>'+esc(title(r.activity))+' · '+r.day+' · '+esc(r.outcome)+'</summary><p>'+esc(r.prompt)+'</p><p>Response · '+esc(r.response)+'</p><p>Correction · '+esc(r.correction)+'</p><p>Criterion · '+esc(r.criterion)+'</p>'+row(r.activity,'Practise again')+'</details>').join('')||'<p>No corrections recorded yet.</p>');
+    body='<p>Assisted and failed attempts · newest first</p>'+ (data.errors.map(r=>'<details><summary>'+esc(title(r.activity))+' · '+r.day+' · '+esc(r.outcome)+'</summary><p>'+esc(r.prompt)+'</p><p>Response · '+esc(r.response)+'</p><p>Correction · '+esc(r.correction)+'</p><p>Criterion · '+esc(r.criterion)+'</p>'+row(r.activity,'Practise again')+'</details>').join('')||'<p>No curriculum corrections recorded yet.</p>');
   }
   const general=Object.values(data.general_progress.latest);
   if(general.length){
@@ -95,6 +103,16 @@ function show(index, message='') {
     const info=page===4 ? data.rose_progress.errors.length+' saved corrections' :
       roots.length+' roots recorded · '+count+' due for review';
     body+='<section><h2>ROSE English</h2><p>'+info+'</p><a href="/foundation#rose">Open ROSE reviews and error book</a></section>';
+  }
+  if(page===3 || page===4) {
+    const foundations=data.reviews.filter(r=>r.source==='Foundation').length;
+    const summary=page===3 ? new Set(history.map(r=>r.skill)).size+' curriculum skills practised · '+
+      Object.keys(data.marks).length+' mastery judgements · '+foundations+' foundation cards · '+
+      general.length+' General checks · '+roots.length+' ROSE roots' :
+      data.errors.length+' curriculum corrections · '+data.general_progress.errors.length+
+      ' General corrections · '+data.rose_progress.errors.length+' ROSE corrections';
+    body='<section><h2>'+ (page===3?'Learning overview':'Error books')+'</h2><p>'+summary+
+      '</p><a href="/foundation">Open foundation practice</a></section>'+body;
   }
   main.innerHTML=header+(message?'<p class="tip" role="status">'+esc(message)+'</p>':'')+body;
   if(page===2) {
