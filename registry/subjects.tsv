@@ -1,0 +1,38 @@
+id	name	discipline
+s-english	English	d-languages
+s-spanish	Spanish	d-languages
+s-arabic	Arabic	d-languages
+s-chinese	Chinese	d-languages
+s-arithmetic	Arithmetic	d-mathematics
+s-algebra	Algebra	d-mathematics
+s-statistics	Statistics	d-mathematics
+s-morphology	Morphology	d-linguistics
+s-epistemology	Epistemology	d-philosophy
+s-formal-logic	Formal logic	d-reasoning
+s-harmony	Harmony	d-music
+s-home-economics	Home economics	d-domestic-management
+s-budgeting	Budgeting	d-personal-finance
+s-tariff-comparison	Consumer energy markets	d-consumer-studies
+s-conditioning	Conditioning	d-physical-education
+s-resource-planning	Resource planning	d-strategic-sciences
+s-map-reading	Cartography	d-navigation
+s-cell-biology	Cell biology	d-biology
+s-human-structure	Human structure	d-anatomy
+s-human-function	Human function	d-physiology
+s-public-health	Public health	d-health-sciences
+s-developmental-psychology	Developmental psychology	d-psychology
+s-social-institutions	Social institutions	d-sociology
+s-service-mapping	Community services	d-social-care
+s-consent	Consent	d-applied-ethics
+s-lesson-design	Instructional design	d-pedagogy
+s-retrieval-practice	Memory and learning	d-learning-science
+s-rubric-design	Educational measurement	d-assessment
+s-indexing	Information organisation	d-knowledge-management
+s-food-composition	Food composition	d-nutrition
+s-cooking	Cooking	d-culinary-science
+s-crop-production	Crop production	d-agriculture
+s-stock-control	Stock control	d-food-economics
+s-energy	Energy	d-physics
+s-electronics	Electronics	d-engineering
+s-programming	Programming	d-computer-science
+s-ecology	Ecology	d-environmental-science

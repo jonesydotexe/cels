@@ -1,0 +1,104 @@
+id	name	skill
+u-sentence-construction-01	Order a subject verb and object	k-sentence-construction
+u-verb-agreement-01	Match a present tense ending to its subject	k-verb-agreement
+u-script-recognition-01	Distinguish letters by dot position	k-script-recognition
+u-character-analysis-01	Identify the dictionary radical in a character	k-character-analysis
+u-subtraction-01	Calculate the difference between two readings	k-subtraction
+u-linear-equations-01	Solve a one-variable equation of the form ax + b = c for nonzero a	k-linear-equations
+u-descriptive-statistics-01	Compute the median of an odd sample	k-descriptive-statistics
+u-word-segmentation-01	Separate an English stem from a plural suffix	k-word-segmentation
+u-source-evaluation-01	Distinguish a direct observation from an inference	k-source-evaluation
+u-deductive-reasoning-01	Identify the conclusion of a valid syllogism	k-deductive-reasoning
+u-chord-analysis-01	Identify the third of a major triad	k-chord-analysis
+u-household-monitoring-01	Flag a falling cumulative meter reading	k-household-monitoring
+u-cash-flow-planning-01	Convert weekly costs to a monthly average	k-cash-flow-planning
+u-tariff-comparison-01	Calculate a bill including a daily standing charge	k-tariff-comparison
+u-pacing-01	Calculate average walking speed from a route log	k-pacing
+u-time-allocation-01	Calculate remaining time after scheduled activities	k-time-allocation
+u-map-reading-01	Convert a map distance using a ratio scale	k-map-reading
+u-cell-identification-01	Locate the nucleus in a labelled reference diagram	k-cell-identification
+u-anatomical-orientation-01	Identify left and right in an anterior view	k-anatomical-orientation
+u-systems-analysis-01	Trace blood flow between heart and lungs on a diagram	k-systems-analysis
+u-population-measures-01	Identify the denominator of a prevalence estimate	k-population-measures
+u-study-interpretation-01	Distinguish cross-sectional from longitudinal observations	k-study-interpretation
+u-institutional-analysis-01	Classify a provider by sector from its charter	k-institutional-analysis
+u-service-mapping-01	Check a directory entry against a dated public listing	k-service-mapping
+u-consent-analysis-01	Identify the stated scope of consent in a fictional case	k-consent-analysis
+u-lesson-design-01	Write a measurable learning objective	k-lesson-design
+u-retrieval-practice-01	Generate a varied recall prompt for a recorded error	k-retrieval-practice
+u-rubric-design-01	Define an observable pass criterion	k-rubric-design
+u-indexing-01	Assign one stable lookup key to a record	k-indexing
+u-nutrient-comparison-01	Convert a per-serving quantity to a per-100-gram value	k-nutrient-comparison
+u-recipe-scaling-01	Calculate ingredient mass for a revised portion count	k-recipe-scaling
+u-yield-estimation-01	Calculate harvest mass per unit area	k-yield-estimation
+u-stock-reconciliation-01	Compute closing quantity after purchases use and waste	k-stock-reconciliation
+u-energy-measurement-01	Express a change in electrical energy in kWh	k-energy-measurement
+u-signal-interpretation-01	Read a voltage value from a scaled graph	k-signal-interpretation
+u-bounded-lookup-01	Return an empty result for an absent key	k-bounded-lookup
+u-population-sampling-01	Calculate mean abundance per quadrat	k-population-sampling
+u-addition-01	Sum a list of quantities with matching units	k-addition
+u-linear-equations-02	Verify a solution by substitution	k-linear-equations
+u-vocabulary-audit-01	Compare stages by immutable ID and isolate conflicts	k-vocabulary-audit
+u-unit-recognition-01	Recognise an energy unit among other units	k-unit-recognition
+u-reading-log-01	Describe a sequence of timed meter readings	k-reading-log
+u-attempt-labels-01	Recognise when recall depended on assistance	k-attempt-labels
+u-error-recording-01	Separate an original response from its correction	k-error-recording
+u-review-replay-01	Replay dated review events through a scheduling function	k-review-replay
+u-key-recognition-01	Distinguish a stable key from a mutable label	k-key-recognition
+u-lookup-testing-01	Test repeated lookups against a fixed expected value	k-lookup-testing
+u-route-symbols-01	Recognise a landmark symbol from a supplied key	k-route-symbols
+u-walk-log-01	Describe walking periods separately from breaks	k-walk-log
+u-walk-comparison-01	Compare logged and planned distance time and speed	k-walk-comparison
+u-stock-units-01	Identify stock quantities with matching units	k-stock-units
+u-diagram-audit-01	Correct reversed labels against a reference sequence	k-diagram-audit
+u-delayed-trace-01	Reconstruct a pathway after a delay and check each link	k-delayed-trace
+u-directory-fields-01	Distinguish a verification date from service hours	k-directory-fields
+u-directory-revision-01	Combine dated changes with unresolved entries	k-directory-revision
+u-source-evaluation-l07	Evaluate a vocabulary claim	k-source-evaluation
+u-chord-analysis-l08	Combine harmony and phrase structure	k-chord-analysis
+u-word-segmentation-l09	Investigate suffix errors	k-word-segmentation
+u-vocabulary-audit-l10	Reconcile homographs	k-vocabulary-audit
+u-script-recognition-l11	Formulate a contrast test	k-script-recognition
+u-vocabulary-audit-l12	Defend a sense alignment method	k-vocabulary-audit
+u-tariff-comparison-l07	Evaluate tariff sensitivity	k-tariff-comparison
+u-linear-equations-l08	Model a tariff crossover	k-linear-equations
+u-household-monitoring-l09	Investigate a missing reading	k-household-monitoring
+u-energy-measurement-l10	Bound meter uncertainty	k-energy-measurement
+u-cash-flow-planning-l11	Formulate a budget stress test	k-cash-flow-planning
+u-household-monitoring-l12	Defend a reset detector	k-household-monitoring
+u-walk-comparison-l07	Evaluate route forecasts	k-walk-comparison
+u-time-allocation-l08	Combine route constraints	k-time-allocation
+u-walk-log-l09	Investigate time discrepancies	k-walk-log
+u-map-reading-l10	Quantify scale error	k-map-reading
+u-pacing-l11	Formulate a pacing study	k-pacing
+u-walk-comparison-l12	Defend a route estimator	k-walk-comparison
+u-population-measures-l07	Evaluate denominators	k-population-measures
+u-diagram-audit-l08	Combine diagram conventions	k-diagram-audit
+u-delayed-trace-l09	Investigate scoring sensitivity	k-delayed-trace
+u-population-measures-l10	Standardise sample rates	k-population-measures
+u-diagram-audit-l11	Formulate a diagram audit	k-diagram-audit
+u-delayed-trace-l12	Defend a reconstruction metric	k-delayed-trace
+u-consent-analysis-l07	Evaluate scope conflicts	k-consent-analysis
+u-directory-revision-l08	Combine conflicting notices	k-directory-revision
+u-study-interpretation-l09	Investigate attrition bias	k-study-interpretation
+u-institutional-analysis-l10	Separate funding and operation	k-institutional-analysis
+u-service-mapping-l11	Formulate a freshness audit	k-service-mapping
+u-directory-revision-l12	Defend a reconciliation rule	k-directory-revision
+u-deductive-reasoning-l07	Evaluate a mastery inference	k-deductive-reasoning
+u-lesson-design-l08	Combine retrieval and feedback	k-lesson-design
+u-review-replay-l09	Investigate review divergence	k-review-replay
+u-rubric-design-l10	Calibrate an assessment rubric	k-rubric-design
+u-retrieval-practice-l11	Formulate a transfer hypothesis	k-retrieval-practice
+u-review-replay-l12	Defend a scheduling policy	k-review-replay
+u-stock-reconciliation-l07	Evaluate stock records	k-stock-reconciliation
+u-recipe-scaling-l08	Combine recipes under constraints	k-recipe-scaling
+u-yield-estimation-l09	Investigate aggregation bias	k-yield-estimation
+u-nutrient-comparison-l10	Normalise mixed serving data	k-nutrient-comparison
+u-stock-reconciliation-l11	Formulate a waste model	k-stock-reconciliation
+u-stock-reconciliation-l12	Defend an inventory policy	k-stock-reconciliation
+u-lookup-testing-l07	Evaluate lookup stability	k-lookup-testing
+u-indexing-l08	Combine independent indexes	k-indexing
+u-descriptive-statistics-l09	Investigate latency outliers	k-descriptive-statistics
+u-signal-interpretation-l10	Calibrate signal conversion	k-signal-interpretation
+u-bounded-lookup-l11	Formulate a lookup benchmark	k-bounded-lookup
+u-lookup-testing-l12	Defend a lookup strategy	k-lookup-testing

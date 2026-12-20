@@ -1,0 +1,7 @@
+id	name	criterion
+M0	Unassessed	No verified attempt
+M1	Beginner	Completes a step with guidance
+M2	Understanding	Explains the method in own words
+M3	Proficient	Solves a varied task independently
+M4	Mastered	Transfers the method independently to an unfamiliar problem
+M5	Consolidated	Repeats independent transfer after a delay

@@ -1,0 +1,6 @@
+id	name	evidence
+p-academic	Academic	Explain a model and justify assumptions
+p-technical	Technical	Build a working parser and test malformed input
+p-vocational	Vocational	Carry out a stock count and reconcile discrepancies
+p-professional	Professional	Deliver a brief against agreed requirements
+p-research	Research	Pose a question and provide reproducible analysis

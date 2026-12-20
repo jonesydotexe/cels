@@ -1,0 +1,33 @@
+id	name	domain
+d-languages	Languages	general
+d-mathematics	Mathematics	general
+d-linguistics	Linguistics	general
+d-philosophy	Philosophy	general
+d-reasoning	Reasoning	general
+d-music	Music	general
+d-domestic-management	Domestic management	home
+d-personal-finance	Personal finance	home
+d-consumer-studies	Consumer studies	home
+d-physical-education	Physical education	defence
+d-strategic-sciences	Strategic sciences	defence
+d-navigation	Navigation	defence
+d-biology	Biology	medics
+d-anatomy	Anatomy	medics
+d-physiology	Physiology	medics
+d-health-sciences	Health sciences	medics
+d-psychology	Psychology	care
+d-sociology	Sociology	care
+d-social-care	Social care	care
+d-applied-ethics	Applied ethics	care
+d-pedagogy	Pedagogy	education
+d-learning-science	Learning science	education
+d-assessment	Assessment	education
+d-knowledge-management	Knowledge management	education
+d-nutrition	Nutrition	food
+d-culinary-science	Culinary science	food
+d-agriculture	Agriculture	food
+d-food-economics	Food economics	food
+d-physics	Physics	infrastructure
+d-engineering	Engineering	infrastructure
+d-computer-science	Computer science	infrastructure
+d-environmental-science	Environmental science	infrastructure

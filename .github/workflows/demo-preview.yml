@@ -1,0 +1,259 @@
+name: Demo browser and Pages preview
+on:
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this validated main revision to GitHub Pages
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install browser tools
+        run: |
+          /usr/bin/python3.12 -m venv "$RUNNER_TEMP/preview-env"
+          source "$RUNNER_TEMP/preview-env/bin/activate"
+          pip install --only-binary=:all: --require-hashes -r tools/browser.lock
+          playwright install --with-deps chromium webkit
+      - name: Stage both allowlisted routes
+        run: |
+          test ! -L demo && test ! -e _preview && test ! -L _preview
+          test -f demo/index.html && test ! -L demo/index.html
+          test -f index.html && test ! -L index.html
+          mkdir -p _preview/demo
+          cp index.html _preview/
+          cp demo/index.html _preview/demo/
+      - name: Verify desktop and touch interactions
+        run: |
+          source "$RUNNER_TEMP/preview-env/bin/activate"
+          python -m http.server 8181 --bind 127.0.0.1 --directory _preview &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8181/demo/ >/dev/null
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              for engine, width in [(pw.chromium, 1280), (pw.webkit, 360)]:
+                  print(engine.name, width, flush=True)
+                  browser = engine.launch()
+                  page = browser.new_page(viewport=dict(width=width, height=800), has_touch=width==360)
+                  page.set_default_timeout(4000)
+                  errors = []
+                  page.on("pageerror", lambda e: errors.append(str(e)))
+                  page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+                  page.add_init_script("""window.violations = [];
+                    document.addEventListener("securitypolicyviolation",
+                       e => window.violations.push(e.violatedDirective))""")
+                  root = "http://127.0.0.1:8181/"
+                  assert page.goto(root).ok
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  assert not page.evaluate("window.violations")
+                  page.keyboard.press("Tab")
+                  assert page.evaluate("document.activeElement.getAttribute('href')") == "./demo/"
+                  if width == 360:
+                      page.locator("main a").tap()
+                  else:
+                      page.keyboard.press("Enter")
+                  page.wait_for_url(root + "demo/")
+                  page.locator("header a").click()
+                  page.wait_for_url(root)
+                  assert page.goto(root + "demo/").ok
+                  get = lambda name: page.locator("#" + name)
+                  activate = lambda control: control.tap() if width == 360 else control.click()
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  page.keyboard.press("Tab")
+                  assert page.evaluate("document.activeElement !== document.body")
+                  assert page.locator("#project option").count() == 8
+                  for i in range(8):
+                      get("project").select_option(index=i)
+                      assert page.locator("#activity option").count() == 12
+                      get("answer").fill("Practice")
+                      activate(get("reveal"))
+                      activate(get("retry"))
+                      for j in range(12):
+                          assert get("prompt").inner_text().strip()
+                          if j == 11:
+                              assert get("answer").input_value() == "Practice"
+                          activate(get("reveal"))
+                          assert get("criterion").inner_text().strip()
+                          activate(get("pass"))
+                      assert get("bar").get_attribute("value") == "12"
+                  page.reload()
+                  assert get("bar").get_attribute("value") == "0"
+                  assert not page.evaluate("window.violations")
+                  assert not errors, errors
+                  browser.close()
+          PY
+      - name: Validate curriculum and run Python regressions
+        run: |
+          python3 -B validate.py
+          python3 -B -m unittest -v
+  package:
+    needs: [browser, release-preflight, release-decision]
+    if: success() && needs.browser.result == 'success' && needs.release-decision.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public files against Git and inspect the final tar
+        run: python3 -I tools/pages.py "$RUNNER_TEMP/artifact.tar"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: demo-pages-preview
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 3
+          if-no-files-found: error
+  release-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      eligible: ${{ steps.policy.outputs.eligible }}
+    steps:
+      - name: Inspect Pages and test protected-main policy (read only)
+        id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROTECTED: ${{ github.ref_protected }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          env = os.environ
+          def read(path):
+              req = urllib.request.Request(
+                  env["GITHUB_API_URL"] + "/repos/" + env["GITHUB_REPOSITORY"] + path,
+                  headers={"Authorization": "Bearer " + env["GH_TOKEN"]})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as err:
+                  if err.code == 404 and path == "/pages":
+                      print("Pages returned 404. Site disabled or unavailable.")
+                      return {}
+                  raise
+
+          def eligible(event, ref, protected, sha, branch, site):
+              checks = branch.get("protection", {}).get("required_status_checks", {})
+              return (event == "workflow_dispatch" and ref == "refs/heads/main"
+                      and protected == "true" and branch.get("protected") is True
+                      and branch.get("commit", {}).get("sha") == sha
+                      and checks.get("enforcement_level") == "everyone"
+                      and REQUIRED == set(checks.get("contexts", []))
+                      and site.get("build_type") == "workflow"
+                      and site.get("https_enforced") is True
+                      and site.get("cname") is None
+                      and site.get("html_url") == expected)
+
+          expected = "https://jonesydotexe.github.io/cels/"
+          REQUIRED = {"browser", "release-preflight"}
+          sample = dict(protected=True, commit=dict(sha="abc"), protection=dict(
+              required_status_checks=dict(enforcement_level="everyone", contexts=list(REQUIRED))))
+          good = dict(build_type="workflow", https_enforced=True, html_url=expected)
+          case = dict(event="workflow_dispatch", ref="refs/heads/main", protected="true",
+                      sha="abc", branch=sample, site=good)
+          assert eligible(**case)
+          for change in [dict(event="pull_request"), dict(event="push"), dict(ref="refs/heads/dev"),
+                         dict(protected="false"), dict(sha="old"), dict(branch=dict(sample, protected=False)),
+                         dict(branch=dict(sample, protection={})), dict(site={}),
+                         dict(site=dict(good, build_type="legacy")), dict(site=dict(good, cname="custom")),
+                         dict(site=dict(good, https_enforced=False)), dict(site=dict(good, html_url="other"))]:
+              assert not eligible(**(case | change)), change
+
+          branch, site = read("/branches/main"), read("/pages")
+          print("Pages inventory", json.dumps({k:site.get(k) for k in
+                ("build_type", "source", "html_url", "cname", "https_enforced", "status")}))
+          print("Main protected", branch["protected"])
+          ok = eligible(env["GITHUB_EVENT_NAME"], env["GITHUB_REF"], env["PROTECTED"],
+                        env["GITHUB_SHA"], branch, site)
+          print("Release eligible", ok)
+          with open(env["GITHUB_OUTPUT"], "a") as out:
+              print("eligible=" + str(ok).lower(), file=out)
+          if env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and not ok:
+              raise SystemExit("Release preflight blocked")
+          PY
+
+  release-decision:
+    needs: [browser, release-preflight]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+    outputs:
+      allow: ${{ steps.decide.outputs.allow }}
+    steps:
+      - name: Test rejection cases and decide on this run
+        id: decide
+        env:
+          BROWSER: ${{ needs.browser.result }}
+          PREFLIGHT: ${{ needs.release-preflight.result }}
+          ELIGIBLE: ${{ needs.release-preflight.outputs.eligible }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          python3 - <<'PY'
+          import os
+          def allow(browser, preflight, eligible, publish):
+              return (browser, preflight, eligible, publish) == ("success", "success", "true", "true")
+          assert allow("success", "success", "true", "true")
+          for bad in ("failure", "skipped", "cancelled", ""):
+              assert not allow(bad, "success", "true", "true")
+              assert not allow("success", bad, "true", "true")
+          for bad in ("false", ""):
+              assert not allow("success", "success", bad, "true")
+              assert not allow("success", "success", "true", bad)
+          env = os.environ
+          ok = allow(env["BROWSER"], env["PREFLIGHT"], env["ELIGIBLE"], env["PUBLISH"])
+          print("12 negative decision tests passed. Publish:", ok)
+          if env["GITHUB_EVENT_NAME"] != "workflow_dispatch" and ok:
+              raise SystemExit("Unexpected publication decision")
+          with open(env["GITHUB_OUTPUT"], "a") as out:
+              print("allow=" + str(ok).lower(), file=out)
+          if env["BROWSER"] != "success" or env["PREFLIGHT"] != "success":
+              raise SystemExit("Validation failed")
+          PY
+
+  deploy:
+    needs: [browser, release-preflight, release-decision, package]
+    if: >-
+      success() && needs.package.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish == true &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      needs.browser.result == 'success' && needs.release-preflight.result == 'success' &&
+      needs.release-decision.outputs.allow == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: github-pages
+    concurrency: pages-production
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Recheck protected main and Pages immediately before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" | jq -e --arg sha "$GITHUB_SHA" '
+            .protected == true and .commit.sha == $sha and
+            (.protection.required_status_checks | .enforcement_level == "everyone" and
+              (.contexts | sort) == (["browser","release-preflight"] | sort))'
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e '
+            .build_type == "workflow" and .https_enforced == true and
+            .cname == null and .html_url == "https://jonesydotexe.github.io/cels/"'
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: demo-pages-preview
+
