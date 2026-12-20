@@ -37,3 +37,7 @@ h2{font-size:1.35rem}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 @media(forced-colors:active){button[aria-current]{border:2px solid ButtonText}}
 input::placeholder{color:#475e54;opacity:1}
+.general-entry h2{margin-top:0}
+.general-entry a{display:inline-block;padding:.75rem 1rem;background:#195944;color:white;font-weight:600;border-radius:10px}
+.general-entry a:hover{background:#0c392c}
+.general-entry p:last-child{margin:1rem 0 0}

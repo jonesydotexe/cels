@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright, expect
+import learner_backup as backup
 from learn import connect
 from .foundation import cards
 from proposals.cels013 import progress as rose
@@ -15,7 +16,7 @@ from proposals.cels011.progress import history
 
 
 @contextmanager
-def session(browser, home, profile):
+def session(browser, home, profile, *, today=False):
     process = subprocess.Popen([sys.executable, "-B", "study.py", "--profile", profile,
                                 "--no-browser"], env={**os.environ, "HOME": str(home)},
                                stdout=subprocess.PIPE, text=True)
@@ -27,6 +28,11 @@ def session(browser, home, profile):
         url = process.stdout.readline().strip()
         assert url.startswith("http://127.0.0.1:")
         page.goto(url)
+        if today:
+            expect(page.get_by_role("heading",level=1)).to_have_text("Today")
+            yield page
+            assert not errors, errors
+            return
         page.get_by_role("link", name="Foundations & reviews").tap()
         expect(page.get_by_text("Saved reviews · "+profile)).to_be_visible()
         page.get_by_role("button", name="Larger text").tap()
@@ -46,6 +52,38 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
     home = Path(temp)
     folder = home / ".cels"
     browser = w.chromium.launch()
+    for method in ("keyboard", "touch"):
+        with session(browser, home, method, today=True) as p:
+            source = backup.profile(method, folder)
+            before = backup.snapshot(source)
+            posts = []
+            def record(req):
+                if req.method == "POST":
+                    posts.append(req.post_data_json)
+            p.on("request", record)
+            entry = p.get_by_role("link", name="Choose a General exercise", exact=True)
+            assert entry.bounding_box()["height"] >= 44
+            if method == "keyboard":
+                p.locator(".skip").press("Enter")
+                p.keyboard.press("Tab")
+                expect(entry).to_be_focused()
+                entry.press("Enter")
+            else:
+                entry.tap()
+            heading = p.get_by_role("heading",level=1)
+            expect(heading).to_have_text("General practice")
+            expect(heading).to_be_focused()
+            button(p,"L01 · Find the action").tap()
+            button(p,"Show hint").tap()
+            button(p,"packs").tap()
+            expect(button(p,"Save General result to "+method)).to_be_visible()
+            p.get_by_role("link",name="Return to study").tap()
+            expect(heading).to_have_text("Today")
+            expect(entry).to_be_visible()
+            assert posts == [{"op":"foundation"}, {"op":"state"}], posts
+            assert backup.snapshot(source) == before
+            assert p.evaluate("localStorage.length===0 && sessionStorage.length===1")
+    print("PASS first visit by keyboard and touch, no answer submission or profile changes")
     with session(browser, home, "keep") as p:
         button(p,"General practice · L01–L06").tap()
         button(p,"L01 · Find the action").tap()

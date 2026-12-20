@@ -106,6 +106,12 @@ function show(index, message='') {
       (next?'<h2>'+esc(title(next))+'</h2><p>'+esc(subject(next))+' · '+esc(data.projects[data.tasks[next].project].name)+'</p><button data-start="'+next+'">Start session →</button>':'<h2>Curriculum plan complete</h2><p>Check Reviews for your next date.</p>')+
       '</article></section><div class="line"><h2>Study plan</h2><small>'+due().length+' due for review</small></div>'+
       data.queue.map(batch=>row(batch[0],(data.history[batch[0]]?'Review':'New')+(batch.length>1?' · '+batch.length+' exercises':''))).join('');
+    if(!Object.keys(data.general_progress.latest).length){
+      body='<section class="general-entry"><h2>General practice</h2>'+
+        '<p>Choose literacy, numeracy or reasoning. Start at any level from L01 to L06. Try a question, use a hint or skip it.</p>'+
+        '<a href="/foundation#general">Choose a General exercise</a>'+
+        '<p>You can practise without saving. Only results you choose to save go into your local profile.</p></section>'+body;
+    }
     if(due().length) body='<section><h2>Reviews due · '+due().length+'</h2>'+
       due().slice(0,3).map(reviewRow).join('')+'<button data-page="1">See all reviews</button></section>'+body;
   } else if (page===1) {
