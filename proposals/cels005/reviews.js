@@ -40,14 +40,39 @@
    const h=textBlock(title,'h1');h.tabIndex=-1;h.focus();
   }
   function unitLabel(u){return u.level+' · '+u.title}
+  function sessionTip(latest,saved){
+   if(saved?.repeated||Object.values(latest).some(x=>x.due<=state.day))return saved;
+   const seen=new Set();
+   for(const entry of [...log].reverse()){
+    const skill=items[entry.i][2];
+    if(seen.has(skill))continue;
+    seen.add(skill);
+    if(!['Needs practice','Correct with a hint'].includes(entry.status))continue;
+    const match=units.find(u=>u.skill===skill&&latest[u.id]?.outcome!=='independent');
+    if(!match)continue;
+    const prior=match.before.find(k=>byId.has(k)&&latest[k]?.outcome!=='independent');
+    const unit=prior||match.id;
+    return {unit,practice:!!latest[unit],reason:'From this check',
+     why:items[entry.i][1]+' needed support in this session. '+(prior?'Try the earlier step first.':'Try a related exercise.')};
+   }
+   return saved;
+  }
   function overview(){
-   const {latest,errors,suggestion}=state.progress;
+   const {latest,errors}=state.progress;
+   const suggestion=sessionTip(latest,state.progress.suggestion);
    const saved=Object.values(latest).sort((a,b)=>a.due.localeCompare(b.due));
    const due=saved.filter(x=>x.due<=state.day);
    textBlock(saved.length+' of '+units.length+' checks recorded · '+due.length+' due');
    if(suggestion){
     const u=byId.get(suggestion.unit);
+    if(suggestion.why)textBlock(suggestion.why);
     button(suggestion.reason+' · '+unitLabel(u),()=>suggestion.practice?practice(u):diagnose(u),panel,true);
+   }
+   if(suggestion){
+    button('Choose another exercise',()=>{
+     const first=panel.querySelector('.answers button');
+     if(first)first.focus();
+    });
    }
    if(saved.length){
     textBlock('Progress and reviews','h2');
@@ -218,6 +243,9 @@
   }
   integration={advice:state.advice,review:false,back:redraw,offer(skill,status){
    if(!state.advice[skill][status])return;
+   if(status==='Needs practice'||status==='Correct with a hint'){
+    button('Explore General suggestions',catalogue);
+   }
    const card=state.cards[skill];
    if(card&&card.due>state.day)return;
    const control=button('Save review to '+label,()=>mutate('foundation-save',skill,status));

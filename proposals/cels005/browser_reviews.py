@@ -46,6 +46,22 @@ with TemporaryDirectory() as temp, sync_playwright() as w:
     home = Path(temp)
     folder = home / ".cels"
     browser = w.chromium.launch()
+    with session(browser, home, "adaptive") as p:
+        button(p,"Begin check").tap()
+        button(p,"Skip").tap()
+        button(p,"Continue").tap()
+        button(p,"Show hint").tap()
+        button(p,"3").tap()
+        button(p,"Explore General suggestions").tap()
+        expect(button(p,"From this check · L01 · Recognise a total")).to_be_visible()
+        button(p,"Choose another exercise").press("Enter")
+        expect(p.locator("#panel .answers button").first).to_be_focused()
+        button(p,"L02 · Describe how to add").tap()
+        with closing(connect("adaptive",folder)) as db:
+            assert not cards(db) and not history(db)
+        p.reload()
+        button(p,"General practice · L01–L03").tap()
+        expect(button(p,"From this check · L01 · Recognise a total")).to_have_count(0)
     with session(browser, home, "alpha") as p:
         button(p, "Begin check").press("Enter")
         button(p, "Skip").click()

@@ -41,10 +41,19 @@ def history(db):
     return list(map(dict, db.execute("SELECT * FROM general_history ORDER BY rowid")))
 
 
-def recommend(latest, day):
+def recommend(latest, day, streaks=None):
     due = sorted((r["due"], k) for k, r in latest.items() if r["due"] <= day.isoformat())
     if due:
         return dict(unit=due[0][1], reason="Due for review")
+    # Independent success resets a run of assisted or failed checks.
+    streaks = streaks or {}
+    for key in reversed(latest):
+        if streaks.get(key, 0) >= 2:
+            earlier = next((k for k in UNITS[key]["before"] if k in UNITS and
+                            latest.get(k, {}).get("outcome") != "independent"), None)
+            return dict(unit=earlier or key, reason="Review repeated difficulty",
+                        practice=True, repeated=True,
+                        why=f'{UNITS[key]["title"]} needed support on {streaks[key]} consecutive checks.')
     # Follow the most recently saved attempt first. Prerequisites never gate access.
     for key, row in reversed(list(latest.items())):
         if row["outcome"] != "independent":
@@ -65,14 +74,15 @@ def recommend(latest, day):
 
 
 def progress(db, day):
-    last, errors = {}, []
+    last, errors, streaks = {}, [], {}
     for row in history(db):
         key = row["unit"]
+        streaks[key] = 0 if row["outcome"] == "independent" else streaks.get(key, 0) + 1
         last.pop(key, None)
         last[key] = row
         if row["outcome"] != "independent":
             errors.append(row)
-    return dict(latest=last, errors=errors[::-1], suggestion=recommend(last, day))
+    return dict(latest=last, errors=errors[::-1], suggestion=recommend(last, day, streaks))
 
 
 def change(db, day, data):

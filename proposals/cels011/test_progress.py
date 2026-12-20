@@ -50,6 +50,19 @@ class GeneralHistory(unittest.TestCase):
         for table in ("attempts","judgements"):
             self.assertEqual(self.db.execute("SELECT count(*) FROM "+table).fetchone()[0],0)
 
+    def test_repeated_support_due_priority_and_reset(self):
+        self.save(unit="lit-02",outcome="failed")
+        self.day += timedelta(days=1)
+        result=self.save(unit="lit-02",outcome="assisted")
+        self.assertEqual(result["suggestion"]["unit"],"lit-01")
+        self.assertTrue(result["suggestion"]["repeated"])
+        self.assertTrue(result["suggestion"]["practice"])
+        self.day=date.fromisoformat(result["latest"]["lit-02"]["due"])
+        self.assertEqual(progress(self.db,self.day)["suggestion"]["reason"],"Due for review")
+        result=self.save(unit="lit-02")
+        self.assertFalse(result["suggestion"].get("repeated"))
+        self.assertEqual(len(result["errors"]),2)
+
     def test_adaptation_and_stale_writes(self):
         self.assertEqual(self.save()["suggestion"]["unit"],"lit-02")
         with self.assertRaises(ValueError):
