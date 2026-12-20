@@ -23,4 +23,10 @@ node proposals/cels005/test.cjs
 
 The Python tests compare the checked-in graph and Canvas against regenerated data. The Node test simulates controls and covers 80 paths, including year rollover, export and removal. These checks cannot establish mobile or assistive technology usability.
 
-With Python Playwright and its Chromium installed, run `python3 proposals/cels005/browser_acceptance.py`. Browser acceptance remains pending because the local Chromium executable was missing. Check real touch and screen reader use, Think rendering and learner suitability before adoption. No learning outcomes have been validated.
+With Python Playwright and its Chromium installed, run `python3 proposals/cels005/browser_acceptance.py`. CELS-006 runs the browser test in GitHub Actions alongside curriculum validation and regressions. The local environment lacked Chromium.
+
+### Error log
+
+[Run 1](https://github.com/jonesydotexe/cels/actions/runs/50575434090) detected horizontal overflow on the enlarged independent-answer heading at 320 CSS pixels. The narrow layout now scales the heading relative to learner text size and permits long words to wrap. The original width check also covers the introduction, first question and expanded error book.
+
+ Check real touch and screen reader use, Think rendering and learner suitability before adoption. No learning outcomes have been validated.

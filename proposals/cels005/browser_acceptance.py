@@ -12,12 +12,16 @@ with sync_playwright() as w:
  p.goto(Path(__file__).with_name('CELS-003.html').resolve().as_uri())
  def btn(s):return p.get_by_role('button',name=s,exact=True)
  def click(s):btn(s).click()
+ def check_width():
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
  def check(s):
   assert p.locator('h1').inner_text()==s
-  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  check_width()
  def advance(i):click('Continue' if i<3 else 'See suggestions')
  btn('Larger text').tap()
+ check_width()
  btn('Begin check').press('Enter')
+ check_width()
  for i,x in enumerate(['Sam','3','Blue','3']):
   btn(x).press('Space');check('Correct independently');advance(i)
  check('Your next steps')
@@ -28,6 +32,7 @@ with sync_playwright() as w:
   if i==0:click('Add to error book for tomorrow')
   click('Try another example');click('Show hint');click(y);check('Correct with a hint');advance(i)
  p.locator('summary').click()
+ check_width()
  with p.expect_download() as d:click('Download notes')
  notes=json.loads(d.value.path().read_text())['notes']
  assert len(notes)==1 and notes[0]['due']=='2028-01-01' and notes[0]['choice']=='The box'
