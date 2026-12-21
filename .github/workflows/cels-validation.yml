@@ -1,0 +1,76 @@
+name: CELS validation
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cels-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  curriculum:
+    name: Curriculum validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -B validate.py
+      - name: Check General coverage and proposed prerequisites
+        run: python -B -m unittest -v proposals.cels011.test_general_units
+      - name: Verify reproducible General graph and Canvas
+        run: |
+          python -B -m proposals.cels005.audit_general > "$RUNNER_TEMP/general.json"
+          python -B -m proposals.cels005.graph
+          git diff --exit-code -- proposals/cels005/CELS-004.json proposals/cels005/CELS-004.canvas
+
+  regressions:
+    name: Python regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -B -m unittest discover -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node proposals/cels005/test.cjs
+
+  browser:
+    name: Chromium acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B proposals/cels005/browser_acceptance.py
+      - run: python -B -m proposals.cels005.browser_reviews
+      - run: python -B browser_backup.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Accessibility · axe-core and keyboard flows
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cels-axe" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+          AXE_CORE="$RUNNER_TEMP/cels-axe/node_modules/axe-core/axe.min.js" python -B browser_accessibility.py

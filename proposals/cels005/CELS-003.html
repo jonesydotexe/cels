@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Foundation check · CELS</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:44rem;padding:1rem;background:#f2f5f7;color:#172e40;font:1.06rem/1.55 system-ui}header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}header{justify-content:space-between;margin:.6rem 0 1.4rem}strong,small{color:#11675f}small{font-weight:700;letter-spacing:.08em}main,details{background:white;border:1px solid #cbd7df;border-radius:18px;padding:clamp(1rem,4vw,2rem);margin-bottom:1rem}h1{font-size:1.65em;line-height:1.25;margin:.55em 0}h2{font-size:1.2em}button,summary{font:inherit;font-weight:600;cursor:pointer;min-height:46px}button{border:1px solid #536979;background:white;color:inherit;border-radius:11px;padding:.6rem .9rem;overflow-wrap:anywhere}button:hover{background:#e4f5f2}button.primary{background:#11675f;color:white;border-color:#11675f}button.primary:hover{background:#084843}button:focus-visible,summary:focus-visible{outline:3px solid #b44b00;outline-offset:3px}h1:focus-visible{outline:3px solid #11675f;outline-offset:3px}.answers{display:grid;gap:.65rem;margin:1.3rem 0}.answers button{text-align:left;padding:1rem}progress{display:block;width:100%;height:12px;accent-color:#11675f;margin:1rem 0}.note{padding:1rem;background:#edf6f5;border-radius:10px}footer{font-size:.95rem;color:#405566}summary{padding:.55rem 0}li{margin-bottom:1rem}details{padding: .7rem 1.25rem}body.big{font-size:1.4rem}
+body{overflow-wrap:anywhere}
+@media (max-width:24rem){h1{font-size:1.25em}}
+.next{margin-top:1rem}
+</style>
+<header><b>CELS &nbsp; / &nbsp; Foundations</b><button id="size" aria-pressed="false">Larger text</button></header>
+<main id="panel"></main>
+<aside aria-label="Temporary notes"><details id="book"><summary id="count">Error book · 0</summary><div id="entries"></div></details></aside>
+<footer>Private session · No account or automatic saving. Reloading clears this session. Downloaded files remain on your device.</footer>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), panel=by('panel');
+by('size').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('big'));
+const items=[
+['English','Who did it?','k-sentence-construction','Find the person doing the action.','Try changing who acts in a sentence.',
+['Sam opens a box. Who opens it?',['The box','Sam','Nobody'],1,'Sam does the opening. The box is what Sam opens.'],
+['A dog follows Kim. Who follows Kim?',['The dog','Kim','Nobody'],0,'The dog does the following. Kim is ahead.']],
+['Arithmetic','Adding','k-addition','Start with the first number and count on.','Try combining two groups of objects.',
+['Two apples and one more make how many?',['1','2','3'],2,'Start at two. One more makes three.'],
+['Four cups and two more make how many?',['6','5','2'],0,'Count on two steps from four. Five, then six.']],
+['English','Matching labels','k-vocabulary-audit','Find the requested code first. Read the word beside it.','Try matching codes after the rows change order.',
+['A1 red, A2 blue. Which label belongs to A2?',['Blue','Red','Neither'],0,'A2 is paired with blue. Red belongs to A1.'],
+['B3 pear, B1 plum. Which label belongs to B1?',['Pear','Neither','Plum'],2,'B1 is next to plum, even though it comes second.']],
+['Arithmetic','Taking away','k-subtraction','Count backwards once for each item you give away.','Try finding the difference between two small amounts.',
+['You have five tokens and give away two. How many remain?',['7','3','2'],1,'Count back from five. Four, then three.'],
+['You have seven pens and give away three. How many remain?',['3','10','4'],2,'Count back from seven. Six, five, four.']]
+];
+let integration=null;
+let i=0,v=0,help=false,log=[],notes=[];
+function button(label,fn,el=panel,primary=false){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;if(primary)b.className='primary';el.append(b);return b
+}
+function show(tag,title,html){
+ panel.innerHTML='<small>'+tag+'</small><h1 tabindex="-1">'+title+'</h1>'+html;
+ panel.querySelector('h1').focus()
+}
+function row(){let r=document.createElement('div');r.className='row';panel.append(r);return r}
+function home(){
+ show('OPTIONAL CHECK','Find a starting point','<p>Try four short questions in English and arithmetic. Choose an answer to check it straight away.</p><p>Use a hint, skip or tell us if a question is hard to access. There’s no timer and no change to your level or mastery.</p>');
+ button('Begin check',()=>{i=0;log=[];ask(0)},panel,true)
+}
+function ask(n){
+ v=n;help=false;const t=items[i],q=t[5+v];
+ show(integration?.review?t[0]+' · Review':t[0]+' · '+(i+1)+' of 4'+(v?' · Extra practice':''),q[0],integration?.review?'<div role="status" id="hint"></div><div class="answers"></div>':'<progress aria-label="Topics completed" max="4" value="'+i+'"></progress><div role="status" id="hint"></div><div class="answers"></div>');
+ q[1].forEach((x,j)=>button(x,()=>result(j),panel.querySelector('.answers')));
+ const r=row();button('Show hint',e=>{help=true;by('hint').className='note';by('hint').textContent=t[3];e.target.setAttribute('aria-disabled','true')},r);
+ button('Skip',()=>result(-1),r);button('I can’t access this',()=>result(-2),r)
+}
+function result(j){
+ const t=items[i],q=t[5+v],miss=j>=0&&j!==q[2],status=j===-2?'Access barrier':j===-1?'Skipped':miss?'Needs practice':help?'Correct with a hint':'Correct independently';
+ const tip=integration?.advice[t[2]][status] || (j===-2?'Try larger text or ask someone to read the question aloud. You can move on without penalty.':j===-1?'Come back when you feel ready.':miss||help?t[3]:t[4]);
+ log.push({i,v,status,tip});
+ show(t[1],status,(j<0?'<p>Unassessed. No review changes.</p>':'<p>You chose <b>'+q[1][j]+'</b>.</p><p class="note"><strong>Answer · '+q[1][q[2]]+'</strong><br>'+q[3]+'</p>')+'<p>'+tip+'</p>');
+ if(miss||help&&j>=0)button('Add to error book for tomorrow',e=>{
+ const d=new Date();d.setDate(d.getDate()+1);
+ const due=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const entry={skill:t[2],prompt:q[0],choice:q[1][j],answer:q[1][q[2]],explanation:q[3],status,due};
+ notes=notes.filter(x=>x.prompt!==entry.prompt);notes.push(entry);book();e.target.textContent='Added for '+due;e.target.disabled=true;panel.querySelector('.next button')?.focus()
+ });
+ if(integration)integration.offer(t[2],status);
+ const r=row();r.className='row next';
+ if(integration?.review){button('Back to reviews',integration.back,r,true);return}
+ button(i===3?'See suggestions':'Continue',()=>{if(++i===4)finish();else ask(0)},r,true);
+ if(!v&&(miss||(help&&j>=0)||j===-2))button('Try another example',()=>ask(1),r)
+}
+function finish(){
+ show('CHECK COMPLETE','Your next steps','<p>Use these suggestions in any order. Extra practice is shown separately.</p><ol>'+log.map(x=>'<li><b>'+items[x.i][1]+(x.v?' · Extra practice':'')+'</b><br>'+x.status+'<br>'+x.tip+'</li>').join('')+'</ol>');
+ const r=row();button('Start again',home,r,true);button('Clear session',()=>{notes=[];log=[];book();home()},r)
+}
+function book(){
+ by('count').textContent='Error book · '+notes.length;
+ const el=by('entries');el.innerHTML=notes.length?'<p>Download an unencrypted JSON copy to keep these notes after reloading. No reminder is set.</p>':'<p>Only questions you add will appear here.</p>';
+ notes.forEach(x=>{const p=document.createElement('p');p.textContent=x.due+' · '+x.prompt+' You chose '+x.choice+'. '+x.explanation;el.append(p);button('Remove note',()=>{notes=notes.filter(y=>y!==x);book();by('count').focus()},el)});
+ if(notes.length)button('Download notes',()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'cels.foundation.notes.v1',notes},null,2)],{type:'application/json'}));a.download='foundation-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ },el,true)
+}
+book();home()
+</script></html>

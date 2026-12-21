@@ -1,0 +1,313 @@
+{
+  "status": "proposed",
+  "domain": "general",
+  "units": [
+    {
+      "id": "lit-01", "strand": "Literacy", "level": "L01", "skill": "k-sentence-construction",
+      "before": ["prep-sentence-construction"],
+      "title": "Find the action",
+      "question": "In “Asha packs lunch”, which word tells you what Asha does?",
+      "choices": ["Asha", "packs", "lunch"], "answer": 1,
+      "hint": "Look for the word you could act out.",
+      "why": "Asha is the person. Packs is the action. Lunch is what she packs.",
+      "task": "Read “Jo paints gates”. Say or write the action word.",
+      "criterion": "Identify paints as the action.",
+      "model": "Jo is doing the painting, so the action word is paints."
+    },
+    {
+      "id": "lit-02", "strand": "Literacy", "level": "L02", "skill": "k-sentence-construction",
+      "before": ["lit-01"],
+      "title": "Describe who did what",
+      "question": "A dog follows a cyclist. Which description keeps the same meaning?",
+      "choices": ["The cyclist follows the dog.", "The dog leads the cyclist.", "The dog goes after the cyclist."], "answer": 2,
+      "hint": "Find who is following and who is ahead.",
+      "why": "The dog is doing the following. Going after the cyclist keeps those roles.",
+      "task": "Put these words in order to describe a cook cutting fruit. Use each once. Apples / slices / Sam.",
+      "criterion": "Put Sam first, slices second and apples last. Ignore capital letters and punctuation.",
+      "model": "Sam slices apples. Sam does the slicing and apples are what Sam slices."
+    },
+    {
+      "id": "lit-03", "strand": "Literacy", "level": "L03", "skill": "k-sentence-construction",
+      "before": ["lit-02"],
+      "title": "Explain a change in meaning",
+      "question": "Compare “Lee helps Kim” and “Kim helps Lee”. Why do they mean different things?",
+      "choices": ["The helper and the person helped swap roles.", "The action changes from helping to asking.", "Only the time changes."], "answer": 0,
+      "hint": "In each sentence, ask who offers help.",
+      "why": "Both sentences use helps. Moving the names changes who gives and who receives help.",
+      "task": "Reverse the names in “Rae calls Fin”. Explain what changes and what stays the same.",
+      "criterion": "Give the reversed sentence, identify the new caller and explain that the action is still calling.",
+      "model": "Fin calls Rae. Fin now makes the call and Rae receives it. The action stays the same."
+    },
+    {
+      "id": "num-01", "strand": "Numeracy", "level": "L01", "skill": "k-addition",
+      "before": ["prep-addition"],
+      "title": "Recognise a total",
+      "question": "One tray holds 3 cups and another holds 5 cups. Which calculation counts all the cups?",
+      "choices": ["5 minus 3", "3 plus 5", "5 plus 5"], "answer": 1,
+      "hint": "Include each tray once.",
+      "why": "Combining both groups gives 3 plus 5, or 8 cups.",
+      "task": "One bag holds 4 rolls and another holds 2. Choose addition or subtraction and find the total.",
+      "criterion": "Choose addition and give the total in rolls.",
+      "model": "4 plus 2 makes 6 rolls."
+    },
+    {
+      "id": "num-02", "strand": "Numeracy", "level": "L02", "skill": "k-addition",
+      "before": ["num-01"],
+      "title": "Describe how to add",
+      "question": "A jar contains 8 beads. You add 5. Which method correctly describes making ten first?",
+      "choices": ["Add 2 to reach 10, then add the remaining 3.", "Add 2 to reach 10, then add all 5.", "Add 3 to reach 10, then add 2."], "answer": 0,
+      "hint": "How many beads from the group of five do you need to reach ten?",
+      "why": "Split 5 into 2 and 3. Adding 2 to 8 makes 10, then 3 more makes 13.",
+      "task": "Describe how to add 9 stamps and 6 stamps by making ten first.",
+      "criterion": "Split 6 into 1 and 5, explain the step to ten and give the total in stamps.",
+      "model": "Move 1 stamp from the six to the nine. That makes 10 with 5 left, so there are 15 stamps."
+    },
+    {
+      "id": "num-03", "strand": "Numeracy", "level": "L03", "skill": "k-subtraction",
+      "before": ["num-02", "prep-subtraction"],
+      "title": "Explain and check a difference",
+      "question": "A counter goes from 18 to 25. Which explanation correctly checks the increase?",
+      "choices": ["It rose by 43 because 18 plus 25 is 43.", "It rose by 8 because there are eight numbers from 18 through 25.", "It rose by 7 because 18 plus 7 is 25."], "answer": 2,
+      "hint": "Count steps after the starting value. Check by adding the change back.",
+      "why": "The starting value is already on the counter. Seven more steps take 18 to 25.",
+      "task": "A distance meter shows 36 km, then 51 km. Explain the distance travelled and check it by addition. Assume the meter ran continuously.",
+      "criterion": "Subtract the earlier reading, give 15 km and show that adding the distance reproduces 51 km.",
+      "model": "51 minus 36 is 15 km. The first 36 km were already recorded. Adding 15 to 36 gives 51."
+    },
+    {
+      "id": "rea-01", "strand": "Reasoning", "level": "L01", "skill": "k-deductive-reasoning",
+      "before": ["prep-deductive-reasoning"],
+      "title": "Recognise a conclusion",
+      "question": "Every red ticket wins a badge. Jo has a red ticket. What must follow?",
+      "choices": ["Jo wins two badges.", "Every ticket is red.", "Jo wins a badge."], "answer": 2,
+      "hint": "Match Jo’s ticket to the condition in the rule.",
+      "why": "The rule covers every red ticket, including Jo’s. It gives no reason to expect two badges.",
+      "task": "All blue boxes contain a card. Box A is blue. State one conclusion you can be sure of.",
+      "criterion": "Conclude that box A contains a card without assuming how many.",
+      "model": "Box A contains at least one card."
+    },
+    {
+      "id": "rea-02", "strand": "Reasoning", "level": "L02", "skill": "k-deductive-reasoning",
+      "before": ["rea-01"],
+      "title": "Describe a chain of rules",
+      "question": "All club members have passes. Everyone with a pass may enter. Nia is a member. Which chain justifies entry?",
+      "choices": ["Nia may enter, so Nia must be a member.", "Nia is a member, so has a pass and may enter.", "Nia is a member, so everyone may enter."], "answer": 1,
+      "hint": "What does the first rule give Nia that the second rule needs?",
+      "why": "Membership gives Nia a pass. The pass gives Nia permission to enter.",
+      "task": "Every parcel gets a label. Every labelled item gets scanned. A bag is sent as a parcel. Describe both steps.",
+      "criterion": "Describe why the bag is labelled and why that label leads to scanning.",
+      "model": "The bag is a parcel so it receives a label. All labelled items get scanned, so the bag gets scanned."
+    },
+    {
+      "id": "rea-03", "strand": "Reasoning", "level": "L03", "skill": "k-deductive-reasoning",
+      "before": ["rea-02"],
+      "title": "Explain why a conclusion can fail",
+      "question": "All staff wear badges. Mo wears a badge. Must Mo be staff?",
+      "choices": ["No. Visitors might wear badges too.", "Yes. Anyone with a badge must be staff.", "No. Mo must be a visitor."], "answer": 0,
+      "hint": "Does the rule say that only staff wear badges?",
+      "why": "Mo could be staff or a visitor. A visitor with a badge would fit the rule and disprove the claim that Mo must be staff.",
+      "task": "Every bicycle in a shed has wheels. An object in the shed has wheels. Explain why you cannot be certain it is a bicycle.",
+      "criterion": "Give a possible non-bicycle with wheels and explain how it fits the rule.",
+      "model": "A wheelbarrow could also be in the shed. Every bicycle could still have wheels even if a wheelbarrow has wheels too."
+    },
+    {
+      "id": "lit-04",
+      "strand": "Literacy",
+      "level": "L04",
+      "skill": "k-sentence-construction",
+      "before": [
+        "lit-03"
+      ],
+      "title": "Write a clear instruction",
+      "question": "Sam must send the form to Lee before noon. Which instruction keeps all three details?",
+      "choices": [
+        "Lee, send Sam the form before noon.",
+        "Sam, send Lee the form at noon.",
+        "Sam, send Lee the form before noon."
+      ],
+      "answer": 2,
+      "hint": "Check the sender, recipient and deadline.",
+      "why": "Sam sends it, Lee receives it and noon is too late.",
+      "task": "Ask Ari to call Jo after lunch in one sentence.",
+      "criterion": "Name the caller, recipient and time.",
+      "model": "Ari, call Jo after lunch."
+    },
+    {
+      "id": "lit-05",
+      "strand": "Literacy",
+      "level": "L05",
+      "skill": "k-sentence-construction",
+      "before": [
+        "lit-04"
+      ],
+      "title": "Resolve an ambiguous reference",
+      "question": "“When Ana called Bea, she was on the train.” Why might two readers disagree?",
+      "choices": [
+        "She could mean Ana or Bea.",
+        "The sentence gives two train times.",
+        "The caller is unnamed."
+      ],
+      "answer": 0,
+      "hint": "Replace she with each name in turn.",
+      "why": "Either person could be travelling. The sentence identifies the caller only.",
+      "task": "Rewrite “Mina told Liv that she won” twice to show each possible winner.",
+      "criterion": "Keep Mina as speaker and name a different winner each time.",
+      "model": "Mina told Liv that Mina won. Mina told Liv that Liv won."
+    },
+    {
+      "id": "lit-06",
+      "strand": "Literacy",
+      "level": "L06",
+      "skill": "k-sentence-construction",
+      "before": [
+        "lit-05"
+      ],
+      "title": "Combine two notices",
+      "question": "One notice says “The library opens at 10.” Another says “On Fridays it opens at 12 instead.” Which summary preserves both?",
+      "choices": [
+        "The library opens at 12 every day.",
+        "The library opens at 10 except on Fridays, when it opens at 12.",
+        "The library opens twice on Fridays."
+      ],
+      "answer": 1,
+      "hint": "Look for the exception to the usual time.",
+      "why": "Instead replaces the usual opening on Friday.",
+      "task": "Combine “Delivery costs £4” and “Orders of £30 or more get free delivery” in one sentence.",
+      "criterion": "Include the fee, the exception and the exact boundary.",
+      "model": "Delivery costs £4 unless you spend at least £30, when it is free."
+    },
+    {
+      "id": "num-04",
+      "strand": "Numeracy",
+      "level": "L04",
+      "skill": "k-linear-equations",
+      "before": [
+        "num-03",
+        "prep-linear-equations"
+      ],
+      "title": "Recover a unit price",
+      "question": "Three identical tickets plus one £2 booking fee cost £20. What is the price per ticket?",
+      "choices": [
+        "£6",
+        "£7",
+        "£8"
+      ],
+      "answer": 0,
+      "hint": "Remove the fee before sharing the balance.",
+      "why": "£20 minus £2 leaves £18 for three tickets. £18 divided by 3 is £6.",
+      "task": "Four equal fares and a single £3 fee total £31. Find one fare and check it.",
+      "criterion": "Subtract the fee, divide by four and verify the total.",
+      "model": "£28 divided by 4 is £7. Four lots of £7 plus £3 gives £31."
+    },
+    {
+      "id": "num-05",
+      "strand": "Numeracy",
+      "level": "L05",
+      "skill": "k-linear-equations",
+      "before": [
+        "num-04"
+      ],
+      "title": "Find the modelling error",
+      "question": "A bike costs £5 once plus £3 per hour. Jo solves 5 + 3h = 26 by dividing 26 by 3 and then subtracting 5. What went wrong?",
+      "choices": [
+        "The hourly rate should be added once.",
+        "The fixed fee was treated as hours after division.",
+        "The correct equation is 5h + 3 = 26."
+      ],
+      "answer": 1,
+      "hint": "Track which quantities are pounds and which are hours.",
+      "why": "Remove £5 first. £21 divided by £3 per hour gives 7 hours.",
+      "task": "A £2 fee plus £4 per visit totals £22. Explain why 22 divided by 4 minus 2 fails.",
+      "criterion": "Identify the unit mismatch and calculate the visits.",
+      "model": "The £2 fee cannot be subtracted from a count of visits. (£22 minus £2) divided by £4 gives 5 visits."
+    },
+    {
+      "id": "num-06",
+      "strand": "Numeracy",
+      "level": "L06",
+      "skill": "k-linear-equations",
+      "before": [
+        "num-05"
+      ],
+      "title": "Compare two plans",
+      "question": "Plan A costs £6 plus £2 per visit. Plan B costs £4 per visit. When are they equal and which costs less at five visits?",
+      "choices": [
+        "Two visits, then B",
+        "Three visits, then B",
+        "Three visits, then A"
+      ],
+      "answer": 2,
+      "hint": "Find when the £2 saving per visit covers £6.",
+      "why": "Both cost £12 at three visits. At five visits A costs £16 and B costs £20.",
+      "task": "Compare £8 plus £2 per trip with £4 per trip. Find the break-even point and the cheaper choice at six trips.",
+      "criterion": "Equate the totals and check both prices at six trips.",
+      "model": "8 + 2t = 4t gives four trips. At six trips the first costs £20 and the second £24."
+    },
+    {
+      "id": "rea-04",
+      "strand": "Reasoning",
+      "level": "L04",
+      "skill": "k-deductive-reasoning",
+      "before": [
+        "rea-03"
+      ],
+      "title": "Apply a two-part rule",
+      "question": "A parcel qualifies exactly when it is sealed and weighs under 2 kg. Which qualifies?",
+      "choices": [
+        "Sealed, 2 kg",
+        "Open, 1 kg",
+        "Sealed, 1.5 kg"
+      ],
+      "answer": 2,
+      "hint": "Check both conditions including the boundary.",
+      "why": "Only the sealed 1.5 kg parcel meets both conditions.",
+      "task": "A pass works exactly when signed and dated. Decide whether a signed but undated pass works.",
+      "criterion": "Identify the missing requirement and conclude.",
+      "model": "It fails because the date is missing."
+    },
+    {
+      "id": "rea-05",
+      "strand": "Reasoning",
+      "level": "L05",
+      "skill": "k-deductive-reasoning",
+      "before": [
+        "rea-04"
+      ],
+      "title": "Test a universal claim",
+      "question": "Someone claims every late train is crowded. Which observation disproves this?",
+      "choices": [
+        "A late train with no passengers",
+        "A crowded train arriving on time",
+        "A late crowded train"
+      ],
+      "answer": 0,
+      "hint": "Find a case where the condition holds but the conclusion fails.",
+      "why": "One late empty train contradicts the claim about every late train.",
+      "task": "Give a counterexample to “Every red folder is locked” and explain why it works.",
+      "criterion": "Meet the colour condition while breaking the lock condition.",
+      "model": "A red unlocked folder is red but fails the claimed requirement."
+    },
+    {
+      "id": "rea-06",
+      "strand": "Reasoning",
+      "level": "L06",
+      "skill": "k-deductive-reasoning",
+      "before": [
+        "rea-05"
+      ],
+      "title": "Combine rules and exceptions",
+      "question": "All staff may enter the lab except trainees. Everyone allowed into the lab must wear goggles. Pat is staff and wears goggles. What follows?",
+      "choices": [
+        "Pat must be allowed in.",
+        "Pat must be a trainee.",
+        "Pat might be a trainee, so permission is uncertain."
+      ],
+      "answer": 2,
+      "hint": "Does wearing goggles prove permission?",
+      "why": "Both a trainee and another staff member could wear goggles. The missing fact is training status.",
+      "task": "All members except guests may vote. Voters must show ID. A member shows ID. Is eligibility certain? Give two cases.",
+      "criterion": "Distinguish a necessary condition from permission and apply the exception.",
+      "model": "No. A guest member with ID cannot vote. A non-guest member with ID may vote."
+    }
+  ]
+}

@@ -23,6 +23,23 @@ class BrowserStudy(unittest.TestCase):
     def call(self, op, **fields):
         return action(self.db, dict(op=op, day=self.day.isoformat(), **fields), self.day)
 
+    def test_profile_review_queue(self):
+        self.call("foundation-save", skill="k-addition", previous=None, consent=True,
+                  status="Needs practice")
+        self.call("general-save", unit="lit-01", previous=None, consent=True, outcome="failed")
+        self.call("rose-save", canonical_id="RV-001", mode="Recognition",
+                  previous=None, consent=True, outcome="failed")
+        self.call("save", answers={self.key: ["example", "assisted", "first hint"]})
+        before = self.db.total_changes
+        result = self.call("state")
+        self.assertEqual([r["source"] for r in result["reviews"]],
+                         ["Curriculum", "Foundation", "General", "ROSE"])
+        self.assertEqual(len(result["history"]), 1)
+        self.assertFalse(result["marks"])
+        self.assertEqual(before, self.db.total_changes)
+        with TemporaryDirectory() as folder, closing(connect("other", Path(folder))) as other:
+            self.assertEqual(action(other, {"op": "state"}, self.day)["reviews"], [])
+
     def test_save_and_assess(self):
         self.assertEqual(self.call("start", key=self.key), [self.key])
         record = {self.key: ["example", "assisted", "first hint"]}

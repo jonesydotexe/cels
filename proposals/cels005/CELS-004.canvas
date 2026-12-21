@@ -1,0 +1,419 @@
+{
+  "nodes": [
+    {
+      "id": "prep-sentence-construction",
+      "x": 0,
+      "y": 1680,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Identify who acts\n\nProposed · readiness\nModel the action and repeat with a different name."
+    },
+    {
+      "id": "k-sentence-construction",
+      "x": 550,
+      "y": 1680,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Sentence construction\n\nProposed · skill\nk-sentence-construction"
+    },
+    {
+      "id": "prep-verb-agreement",
+      "x": 0,
+      "y": 960,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Recognise speaker number\n\nProposed · readiness\nContrast one speaker with a group."
+    },
+    {
+      "id": "k-verb-agreement",
+      "x": 550,
+      "y": 960,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Verb agreement\n\nProposed · skill\nk-verb-agreement"
+    },
+    {
+      "id": "prep-script-recognition",
+      "x": 0,
+      "y": 2160,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Distinguish above from below\n\nProposed · readiness\nDemonstrate both positions with a tactile or enlarged example."
+    },
+    {
+      "id": "k-script-recognition",
+      "x": 550,
+      "y": 2160,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Script recognition\n\nProposed · skill\nk-script-recognition"
+    },
+    {
+      "id": "prep-character-analysis",
+      "x": 0,
+      "y": 2400,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Locate a component\n\nProposed · readiness\nMark the left edge, then split the pair."
+    },
+    {
+      "id": "k-character-analysis",
+      "x": 550,
+      "y": 2400,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Character analysis\n\nProposed · skill\nk-character-analysis"
+    },
+    {
+      "id": "prep-subtraction",
+      "x": 0,
+      "y": 240,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Find a small difference\n\nProposed · readiness\nMove two tokens away and count the rest."
+    },
+    {
+      "id": "k-subtraction",
+      "x": 550,
+      "y": 240,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Subtraction\n\nProposed · skill\nk-subtraction"
+    },
+    {
+      "id": "prep-linear-equations",
+      "x": 0,
+      "y": 480,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Find a missing addend\n\nProposed · readiness\nCount on from two to five."
+    },
+    {
+      "id": "k-linear-equations",
+      "x": 550,
+      "y": 480,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Linear equations\n\nProposed · skill\nk-linear-equations"
+    },
+    {
+      "id": "prep-descriptive-statistics",
+      "x": 0,
+      "y": 2640,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Order three numbers\n\nProposed · readiness\nChoose the smallest first and repeat."
+    },
+    {
+      "id": "k-descriptive-statistics",
+      "x": 550,
+      "y": 2640,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Descriptive statistics\n\nProposed · skill\nk-descriptive-statistics"
+    },
+    {
+      "id": "prep-word-segmentation",
+      "x": 0,
+      "y": 720,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Recognise singular and plural\n\nProposed · readiness\nCompare one cat with two cats."
+    },
+    {
+      "id": "k-word-segmentation",
+      "x": 550,
+      "y": 720,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Word segmentation\n\nProposed · skill\nk-word-segmentation"
+    },
+    {
+      "id": "prep-source-evaluation",
+      "x": 0,
+      "y": 1200,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Separate observation from inference\n\nProposed · readiness\nList two possible causes for one observation."
+    },
+    {
+      "id": "k-source-evaluation",
+      "x": 550,
+      "y": 1200,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Source evaluation\n\nProposed · skill\nk-source-evaluation"
+    },
+    {
+      "id": "prep-deductive-reasoning",
+      "x": 0,
+      "y": 1440,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Apply a rule\n\nProposed · readiness\nMatch the card to the condition in the rule."
+    },
+    {
+      "id": "k-deductive-reasoning",
+      "x": 550,
+      "y": 1440,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Deductive reasoning\n\nProposed · skill\nk-deductive-reasoning"
+    },
+    {
+      "id": "prep-chord-analysis",
+      "x": 0,
+      "y": 2880,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Identify a position in a sequence\n\nProposed · readiness\nCount positions aloud from one."
+    },
+    {
+      "id": "k-chord-analysis",
+      "x": 550,
+      "y": 2880,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Chord analysis\n\nProposed · skill\nk-chord-analysis"
+    },
+    {
+      "id": "prep-addition",
+      "x": 0,
+      "y": 0,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Combine small counts\n\nProposed · readiness\nCount three objects one by one."
+    },
+    {
+      "id": "k-addition",
+      "x": 550,
+      "y": 0,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Addition\n\nProposed · skill\nk-addition"
+    },
+    {
+      "id": "prep-vocabulary-audit",
+      "x": 0,
+      "y": 1920,
+      "width": 350,
+      "height": 145,
+      "color": "5",
+      "type": "text",
+      "text": "Match a stable identifier\n\nProposed · readiness\nTrace a single row from its ID to its label."
+    },
+    {
+      "id": "k-vocabulary-audit",
+      "x": 550,
+      "y": 1920,
+      "width": 350,
+      "height": 145,
+      "color": "6",
+      "type": "text",
+      "text": "Vocabulary reconciliation\n\nProposed · skill\nk-vocabulary-audit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "link-0",
+      "fromNode": "prep-sentence-construction",
+      "toNode": "k-sentence-construction",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-1",
+      "fromNode": "prep-verb-agreement",
+      "toNode": "k-verb-agreement",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-2",
+      "fromNode": "prep-script-recognition",
+      "toNode": "k-script-recognition",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-3",
+      "fromNode": "prep-character-analysis",
+      "toNode": "k-character-analysis",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-4",
+      "fromNode": "prep-subtraction",
+      "toNode": "k-subtraction",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-5",
+      "fromNode": "prep-linear-equations",
+      "toNode": "k-linear-equations",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-6",
+      "fromNode": "prep-descriptive-statistics",
+      "toNode": "k-descriptive-statistics",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-7",
+      "fromNode": "prep-word-segmentation",
+      "toNode": "k-word-segmentation",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-8",
+      "fromNode": "prep-source-evaluation",
+      "toNode": "k-source-evaluation",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-9",
+      "fromNode": "prep-deductive-reasoning",
+      "toNode": "k-deductive-reasoning",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-10",
+      "fromNode": "prep-chord-analysis",
+      "toNode": "k-chord-analysis",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-11",
+      "fromNode": "prep-addition",
+      "toNode": "k-addition",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-12",
+      "fromNode": "prep-vocabulary-audit",
+      "toNode": "k-vocabulary-audit",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Suggested first"
+    },
+    {
+      "id": "link-13",
+      "fromNode": "k-addition",
+      "toNode": "k-subtraction",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "Optional practice"
+    },
+    {
+      "id": "link-14",
+      "fromNode": "k-subtraction",
+      "toNode": "k-linear-equations",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "Optional practice"
+    },
+    {
+      "id": "link-15",
+      "fromNode": "k-word-segmentation",
+      "toNode": "k-verb-agreement",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "Optional practice"
+    },
+    {
+      "id": "link-16",
+      "fromNode": "k-source-evaluation",
+      "toNode": "k-deductive-reasoning",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "Optional practice"
+    }
+  ]
+}

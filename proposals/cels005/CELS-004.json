@@ -1,0 +1,310 @@
+{
+  "schema": "cels.general.v1",
+  "status": "proposed",
+  "source": "0.1.0-dev.8",
+  "nodes": [
+    {
+      "id": "prep-sentence-construction",
+      "kind": "readiness",
+      "name": "Identify who acts",
+      "support": "Model the action and repeat with a different name."
+    },
+    {
+      "id": "k-sentence-construction",
+      "kind": "skill",
+      "name": "Sentence construction",
+      "subject": "s-english",
+      "activities": [
+        "a-sentence-construction"
+      ]
+    },
+    {
+      "id": "prep-verb-agreement",
+      "kind": "readiness",
+      "name": "Recognise speaker number",
+      "support": "Contrast one speaker with a group."
+    },
+    {
+      "id": "k-verb-agreement",
+      "kind": "skill",
+      "name": "Verb agreement",
+      "subject": "s-spanish",
+      "activities": [
+        "a-verb-agreement"
+      ]
+    },
+    {
+      "id": "prep-script-recognition",
+      "kind": "readiness",
+      "name": "Distinguish above from below",
+      "support": "Demonstrate both positions with a tactile or enlarged example."
+    },
+    {
+      "id": "k-script-recognition",
+      "kind": "skill",
+      "name": "Script recognition",
+      "subject": "s-arabic",
+      "activities": [
+        "a-script-recognition",
+        "a-script-recognition-l11"
+      ]
+    },
+    {
+      "id": "prep-character-analysis",
+      "kind": "readiness",
+      "name": "Locate a component",
+      "support": "Mark the left edge, then split the pair."
+    },
+    {
+      "id": "k-character-analysis",
+      "kind": "skill",
+      "name": "Character analysis",
+      "subject": "s-chinese",
+      "activities": [
+        "a-character-analysis"
+      ]
+    },
+    {
+      "id": "prep-subtraction",
+      "kind": "readiness",
+      "name": "Find a small difference",
+      "support": "Move two tokens away and count the rest."
+    },
+    {
+      "id": "k-subtraction",
+      "kind": "skill",
+      "name": "Subtraction",
+      "subject": "s-arithmetic",
+      "activities": [
+        "a-subtraction"
+      ]
+    },
+    {
+      "id": "prep-linear-equations",
+      "kind": "readiness",
+      "name": "Find a missing addend",
+      "support": "Count on from two to five."
+    },
+    {
+      "id": "k-linear-equations",
+      "kind": "skill",
+      "name": "Linear equations",
+      "subject": "s-algebra",
+      "activities": [
+        "a-linear-equations-l08"
+      ]
+    },
+    {
+      "id": "prep-descriptive-statistics",
+      "kind": "readiness",
+      "name": "Order three numbers",
+      "support": "Choose the smallest first and repeat."
+    },
+    {
+      "id": "k-descriptive-statistics",
+      "kind": "skill",
+      "name": "Descriptive statistics",
+      "subject": "s-statistics",
+      "activities": [
+        "a-descriptive-statistics-l09"
+      ]
+    },
+    {
+      "id": "prep-word-segmentation",
+      "kind": "readiness",
+      "name": "Recognise singular and plural",
+      "support": "Compare one cat with two cats."
+    },
+    {
+      "id": "k-word-segmentation",
+      "kind": "skill",
+      "name": "Word segmentation",
+      "subject": "s-morphology",
+      "activities": [
+        "a-word-segmentation",
+        "a-word-segmentation-l09"
+      ]
+    },
+    {
+      "id": "prep-source-evaluation",
+      "kind": "readiness",
+      "name": "Separate observation from inference",
+      "support": "List two possible causes for one observation."
+    },
+    {
+      "id": "k-source-evaluation",
+      "kind": "skill",
+      "name": "Source evaluation",
+      "subject": "s-epistemology",
+      "activities": [
+        "a-source-evaluation-l07"
+      ]
+    },
+    {
+      "id": "prep-deductive-reasoning",
+      "kind": "readiness",
+      "name": "Apply a rule",
+      "support": "Match the card to the condition in the rule."
+    },
+    {
+      "id": "k-deductive-reasoning",
+      "kind": "skill",
+      "name": "Deductive reasoning",
+      "subject": "s-formal-logic",
+      "activities": [
+        "a-deductive-reasoning-l07"
+      ]
+    },
+    {
+      "id": "prep-chord-analysis",
+      "kind": "readiness",
+      "name": "Identify a position in a sequence",
+      "support": "Count positions aloud from one."
+    },
+    {
+      "id": "k-chord-analysis",
+      "kind": "skill",
+      "name": "Chord analysis",
+      "subject": "s-harmony",
+      "activities": [
+        "a-chord-analysis-l08"
+      ]
+    },
+    {
+      "id": "prep-addition",
+      "kind": "readiness",
+      "name": "Combine small counts",
+      "support": "Count three objects one by one."
+    },
+    {
+      "id": "k-addition",
+      "kind": "skill",
+      "name": "Addition",
+      "subject": "s-arithmetic",
+      "activities": [
+        "a-addition"
+      ]
+    },
+    {
+      "id": "prep-vocabulary-audit",
+      "kind": "readiness",
+      "name": "Match a stable identifier",
+      "support": "Trace a single row from its ID to its label."
+    },
+    {
+      "id": "k-vocabulary-audit",
+      "kind": "skill",
+      "name": "Vocabulary reconciliation",
+      "subject": "s-english",
+      "activities": [
+        "a-vocabulary-audit",
+        "a-vocabulary-audit-l10",
+        "a-vocabulary-audit-l12"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "prep-sentence-construction",
+      "target": "k-sentence-construction",
+      "kind": "suggested_prerequisite",
+      "reason": "Identify who acts"
+    },
+    {
+      "source": "prep-verb-agreement",
+      "target": "k-verb-agreement",
+      "kind": "suggested_prerequisite",
+      "reason": "Recognise speaker number"
+    },
+    {
+      "source": "prep-script-recognition",
+      "target": "k-script-recognition",
+      "kind": "suggested_prerequisite",
+      "reason": "Distinguish above from below"
+    },
+    {
+      "source": "prep-character-analysis",
+      "target": "k-character-analysis",
+      "kind": "suggested_prerequisite",
+      "reason": "Locate a component"
+    },
+    {
+      "source": "prep-subtraction",
+      "target": "k-subtraction",
+      "kind": "suggested_prerequisite",
+      "reason": "Find a small difference"
+    },
+    {
+      "source": "prep-linear-equations",
+      "target": "k-linear-equations",
+      "kind": "suggested_prerequisite",
+      "reason": "Find a missing addend"
+    },
+    {
+      "source": "prep-descriptive-statistics",
+      "target": "k-descriptive-statistics",
+      "kind": "suggested_prerequisite",
+      "reason": "Order three numbers"
+    },
+    {
+      "source": "prep-word-segmentation",
+      "target": "k-word-segmentation",
+      "kind": "suggested_prerequisite",
+      "reason": "Recognise singular and plural"
+    },
+    {
+      "source": "prep-source-evaluation",
+      "target": "k-source-evaluation",
+      "kind": "suggested_prerequisite",
+      "reason": "Separate observation from inference"
+    },
+    {
+      "source": "prep-deductive-reasoning",
+      "target": "k-deductive-reasoning",
+      "kind": "suggested_prerequisite",
+      "reason": "Apply a rule"
+    },
+    {
+      "source": "prep-chord-analysis",
+      "target": "k-chord-analysis",
+      "kind": "suggested_prerequisite",
+      "reason": "Identify a position in a sequence"
+    },
+    {
+      "source": "prep-addition",
+      "target": "k-addition",
+      "kind": "suggested_prerequisite",
+      "reason": "Combine small counts"
+    },
+    {
+      "source": "prep-vocabulary-audit",
+      "target": "k-vocabulary-audit",
+      "kind": "suggested_prerequisite",
+      "reason": "Match a stable identifier"
+    },
+    {
+      "source": "k-addition",
+      "target": "k-subtraction",
+      "kind": "related_practice",
+      "reason": "Use an addition fact to check a difference."
+    },
+    {
+      "source": "k-subtraction",
+      "target": "k-linear-equations",
+      "kind": "related_practice",
+      "reason": "Undo an added constant by subtracting it from both sides."
+    },
+    {
+      "source": "k-word-segmentation",
+      "target": "k-verb-agreement",
+      "kind": "related_practice",
+      "reason": "Look for endings when comparing verb forms."
+    },
+    {
+      "source": "k-source-evaluation",
+      "target": "k-deductive-reasoning",
+      "kind": "related_practice",
+      "reason": "Separate stated evidence from a conclusion."
+    }
+  ]
+}
